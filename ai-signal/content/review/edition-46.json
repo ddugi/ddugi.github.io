@@ -4,10 +4,10 @@
     "id": "edition-46",
     "title": "What agents can access and where their code runs",
     "status": "editorial-review",
-    "preparedAt": "2026-11-26",
+    "preparedAt": "2026-11-30",
     "publicationDate": null,
     "editor": "Dugi Selmanaj",
-    "note": "Two new stories await human editorial approval. Three reviewed stories carry over from Edition 45."
+    "note": "Three new stories await human editorial approval. Two reviewed stories carry over from Edition 45."
   },
   "signalMapChanges": [
     {
@@ -27,11 +27,12 @@
   ],
   "weekly": {
     "title": "What agents can access and where their code runs",
-    "intro": "Google announced a deadline for agent access to Workspace. AWS previewed a way to manage isolated execution inside durable workflows.",
+    "intro": "Google announced a deadline for agent access to Workspace. AWS previewed a way to manage isolated execution inside durable workflows. Together AI released a tool for testing whether coding agents can use a platform.",
     "theme": "Agents need defined access to workplace data and predictable recovery when their code fails.",
     "watchNext": [
       "Which Workspace REST operations have equivalent managed tools?",
-      "What happens when a retried sandbox task has already written to an external system?"
+      "What happens when a retried sandbox task has already written to an external system?",
+      "Do agent integration tests catch regressions when API documentation changes?"
     ],
     "closing": "Inventory what an agent can access and test what stays behind when its job is interrupted."
   },
@@ -463,107 +464,75 @@
       }
     },
     {
-      "id": "the-safety-limit-moved-upstream",
-      "slug": "the-safety-limit-moved-upstream",
-      "title": "The safety limit moved upstream.",
-      "summary": "OpenAI disclosed internal pretraining-loss measurements and proposed using comparable upstream metrics to pace frontier development against monitoring milestones. The signal is a governance proposal—not a universal intelligence score, causal risk threshold, adopted standard, or independently reproduced result.",
-      "topic": "Upstream capability metrics and frontier-development pacing",
-      "category": "Security & Governance",
-      "signal": "Important",
+      "id": "the-api-needs-an-agent-test",
+      "slug": "the-api-needs-an-agent-test",
+      "title": "The API needs an agent test",
+      "summary": "Together AI released Hurdle, an open-source tool that runs coding agents against tasks and checks what they actually did.",
+      "topic": "Agent integration testing for APIs and developer tools",
+      "category": "Agents",
+      "signal": "Interesting",
       "status": "draft",
       "featured": false,
-      "publishedAt": "2026-11-22",
-      "updatedAt": "2026-11-23",
+      "publishedAt": "2026-11-25",
+      "updatedAt": "2026-11-30",
       "author": "Dugi Selmanaj",
       "visual": "governance",
-      "scenario": "A frontier lab watches a held-out pretraining metric before the model reaches a familiar benchmark or deployment gate. Crossing a pre-registered threshold does not prove a capability, but it pauses further scaling until an agreed monitoring or interpretability milestone is ready and independently checked.",
+      "scenario": "A platform team reruns the same integration task with and without its new tool documentation. The task passes only if the agent produces the right artifact and avoids a write the test forbids.",
       "facts": [
         {
-          "text": "OpenAI published Perplexity and Intelligence on 22 November 2026 and reported approximate log-perplexity values measured on a fixed snapshot of an internal code dataset.",
+          "text": "Together AI announced on November 25 that it had open-sourced Hurdle, an npm library for evaluating Claude Code and Codex on developer tasks.",
           "sourceIds": [
-            "openai-perplexity-intelligence"
+            "together-hurdle-launch"
           ],
-          "verifiedAt": "2026-11-23"
+          "verifiedAt": "2026-11-30"
         },
         {
-          "text": "OpenAI reports approximately 0.99 for GPT-3.5, 0.91 for GPT-4, values below 0.8 for newer systems it associates with stronger cybersecurity and mathematics capability, and about 0.76 for a model it says began producing groundbreaking mathematical results.",
+          "text": "The launch describes repeatable runs with different starting conditions, such as whether an MCP server is installed.",
           "sourceIds": [
-            "openai-perplexity-intelligence"
+            "together-hurdle-launch"
           ],
-          "verifiedAt": "2026-11-23"
+          "verifiedAt": "2026-11-30"
         },
         {
-          "text": "The article proposes that frontier developers establish shared norms for comparing pretraining loss and consider development limits tied to monitoring or interpretability milestones.",
+          "text": "Hurdle supports code assertions and an LLM judge. Together says it can also monitor and block selected API requests in sandboxed runs; those request guards are unavailable in local runs.",
           "sourceIds": [
-            "openai-perplexity-intelligence"
+            "together-hurdle-launch"
           ],
-          "verifiedAt": "2026-11-23"
-        },
-        {
-          "text": "OpenAI's suggested shared limit is a proposal rather than a current rule or adopted cross-lab standard.",
-          "sourceIds": [
-            "openai-perplexity-intelligence"
-          ],
-          "verifiedAt": "2026-11-23"
-        },
-        {
-          "text": "OpenAI forecasts that further transformative capabilities could emerge around a 0.68 to 0.7 log-perplexity range; the article presents this as an extrapolation, not an observed result or release roadmap.",
-          "sourceIds": [
-            "openai-perplexity-intelligence"
-          ],
-          "verifiedAt": "2026-11-23"
-        },
-        {
-          "text": "OpenAI states that dataset choice complicates cross-lab comparison, loss does not directly correspond to an actionable task, post-training methods can add capability without reducing pretraining loss, and the theoretical loss floor is unknown.",
-          "sourceIds": [
-            "openai-perplexity-intelligence"
-          ],
-          "verifiedAt": "2026-11-23"
-        },
-        {
-          "text": "The article does not publish the held-out dataset, evaluation code, exact model-by-model measurements, uncertainty intervals, run variance, contamination analysis, or external audit.",
-          "sourceIds": [
-            "openai-perplexity-intelligence"
-          ],
-          "verifiedAt": "2026-11-23"
+          "verifiedAt": "2026-11-30"
         }
       ],
-      "changed": "A frontier laboratory has made an upstream training metric part of public governance discussion and attached a concrete pacing idea to it. The new artifact is not a verified capability threshold. It is a proposal to define a limit before downstream evaluations fully reveal what a model can do.",
-      "whyItMatters": "Capability benchmarks change, saturate, and often describe risk after training has already produced it. A comparable upstream measure could create earlier warning and a decision point—if laboratories publish compatible evaluations, pre-register triggers, and bind those triggers to auditable consequences rather than treating the metric as explanatory branding.",
-      "technicalImpact": "Treat pretraining loss as one monitoring input, not a general-intelligence score. Fix and document evaluation datasets, separate pretraining from post-training and inference-time gains, report uncertainty and run variance, test for contamination, preserve downstream task evaluations, and define the exact operational action attached to each threshold.",
-      "businessImpact": "Boards, regulators, and frontier-lab risk teams may gain an earlier planning signal for monitoring investment and deployment gates. A private, lab-specific metric can also create false precision, competitive disclosure risk, and governance theater if other developers cannot reproduce it or if crossing a line has no enforceable consequence.",
-      "outlook": "Conditional outlook: if several laboratories publish comparable held-out evaluations, pre-register thresholds, and connect them to enforceable monitoring or interpretability milestones, upstream loss could become one input to frontier pacing. If datasets remain private and incomparable, it will remain an internal progress measure presented as a shared standard.",
+      "changed": "API teams can put an agent workflow under test and change one input at a time: docs, tools, or the agent itself.",
+      "whyItMatters": "A broken integration may be a documentation problem. If the same agent finishes the task after a docs change, the API team has a specific regression to test before the next edit.",
+      "technicalImpact": "Use deterministic checks for expected outputs and allowed writes. Repeat runs, pin the agent and model where possible, and treat a language-model judge as supplemental evidence.",
+      "businessImpact": "Teams can compare whether an integration change improves task completion before committing to more platform work. A small fixture set will miss workflows customers invent later.",
+      "outlook": "Conditional outlook: if teams can keep tasks representative and runs repeatable, agent compatibility could become a release check for APIs and SDKs.",
       "uncertainties": [
-        "All measurements, historical associations, and forecasts are reported by OpenAI and have not been independently reproduced on the unpublished internal dataset.",
-        "The disclosed values are approximate and lack uncertainty intervals, run variance, exact model-by-model tables, contamination analysis, and external audit.",
-        "Correlation between lower loss and selected historical capabilities does not establish a causal threshold for any future capability or risk.",
-        "Tools, scaffolding, post-training, inference-time reasoning, and deployment context can materially change capability without a corresponding change in this pretraining metric.",
-        "Different laboratories use different datasets and mixtures, limiting direct cross-lab comparison unless they agree on a common evaluation protocol.",
-        "The proposed pacing limit is not an adopted OpenAI policy, cross-lab agreement, regulatory rule, or enforceable standard in the reviewed source.",
-        "The 0.68 to 0.7 range is an extrapolated forecast rather than an observed capability transition or release plan."
+        "The announcement does not independently establish how reliably results transfer to customer traffic or other agent harnesses.",
+        "Repeated runs reduce the influence of chance but do not correct biased task selection or a weak scoring rubric.",
+        "Sandbox request guards are limited to the documented execution mode; they do not establish production security."
       ],
-      "analysis": "A number becomes governance only when crossing it changes what happens next. OpenAI has supplied an unusual upstream measurement and a proposal for a brake. The hard work begins where the chart ends: comparable data, independent scrutiny, a pre-registered trigger, and consequences that survive competitive pressure.",
+      "analysis": "A model leaderboard will not tell you whether an agent can finish your setup guide. Put the guide in the test, make the result observable, and rerun it the next time the instructions change.",
       "sources": [
         {
-          "id": "openai-perplexity-intelligence",
-          "title": "Perplexity and Intelligence",
-          "publisher": "OpenAI",
-          "url": "https://openai.com/index/perplexity-and-intelligence/",
-          "publishedAt": "2026-11-22",
-          "accessedAt": "2026-11-23",
+          "id": "together-hurdle-launch",
+          "title": "Introducing Hurdle: Run agent evals on your API, skills, and docs",
+          "publisher": "Together AI",
+          "url": "https://www.together.ai/blog/introducing-hurdle-run-agent-evals-on-your-api-skills-and-docs",
+          "publishedAt": "2026-11-25",
+          "accessedAt": "2026-11-30",
           "kind": "primary"
         }
       ],
-      "sourceNote": "OpenAI is both the source of the internal measurements and the author of the interpretation, forecast, and pacing proposal. This story keeps those four layers separate and does not treat the private dataset, approximate historical relationship, forecast range, or proposed limit as independently validated or adopted.",
+      "sourceNote": "Together AI is the tool author. Its announcement and repository document the mechanics; they do not validate general performance or safety.",
       "review": {
-        "status": "approved",
-        "factCheck": true,
-        "rightsCheck": true,
-        "fairnessCheck": true,
-        "copyCheck": true,
-        "reviewer": "Dugi Selmanaj",
-        "reviewedAt": "2026-11-23",
-        "notes": "The OpenAI article's approximate internal measurements, dataset description, stated limitations, forecast language, and shared-pacing proposal were checked. Copy separates measurement, interpretation, extrapolation, and proposal and avoids presenting perplexity as a universal intelligence score or adopted safety threshold."
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary launch and repository checked. Human editorial approval pending."
       }
     }
   ]

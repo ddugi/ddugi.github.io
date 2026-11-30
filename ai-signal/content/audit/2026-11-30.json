@@ -1,0 +1,50 @@
+{
+  "run_date": "2026-11-30",
+  "research_window": {
+    "start": "2026-11-24T09:40:32Z",
+    "end": "2026-11-30T08:05:39Z"
+  },
+  "status": "awaiting_editorial_approval",
+  "checked_primary_sources": [
+    "https://www.together.ai/blog/introducing-hurdle-run-agent-evals-on-your-api-skills-and-docs",
+    "https://github.com/togethercomputer/hurdle",
+    "https://docs.cloud.google.com/release-notes",
+    "https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.5",
+    "https://www.anthropic.com/news",
+    "https://help.openai.com/en/articles/9624314-model-release-notes",
+    "https://aws.amazon.com/new/"
+  ],
+  "accepted": [
+    {
+      "story_id": "the-api-needs-an-agent-test",
+      "source_publication_date": "2026-11-25",
+      "action": "new_draft",
+      "reason": "The release gives API teams a concrete way to regression-test agent workflows under different starting conditions."
+    }
+  ],
+  "rejected": [
+    {
+      "candidate": "Managed Service for Apache Spark on GKE v2",
+      "source_publication_date": "2026-11-27",
+      "reason": "Allowlisted private preview; the release note does not establish broader availability or operational tradeoffs."
+    },
+    {
+      "candidate": "Google Cloud CCaaS 6.38",
+      "source_publication_date": "2026-11-27",
+      "reason": "Maintenance fixes for contact centers, including routing and stability; no material change to AI engineering or infrastructure."
+    },
+    {
+      "candidate": "Hermes Agent v0.23.5",
+      "source_publication_date": "2026-11-28",
+      "reason": "GitHub published this patch at 03:20:13 UTC on November 28; the maintainer labels it November 27. Curated notes are deferred, so there is too little evidence for a broader change."
+    }
+  ],
+  "emerging_trends_detected": 0,
+  "notes": "Follow-up to the November 27 audit, including a second pass through the open publication window. The November 29 heartbeat was executed November 30. Edition 46 has three pending drafts. One published carryover was dropped only from the review selection to keep it within five stories. No live Signal Map or publication cursor changes.",
+  "publication": {
+    "pull_request": null,
+    "commit": null,
+    "live_edition_changed": false,
+    "verified_url": null
+  }
+}
