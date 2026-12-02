@@ -4,10 +4,10 @@
     "id": "edition-46",
     "title": "What agents can access and where their code runs",
     "status": "editorial-review",
-    "preparedAt": "2026-12-01",
+    "preparedAt": "2026-12-02",
     "publicationDate": null,
     "editor": "Dugi Selmanaj",
-    "note": "Four new stories await human editorial approval. One reviewed story carries over from Edition 45."
+    "note": "Five new stories await human editorial approval."
   },
   "signalMapChanges": [
     {
@@ -27,7 +27,7 @@
   ],
   "weekly": {
     "title": "What agents can access and where their code runs",
-    "intro": "Google announced a deadline for agent access to Workspace. AWS previewed a way to manage isolated execution inside durable workflows. Together AI released a tool for testing whether coding agents can use a platform. Google made its notebook agent generally available.",
+    "intro": "Google announced a deadline for agent access to Workspace. AWS previewed a way to manage isolated execution inside durable workflows. Together AI released a tool for testing whether coding agents can use a platform. Google made its notebook agent generally available. AWS previewed cost estimates for agent traces and fleets.",
     "theme": "Agents need defined access to workplace data and predictable recovery when their code fails.",
     "watchNext": [
       "Which Workspace REST operations have equivalent managed tools?",
@@ -216,135 +216,75 @@
       }
     },
     {
-      "id": "the-safety-review-moved-into-the-customers-bucket",
-      "slug": "the-safety-review-moved-into-the-customers-bucket",
-      "title": "The safety review moved into the customer’s bucket.",
-      "summary": "Amazon Bedrock now exposes model-provider access programs as inspectable cloud state, while preview Anthropic safeguards connect retained prompts, automated monitoring, customer-controlled storage, and customer adjudication. The workflow is tangible; its detection quality and safety outcomes remain unpublished.",
-      "topic": "Cloud control planes for frontier-model access, evidence custody, and safety review",
-      "category": "Security & Governance",
+      "id": "aws-puts-a-cost-estimate-on-agent-traces",
+      "slug": "aws-puts-a-cost-estimate-on-agent-traces",
+      "title": "AWS puts a cost estimate on agent traces",
+      "summary": "Two AWS previews show what agent sessions cost and help teams compare spending across accounts.",
+      "topic": "Agent cost attribution and observability",
+      "category": "Infrastructure",
       "signal": "Important",
       "status": "draft",
       "featured": false,
-      "publishedAt": "2026-11-23",
-      "updatedAt": "2026-11-24",
+      "publishedAt": "2026-12-01",
+      "updatedAt": "2026-12-02",
       "author": "Dugi Selmanaj",
       "visual": "governance",
-      "scenario": "A regulated company requests access to a frontier model through its cloud control plane. Administrators approve enrollment with IAM and organization policy, retained prompts land in a customer bucket under a customer key, automated monitoring creates a case, and the customer records whether the event violated policy.",
+      "scenario": "A platform team sees that two agents handled similar tasks, but one cost more. The trace helps it check whether the difference came from model calls, tools, or compute.",
       "facts": [
         {
-          "text": "AWS published the Bedrock Trusted Access announcement with an embedded timestamp of 24 November 2026 at 05:01:14 UTC, inside this edition's research window.",
+          "text": "On December 1, AWS announced preview cost visibility for AgentCore Observability and AWS Agent Registry.",
           "sourceIds": [
-            "aws-bedrock-trusted-access"
+            "aws-cost-launch"
           ],
-          "verifiedAt": "2026-11-24"
+          "verifiedAt": "2026-12-02"
         },
         {
-          "text": "AWS says the Trusted Access Program API is generally available and can discover, request, approve, enroll, disable, and inspect model-provider programs at project, account, or organization scope.",
+          "text": "AWS says Observability shows estimated costs at session, trace and span levels, with separate figures for inference, compute, memory, gateways and tools.",
           "sourceIds": [
-            "aws-bedrock-trusted-access",
-            "aws-trusted-access-docs"
+            "aws-cost-launch"
           ],
-          "verifiedAt": "2026-11-24"
+          "verifiedAt": "2026-12-02"
         },
         {
-          "text": "The first two programs, Anthropic Enterprise Frontier Safeguards and Enterprise Data Controls, are public previews rather than generally available safeguards.",
+          "text": "Registry provides a cross-account cost and usage view for agents on AgentCore Runtime. Both cost previews are available in Oregon, Northern Virginia and Ohio.",
           "sourceIds": [
-            "aws-bedrock-trusted-access",
-            "aws-efs-edc-docs"
+            "aws-cost-launch"
           ],
-          "verifiedAt": "2026-11-24"
-        },
-        {
-          "text": "Under EFS, Bedrock writes prompts and completions to a customer S3 bucket encrypted with a customer KMS key; automated monitoring runs in AWS-operated accounts, potential risks become cases in the customer's bucket, and the customer records violation or no-violation decisions.",
-          "sourceIds": [
-            "aws-bedrock-trusted-access"
-          ],
-          "verifiedAt": "2026-11-24"
-        },
-        {
-          "text": "AWS says EDC uses AWS-managed storage and keys while retaining a customer-review boundary, but the preview documentation says EDC cases are not delivered during preview.",
-          "sourceIds": [
-            "aws-bedrock-trusted-access",
-            "aws-efs-edc-docs"
-          ],
-          "verifiedAt": "2026-11-24"
-        },
-        {
-          "text": "The preview documentation instructs participants to use test accounts and test traffic, excludes PII and PHI, and says enrollment disables zero data retention for covered accounts or projects.",
-          "sourceIds": [
-            "aws-efs-edc-docs"
-          ],
-          "verifiedAt": "2026-11-24"
-        },
-        {
-          "text": "AWS says EFS records normally arrive within minutes but writes may retry for up to 72 hours; loss of required S3 or KMS access can stop covered-model service after 24 hours.",
-          "sourceIds": [
-            "aws-bedrock-trusted-access"
-          ],
-          "verifiedAt": "2026-11-24"
-        },
-        {
-          "text": "The reviewed sources publish no false-positive or false-negative rates, calibration data, case volume, reviewer burden, response time, enforcement outcome, adoption measure, or evidence of reduced misuse.",
-          "sourceIds": [
-            "aws-bedrock-trusted-access",
-            "aws-efs-edc-docs"
-          ],
-          "verifiedAt": "2026-11-24"
+          "verifiedAt": "2026-12-02"
         }
       ],
-      "changed": "A frontier-model provider's special access terms can now be represented as cloud state: eligibility, approval, enrollment scope, retention mode, storage destination, key policy, evidence path, and customer review response. The API is GA, but the first safeguard programs remain preview-bound and operationally incomplete.",
-      "whyItMatters": "Enterprise teams can integrate model-access conditions into IAM, organization policy, storage, key management, evidence retention, and audit workflows instead of treating them as private account-team exceptions. Customer custody of retained evidence is meaningful, but it does not expose or validate the monitoring logic that decides which cases appear.",
-      "technicalImpact": "Separate enrollment authority from model use, log enrollment changes, test S3 and KMS failure paths, monitor evidence-delivery lag, define retention and reviewer access, and preserve incident runbooks for missing or delayed cases. Treat EFS and EDC as previews: do not use regulated data, assume API stability, or rely on an incomplete case interface.",
-      "businessImpact": "A cloud-native contract can make exceptional frontier access easier to audit, but it creates new dependencies and costs around storage, keys, reviewers, data retention, and model availability. Joining changes the zero-data-retention posture, and a broken evidence destination can eventually affect service continuity.",
-      "outlook": "Conditional outlook: if other providers and clouds expose comparable enrollment, evidence, storage, case, and audit contracts—and publish detection and review outcomes—trusted-access programs could become a recognizable governance layer. One vendor's preview implementation does not establish that standard or prove improved safety.",
+      "changed": "Operators can inspect estimated spend alongside execution traces and view cost by agent across supported accounts.",
+      "whyItMatters": "Token prices cannot explain the cost of a task when an agent also uses tools, memory and compute. A trace can help the team decide which part of the workflow to investigate.",
+      "technicalImpact": "Compare runs that performed comparable work and check whether retries or tool calls account for the difference. Confirm which charges are included before mapping trace estimates to billed spend.",
+      "businessImpact": "Platform teams gain a way to discuss cost by workflow and agent owner. Reconcile estimates against invoices before using them to charge teams back.",
+      "outlook": "Conditional outlook: if coverage expands and estimates reconcile with bills, trace-level cost may become a routine input to agent rollout decisions.",
       "uncertainties": [
-        "AWS and Anthropic are the sources for the product behavior; no independent evaluator has published detection-quality or customer-outcome evidence for this implementation.",
-        "Customers control retained-data location, keys, and adjudication under EFS, but automated monitoring runs in AWS-operated accounts and its detection logic is undisclosed.",
-        "EDC cases are not delivered during the preview, so the announced customer-review boundary is not yet an operationally complete case workflow.",
-        "The preview excludes regulated data, has no console, can change APIs and action names, and is limited to specified regions, models, and inference profiles.",
-        "No source reports false positives, false negatives, calibration, case volume, reviewer burden, response SLAs, escalation outcomes, adoption, or measured misuse reduction.",
-        "Disabling zero data retention and coupling model availability to S3 and KMS access can create privacy, resilience, and operational trade-offs."
+        "AWS does not provide an independent accuracy assessment or invoice reconciliation results in this announcement.",
+        "The previews cover three regions and the fleet view is scoped to AgentCore Runtime agents.",
+        "A cheaper trace says nothing about whether the task succeeded or the output was useful."
       ],
-      "analysis": "The safeguard is becoming a contract the customer can inspect. That is progress because evidence location, enrollment authority, and review ownership are architecture—not fine print. But a case in a bucket is still only the output of an undisclosed detector. Custody is not calibration.",
+      "analysis": "A cheap model can still power an expensive workflow. The useful step here is making some of that cost visible where engineers can investigate it. Add a task success measure before optimizing for the cheapest trace.",
       "sources": [
         {
-          "id": "aws-bedrock-trusted-access",
-          "title": "Introducing the Amazon Bedrock Trusted Access API with Anthropic's Enterprise Frontier Safeguards and Enterprise Data Controls",
+          "id": "aws-cost-launch",
+          "title": "Amazon Bedrock AgentCore adds cost visibility for every agent and fleet, plus lower-cost evaluations",
           "publisher": "Amazon Web Services",
-          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-the-amazon-bedrock-trusted-access-api-with-anthropics-enterprise-frontier-safeguards-and-enterprise-data-controls/",
-          "publishedAt": "2026-11-23",
-          "accessedAt": "2026-11-24",
-          "kind": "primary"
-        },
-        {
-          "id": "aws-trusted-access-docs",
-          "title": "Trusted access programs in Amazon Bedrock",
-          "publisher": "Amazon Web Services",
-          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/trusted-access-programs.html",
-          "publishedAt": "2026-11-23",
-          "accessedAt": "2026-11-24",
-          "kind": "primary"
-        },
-        {
-          "id": "aws-efs-edc-docs",
-          "title": "Enterprise Frontier Safeguards and Enterprise Data Controls on Amazon Bedrock",
-          "publisher": "Amazon Web Services",
-          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/anthropic-efs-enterprise-data-controls.html",
-          "publishedAt": "2026-11-23",
-          "accessedAt": "2026-11-24",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/",
+          "publishedAt": "2026-12-01",
+          "accessedAt": "2026-12-02",
           "kind": "primary"
         }
       ],
-      "sourceNote": "AWS provides the launch facts, API behavior, preview boundaries, evidence flow, and operational limitations. The sources establish product behavior rather than independent safety effectiveness. The edition distinguishes GA API infrastructure from preview EFS and EDC programs and treats customer custody of evidence separately from custody or transparency of the monitoring implementation.",
+      "sourceNote": "AWS documents preview scope and capabilities. The cost estimates and their accuracy were not independently tested.",
       "review": {
-        "status": "approved",
-        "factCheck": true,
-        "rightsCheck": true,
-        "fairnessCheck": true,
-        "copyCheck": true,
-        "reviewer": "Dugi Selmanaj",
-        "reviewedAt": "2026-11-24",
-        "notes": "The embedded publication timestamp, GA/preview split, enrollment scopes, IAM and SCP controls, EFS storage and review path, EDC case limitation, ZDR change, regional and data restrictions, delivery retry, service-coupling behavior, and missing effectiveness metrics were checked."
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "AWS announcement checked. Human editorial approval pending."
       }
     },
     {
