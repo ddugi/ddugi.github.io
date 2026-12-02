@@ -1,0 +1,47 @@
+{
+  "run_date": "2026-12-02",
+  "research_window": {
+    "start": "2026-11-24T09:40:32Z",
+    "end": "2026-12-02T07:58:54Z"
+  },
+  "status": "awaiting_editorial_approval",
+  "checked_primary_sources": [
+    "https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/",
+    "https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-policy-3-p-guardrails/",
+    "https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/",
+    "https://aws.amazon.com/about-aws/whats-new/2026/08/aws-agent-registry-generally-available/"
+  ],
+  "accepted": [
+    {
+      "story_id": "aws-puts-a-cost-estimate-on-agent-traces",
+      "source_publication_date": "2026-12-01",
+      "action": "new_draft",
+      "reason": "Session and trace estimates are a distinct operational capability; the story separates preview coverage from billing accuracy."
+    }
+  ],
+  "rejected": [
+    {
+      "candidate": "AgentCore third-party guardrails",
+      "source_publication_date": "2026-12-01",
+      "reason": "A real addition at the policy layer. Held for a separate comparison with existing AWS enforcement coverage and verification of which actions each integration actually covers."
+    },
+    {
+      "candidate": "Amazon Ergo keynote performance claims",
+      "source_publication_date": "2026-12-01",
+      "reason": "Vendor benchmarks and throughput figures need a close comparison of run settings and workload costs before supporting a performance story."
+    },
+    {
+      "candidate": "AWS Agent Registry organization auto-detection",
+      "source_publication_date": "2026-08-31",
+      "reason": "Already documented at general availability in August; not a new December launch."
+    }
+  ],
+  "emerging_trends_detected": 0,
+  "notes": "Follow-up to prior audits in the open publication window. The final already-published carryover was removed only from the draft selection to stay within the five-story limit. The public edition, Signal Map and publication cursor are unchanged.",
+  "publication": {
+    "pull_request": null,
+    "commit": null,
+    "live_edition_changed": false,
+    "verified_url": null
+  }
+}
