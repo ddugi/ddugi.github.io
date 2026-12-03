@@ -1,0 +1,42 @@
+{
+  "run_date": "2026-12-03",
+  "research_window": {
+    "start": "2026-11-24T09:40:32Z",
+    "end": "2026-12-03T08:03:52Z"
+  },
+  "status": "awaiting_editorial_approval",
+  "checked_primary_sources": [
+    "https://www.anthropic.com/document/aug-2026-risk-report-review",
+    "https://www.anthropic.com/responsible-scaling-policy",
+    "https://docs.cloud.google.com/release-notes/#December_02_2026",
+    "https://aws.amazon.com/events/reinvent/livestream/"
+  ],
+  "accepted": [
+    {
+      "story_id": "anthropic-publishes-excerpts-from-its-internal-risk-review",
+      "source_publication_date": "2026-12-02",
+      "action": "new_draft",
+      "reason": "Selected internal objections and responses make one part of the safety review process visible; the excerpts cannot demonstrate overall rigor."
+    }
+  ],
+  "rejected": [
+    {
+      "candidate": "Google Cloud API Gateway agent skills",
+      "source_publication_date": "2026-12-02",
+      "reason": "Useful product guidance for existing workflows; the release note does not show a new enforcement mechanism or validate the configurations produced."
+    },
+    {
+      "candidate": "AWS re:Invent Data and AI keynote schedule",
+      "source_publication_date": null,
+      "reason": "An agenda describes planned topics but does not establish a dated launch or availability."
+    }
+  ],
+  "emerging_trends_detected": 0,
+  "notes": "Prior audits cover the earlier part of the open publication window. Edition 46 already has five pending stories. The new draft is queued separately in Edition 47. The live edition, map and successful-publication cursor are unchanged.",
+  "publication": {
+    "pull_request": null,
+    "commit": null,
+    "live_edition_changed": false,
+    "verified_url": null
+  }
+}
