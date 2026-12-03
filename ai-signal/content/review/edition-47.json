@@ -1,0 +1,339 @@
+{
+  "schemaVersion": 1,
+  "edition": {
+    "id": "edition-47",
+    "title": "What a safety report leaves open",
+    "status": "editorial-review",
+    "preparedAt": "2026-12-03",
+    "publicationDate": null,
+    "editor": "Dugi Selmanaj",
+    "note": "One new draft and two published reference stories. Edition 46 is unchanged; reconcile carryovers with the then-current issue before promotion."
+  },
+  "signalMapChanges": [],
+  "weekly": {
+    "title": "What a safety report leaves open",
+    "intro": "Anthropic published selected objections from an internal risk review. Two previously published stories provide context on safety evidence and limits.",
+    "theme": "What evidence is visible, who can challenge it, and how unresolved issues are tracked.",
+    "watchNext": [
+      "Do follow-up reports show which objections were resolved and by what evidence?"
+    ],
+    "closing": "Ask for the review record and the follow-up, alongside the final assessment."
+  },
+  "stories": [
+    {
+      "id": "anthropic-publishes-excerpts-from-its-internal-risk-review",
+      "slug": "anthropic-publishes-excerpts-from-its-internal-risk-review",
+      "title": "Anthropic publishes excerpts from its internal risk review",
+      "summary": "Selected comments show how internal reviewers challenged the August risk report and how Anthropic says it responded.",
+      "topic": "Internal challenge and public safety evidence",
+      "category": "Security & Governance",
+      "signal": "Important",
+      "status": "draft",
+      "featured": true,
+      "publishedAt": "2026-12-02",
+      "updatedAt": "2026-12-03",
+      "author": "Dugi Selmanaj",
+      "visual": "governance",
+      "scenario": "A safety reviewer flags a gap between the evidence and a conclusion. A public response distinguishes work already completed from work still planned.",
+      "facts": [
+        {
+          "text": "On December 2, Anthropic published edited excerpts from an internal review written in August 2026 about its August Risk Report.",
+          "sourceIds": [
+            "anthropic-review"
+          ],
+          "verifiedAt": "2026-12-03"
+        },
+        {
+          "text": "The authors describe reviewing underlying evidence, giving feedback while the report was in draft, and sending unresolved comments to internal decision makers.",
+          "sourceIds": [
+            "anthropic-review"
+          ],
+          "verifiedAt": "2026-12-03"
+        },
+        {
+          "text": "The publication pairs selected comments with updates on how Anthropic says it responded or plans to respond.",
+          "sourceIds": [
+            "anthropic-review"
+          ],
+          "verifiedAt": "2026-12-03"
+        },
+        {
+          "text": "The authors say the selection is not representative of the full review and that their work complements external evaluations rather than replacing them.",
+          "sourceIds": [
+            "anthropic-review"
+          ],
+          "verifiedAt": "2026-12-03"
+        }
+      ],
+      "changed": "Readers can now see examples of internal objections and follow-up status that were not visible in the August risk report alone.",
+      "whyItMatters": "A risk report shows the conclusions a company chose to publish. A record of objections helps readers ask which conclusions were contested and what evidence or action would close the disagreement.",
+      "technicalImpact": "Keep a review record that distinguishes weaknesses in measurement, risks in practice and wording problems. Link material findings to the evidence, an owner and a follow-up check.",
+      "businessImpact": "Risk teams can ask for examples of how challenges were resolved before relying on a vendor assessment. Selected excerpts can guide due diligence but are insufficient on their own.",
+      "outlook": "Conditional outlook: if labs publish comparable follow-ups across multiple reports, readers could track which issues were fixed, which remain open and which recur.",
+      "uncertainties": [
+        "Anthropic chose which passages to release and withheld some material, so the public sample cannot establish the severity or frequency of issues across the full review.",
+        "The authors work for Anthropic. Access to internal evidence can sharpen the review, but it does not provide external independence.",
+        "The response notes report actions and plans from Anthropic; the publication does not independently verify their effectiveness."
+      ],
+      "analysis": "Showing disagreement is useful because readers can inspect some of the reasoning behind an assessment. The stronger test is whether the next report shows what happened to the concerns that stayed open.",
+      "sources": [
+        {
+          "id": "anthropic-review",
+          "title": "Excerpts from an internal adversarial review of the August 2026 Risk Report",
+          "publisher": "Anthropic",
+          "url": "https://www.anthropic.com/document/aug-2026-risk-report-review",
+          "publishedAt": "2026-12-02",
+          "accessedAt": "2026-12-03",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "The source contains selected internal comments and Anthropic response notes. Editorial conclusions concern the review process only.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Public excerpts and dated release note checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "the-safety-review-moved-into-the-customers-bucket",
+      "slug": "the-safety-review-moved-into-the-customers-bucket",
+      "title": "The safety review moved into the customer’s bucket.",
+      "summary": "Amazon Bedrock now exposes model-provider access programs as inspectable cloud state, while preview Anthropic safeguards connect retained prompts, automated monitoring, customer-controlled storage, and customer adjudication. The workflow is tangible; its detection quality and safety outcomes remain unpublished.",
+      "topic": "Cloud control planes for frontier-model access, evidence custody, and safety review",
+      "category": "Security & Governance",
+      "signal": "Important",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-11-23",
+      "updatedAt": "2026-11-24",
+      "author": "Dugi Selmanaj",
+      "visual": "governance",
+      "scenario": "A regulated company requests access to a frontier model through its cloud control plane. Administrators approve enrollment with IAM and organization policy, retained prompts land in a customer bucket under a customer key, automated monitoring creates a case, and the customer records whether the event violated policy.",
+      "facts": [
+        {
+          "text": "AWS published the Bedrock Trusted Access announcement with an embedded timestamp of 24 November 2026 at 05:01:14 UTC, inside this edition's research window.",
+          "sourceIds": [
+            "aws-bedrock-trusted-access"
+          ],
+          "verifiedAt": "2026-11-24"
+        },
+        {
+          "text": "AWS says the Trusted Access Program API is generally available and can discover, request, approve, enroll, disable, and inspect model-provider programs at project, account, or organization scope.",
+          "sourceIds": [
+            "aws-bedrock-trusted-access",
+            "aws-trusted-access-docs"
+          ],
+          "verifiedAt": "2026-11-24"
+        },
+        {
+          "text": "The first two programs, Anthropic Enterprise Frontier Safeguards and Enterprise Data Controls, are public previews rather than generally available safeguards.",
+          "sourceIds": [
+            "aws-bedrock-trusted-access",
+            "aws-efs-edc-docs"
+          ],
+          "verifiedAt": "2026-11-24"
+        },
+        {
+          "text": "Under EFS, Bedrock writes prompts and completions to a customer S3 bucket encrypted with a customer KMS key; automated monitoring runs in AWS-operated accounts, potential risks become cases in the customer's bucket, and the customer records violation or no-violation decisions.",
+          "sourceIds": [
+            "aws-bedrock-trusted-access"
+          ],
+          "verifiedAt": "2026-11-24"
+        },
+        {
+          "text": "AWS says EDC uses AWS-managed storage and keys while retaining a customer-review boundary, but the preview documentation says EDC cases are not delivered during preview.",
+          "sourceIds": [
+            "aws-bedrock-trusted-access",
+            "aws-efs-edc-docs"
+          ],
+          "verifiedAt": "2026-11-24"
+        },
+        {
+          "text": "The preview documentation instructs participants to use test accounts and test traffic, excludes PII and PHI, and says enrollment disables zero data retention for covered accounts or projects.",
+          "sourceIds": [
+            "aws-efs-edc-docs"
+          ],
+          "verifiedAt": "2026-11-24"
+        },
+        {
+          "text": "AWS says EFS records normally arrive within minutes but writes may retry for up to 72 hours; loss of required S3 or KMS access can stop covered-model service after 24 hours.",
+          "sourceIds": [
+            "aws-bedrock-trusted-access"
+          ],
+          "verifiedAt": "2026-11-24"
+        },
+        {
+          "text": "The reviewed sources publish no false-positive or false-negative rates, calibration data, case volume, reviewer burden, response time, enforcement outcome, adoption measure, or evidence of reduced misuse.",
+          "sourceIds": [
+            "aws-bedrock-trusted-access",
+            "aws-efs-edc-docs"
+          ],
+          "verifiedAt": "2026-11-24"
+        }
+      ],
+      "changed": "A frontier-model provider's special access terms can now be represented as cloud state: eligibility, approval, enrollment scope, retention mode, storage destination, key policy, evidence path, and customer review response. The API is GA, but the first safeguard programs remain preview-bound and operationally incomplete.",
+      "whyItMatters": "Enterprise teams can integrate model-access conditions into IAM, organization policy, storage, key management, evidence retention, and audit workflows instead of treating them as private account-team exceptions. Customer custody of retained evidence is meaningful, but it does not expose or validate the monitoring logic that decides which cases appear.",
+      "technicalImpact": "Separate enrollment authority from model use, log enrollment changes, test S3 and KMS failure paths, monitor evidence-delivery lag, define retention and reviewer access, and preserve incident runbooks for missing or delayed cases. Treat EFS and EDC as previews: do not use regulated data, assume API stability, or rely on an incomplete case interface.",
+      "businessImpact": "A cloud-native contract can make exceptional frontier access easier to audit, but it creates new dependencies and costs around storage, keys, reviewers, data retention, and model availability. Joining changes the zero-data-retention posture, and a broken evidence destination can eventually affect service continuity.",
+      "outlook": "Conditional outlook: if other providers and clouds expose comparable enrollment, evidence, storage, case, and audit contracts—and publish detection and review outcomes—trusted-access programs could become a recognizable governance layer. One vendor's preview implementation does not establish that standard or prove improved safety.",
+      "uncertainties": [
+        "AWS and Anthropic are the sources for the product behavior; no independent evaluator has published detection-quality or customer-outcome evidence for this implementation.",
+        "Customers control retained-data location, keys, and adjudication under EFS, but automated monitoring runs in AWS-operated accounts and its detection logic is undisclosed.",
+        "EDC cases are not delivered during the preview, so the announced customer-review boundary is not yet an operationally complete case workflow.",
+        "The preview excludes regulated data, has no console, can change APIs and action names, and is limited to specified regions, models, and inference profiles.",
+        "No source reports false positives, false negatives, calibration, case volume, reviewer burden, response SLAs, escalation outcomes, adoption, or measured misuse reduction.",
+        "Disabling zero data retention and coupling model availability to S3 and KMS access can create privacy, resilience, and operational trade-offs."
+      ],
+      "analysis": "The safeguard is becoming a contract the customer can inspect. That is progress because evidence location, enrollment authority, and review ownership are architecture—not fine print. But a case in a bucket is still only the output of an undisclosed detector. Custody is not calibration.",
+      "sources": [
+        {
+          "id": "aws-bedrock-trusted-access",
+          "title": "Introducing the Amazon Bedrock Trusted Access API with Anthropic's Enterprise Frontier Safeguards and Enterprise Data Controls",
+          "publisher": "Amazon Web Services",
+          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-the-amazon-bedrock-trusted-access-api-with-anthropics-enterprise-frontier-safeguards-and-enterprise-data-controls/",
+          "publishedAt": "2026-11-23",
+          "accessedAt": "2026-11-24",
+          "kind": "primary"
+        },
+        {
+          "id": "aws-trusted-access-docs",
+          "title": "Trusted access programs in Amazon Bedrock",
+          "publisher": "Amazon Web Services",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/trusted-access-programs.html",
+          "publishedAt": "2026-11-23",
+          "accessedAt": "2026-11-24",
+          "kind": "primary"
+        },
+        {
+          "id": "aws-efs-edc-docs",
+          "title": "Enterprise Frontier Safeguards and Enterprise Data Controls on Amazon Bedrock",
+          "publisher": "Amazon Web Services",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/anthropic-efs-enterprise-data-controls.html",
+          "publishedAt": "2026-11-23",
+          "accessedAt": "2026-11-24",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "AWS provides the launch facts, API behavior, preview boundaries, evidence flow, and operational limitations. The sources establish product behavior rather than independent safety effectiveness. The edition distinguishes GA API infrastructure from preview EFS and EDC programs and treats customer custody of evidence separately from custody or transparency of the monitoring implementation.",
+      "review": {
+        "status": "approved",
+        "factCheck": true,
+        "rightsCheck": true,
+        "fairnessCheck": true,
+        "copyCheck": true,
+        "reviewer": "Dugi Selmanaj",
+        "reviewedAt": "2026-11-24",
+        "notes": "The embedded publication timestamp, GA/preview split, enrollment scopes, IAM and SCP controls, EFS storage and review path, EDC case limitation, ZDR change, regional and data restrictions, delivery retry, service-coupling behavior, and missing effectiveness metrics were checked."
+      }
+    },
+    {
+      "id": "the-safety-limit-moved-upstream",
+      "slug": "the-safety-limit-moved-upstream",
+      "title": "The safety limit moved upstream.",
+      "summary": "OpenAI disclosed internal pretraining-loss measurements and proposed using comparable upstream metrics to pace frontier development against monitoring milestones. The signal is a governance proposal—not a universal intelligence score, causal risk threshold, adopted standard, or independently reproduced result.",
+      "topic": "Upstream capability metrics and frontier-development pacing",
+      "category": "Security & Governance",
+      "signal": "Important",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-11-22",
+      "updatedAt": "2026-11-23",
+      "author": "Dugi Selmanaj",
+      "visual": "governance",
+      "scenario": "A frontier lab watches a held-out pretraining metric before the model reaches a familiar benchmark or deployment gate. Crossing a pre-registered threshold does not prove a capability, but it pauses further scaling until an agreed monitoring or interpretability milestone is ready and independently checked.",
+      "facts": [
+        {
+          "text": "OpenAI published Perplexity and Intelligence on 22 November 2026 and reported approximate log-perplexity values measured on a fixed snapshot of an internal code dataset.",
+          "sourceIds": [
+            "openai-perplexity-intelligence"
+          ],
+          "verifiedAt": "2026-11-23"
+        },
+        {
+          "text": "OpenAI reports approximately 0.99 for GPT-3.5, 0.91 for GPT-4, values below 0.8 for newer systems it associates with stronger cybersecurity and mathematics capability, and about 0.76 for a model it says began producing groundbreaking mathematical results.",
+          "sourceIds": [
+            "openai-perplexity-intelligence"
+          ],
+          "verifiedAt": "2026-11-23"
+        },
+        {
+          "text": "The article proposes that frontier developers establish shared norms for comparing pretraining loss and consider development limits tied to monitoring or interpretability milestones.",
+          "sourceIds": [
+            "openai-perplexity-intelligence"
+          ],
+          "verifiedAt": "2026-11-23"
+        },
+        {
+          "text": "OpenAI's suggested shared limit is a proposal rather than a current rule or adopted cross-lab standard.",
+          "sourceIds": [
+            "openai-perplexity-intelligence"
+          ],
+          "verifiedAt": "2026-11-23"
+        },
+        {
+          "text": "OpenAI forecasts that further transformative capabilities could emerge around a 0.68 to 0.7 log-perplexity range; the article presents this as an extrapolation, not an observed result or release roadmap.",
+          "sourceIds": [
+            "openai-perplexity-intelligence"
+          ],
+          "verifiedAt": "2026-11-23"
+        },
+        {
+          "text": "OpenAI states that dataset choice complicates cross-lab comparison, loss does not directly correspond to an actionable task, post-training methods can add capability without reducing pretraining loss, and the theoretical loss floor is unknown.",
+          "sourceIds": [
+            "openai-perplexity-intelligence"
+          ],
+          "verifiedAt": "2026-11-23"
+        },
+        {
+          "text": "The article does not publish the held-out dataset, evaluation code, exact model-by-model measurements, uncertainty intervals, run variance, contamination analysis, or external audit.",
+          "sourceIds": [
+            "openai-perplexity-intelligence"
+          ],
+          "verifiedAt": "2026-11-23"
+        }
+      ],
+      "changed": "A frontier laboratory has made an upstream training metric part of public governance discussion and attached a concrete pacing idea to it. The new artifact is not a verified capability threshold. It is a proposal to define a limit before downstream evaluations fully reveal what a model can do.",
+      "whyItMatters": "Capability benchmarks change, saturate, and often describe risk after training has already produced it. A comparable upstream measure could create earlier warning and a decision point—if laboratories publish compatible evaluations, pre-register triggers, and bind those triggers to auditable consequences rather than treating the metric as explanatory branding.",
+      "technicalImpact": "Treat pretraining loss as one monitoring input, not a general-intelligence score. Fix and document evaluation datasets, separate pretraining from post-training and inference-time gains, report uncertainty and run variance, test for contamination, preserve downstream task evaluations, and define the exact operational action attached to each threshold.",
+      "businessImpact": "Boards, regulators, and frontier-lab risk teams may gain an earlier planning signal for monitoring investment and deployment gates. A private, lab-specific metric can also create false precision, competitive disclosure risk, and governance theater if other developers cannot reproduce it or if crossing a line has no enforceable consequence.",
+      "outlook": "Conditional outlook: if several laboratories publish comparable held-out evaluations, pre-register thresholds, and connect them to enforceable monitoring or interpretability milestones, upstream loss could become one input to frontier pacing. If datasets remain private and incomparable, it will remain an internal progress measure presented as a shared standard.",
+      "uncertainties": [
+        "All measurements, historical associations, and forecasts are reported by OpenAI and have not been independently reproduced on the unpublished internal dataset.",
+        "The disclosed values are approximate and lack uncertainty intervals, run variance, exact model-by-model tables, contamination analysis, and external audit.",
+        "Correlation between lower loss and selected historical capabilities does not establish a causal threshold for any future capability or risk.",
+        "Tools, scaffolding, post-training, inference-time reasoning, and deployment context can materially change capability without a corresponding change in this pretraining metric.",
+        "Different laboratories use different datasets and mixtures, limiting direct cross-lab comparison unless they agree on a common evaluation protocol.",
+        "The proposed pacing limit is not an adopted OpenAI policy, cross-lab agreement, regulatory rule, or enforceable standard in the reviewed source.",
+        "The 0.68 to 0.7 range is an extrapolated forecast rather than an observed capability transition or release plan."
+      ],
+      "analysis": "A number becomes governance only when crossing it changes what happens next. OpenAI has supplied an unusual upstream measurement and a proposal for a brake. The hard work begins where the chart ends: comparable data, independent scrutiny, a pre-registered trigger, and consequences that survive competitive pressure.",
+      "sources": [
+        {
+          "id": "openai-perplexity-intelligence",
+          "title": "Perplexity and Intelligence",
+          "publisher": "OpenAI",
+          "url": "https://openai.com/index/perplexity-and-intelligence/",
+          "publishedAt": "2026-11-22",
+          "accessedAt": "2026-11-23",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "OpenAI is both the source of the internal measurements and the author of the interpretation, forecast, and pacing proposal. This story keeps those four layers separate and does not treat the private dataset, approximate historical relationship, forecast range, or proposed limit as independently validated or adopted.",
+      "review": {
+        "status": "approved",
+        "factCheck": true,
+        "rightsCheck": true,
+        "fairnessCheck": true,
+        "copyCheck": true,
+        "reviewer": "Dugi Selmanaj",
+        "reviewedAt": "2026-11-23",
+        "notes": "The OpenAI article's approximate internal measurements, dataset description, stated limitations, forecast language, and shared-pacing proposal were checked. Copy separates measurement, interpretation, extrapolation, and proposal and avoids presenting perplexity as a universal intelligence score or adopted safety threshold."
+      }
+    }
+  ]
+}
