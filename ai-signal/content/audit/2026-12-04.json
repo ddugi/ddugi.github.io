@@ -1,0 +1,42 @@
+{
+  "run_date": "2026-12-04",
+  "research_window": {
+    "start": "2026-11-24T09:40:32Z",
+    "end": "2026-12-04T09:29:53Z"
+  },
+  "status": "awaiting_editorial_approval",
+  "checked_primary_sources": [
+    "https://docs.cloud.google.com/release-notes#December_03_2026",
+    "https://docs.cloud.google.com/release-notes#November_30_2026",
+    "https://docs.cloud.google.com/vertex-ai/docs/release-notes#November_10_2026",
+    "https://aws.amazon.com/events/reinvent/livestream/"
+  ],
+  "accepted": [
+    {
+      "story_id": "google-makes-its-workbench-agent-generally-available",
+      "source_publication_date": "2026-12-03",
+      "action": "updated_draft",
+      "reason": "The removal makes the existing Workbench GA story actionable for teams refreshing images and is part of the same migration."
+    }
+  ],
+  "rejected": [
+    {
+      "candidate": "Apigee X 1-18-0-apigee-11",
+      "source_publication_date": "2026-12-03",
+      "reason": "Useful maintenance for Apigee operators; no distinct AI platform change for this edition."
+    },
+    {
+      "candidate": "AWS re:Invent keynote schedule",
+      "source_publication_date": null,
+      "reason": "A schedule is not evidence that a specific feature shipped; no separate signal from this source."
+    }
+  ],
+  "emerging_trends_detected": 0,
+  "notes": "Follow-up to prior audits in the open publication window. Edition 46 stays at five pending stories. Edition 47, the public edition, Signal Map and publication cursor are unchanged.",
+  "publication": {
+    "pull_request": null,
+    "commit": null,
+    "live_edition_changed": false,
+    "verified_url": null
+  }
+}
