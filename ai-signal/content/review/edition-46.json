@@ -4,7 +4,7 @@
     "id": "edition-46",
     "title": "What agents can access and where their code runs",
     "status": "editorial-review",
-    "preparedAt": "2026-12-02",
+    "preparedAt": "2026-12-04",
     "publicationDate": null,
     "editor": "Dugi Selmanaj",
     "note": "Five new stories await human editorial approval."
@@ -27,7 +27,7 @@
   ],
   "weekly": {
     "title": "What agents can access and where their code runs",
-    "intro": "Google announced a deadline for agent access to Workspace. AWS previewed a way to manage isolated execution inside durable workflows. Together AI released a tool for testing whether coding agents can use a platform. Google made its notebook agent generally available. AWS previewed cost estimates for agent traces and fleets.",
+    "intro": "Google announced a deadline for agent access to Workspace. AWS previewed a way to manage isolated execution inside durable workflows. Together AI released a tool for testing whether coding agents can use a platform. Google made its notebook agent generally available and removed the legacy CLI from new images. AWS previewed cost estimates for agent traces and fleets.",
     "theme": "Agents need defined access to workplace data and predictable recovery when their code fails.",
     "watchNext": [
       "Which Workspace REST operations have equivalent managed tools?",
@@ -291,14 +291,14 @@
       "id": "google-makes-its-workbench-agent-generally-available",
       "slug": "google-makes-its-workbench-agent-generally-available",
       "title": "Google’s notebook agent goes generally available",
-      "summary": "Antigravity CLI is generally available in supported Agent Platform Workbench images and is enabled by default on new instances.",
+      "summary": "Antigravity CLI is generally available on supported Workbench images and enabled by default on new instances. Google has also removed the legacy Gemini CLI from new images.",
       "topic": "Agent defaults in managed notebook environments",
       "category": "Agents",
       "signal": "Important",
       "status": "draft",
       "featured": false,
       "publishedAt": "2026-11-30",
-      "updatedAt": "2026-12-01",
+      "updatedAt": "2026-12-04",
       "author": "Dugi Selmanaj",
       "visual": "governance",
       "scenario": "A platform team reviews a new notebook image and discovers that the terminal includes an agent. The team checks what the notebook identity can access before handing the image to researchers.",
@@ -324,17 +324,25 @@
             "google-cloud-nov30"
           ],
           "verifiedAt": "2026-12-01"
+        },
+        {
+          "text": "On December 3, Google documented the removal of the legacy Gemini CLI and its JupyterLab launcher from new Agent Platform Workbench VM and custom container images. Google directs users on supported images to Antigravity CLI.",
+          "sourceIds": [
+            "google-cloud-dec03"
+          ],
+          "verifiedAt": "2026-12-04"
         }
       ],
-      "changed": "The Workbench integration moved from preview to general availability. The agent was already enabled by default on new instances during preview; GA does not establish a new default or new permissions.",
+      "changed": "The Workbench integration moved from preview to general availability. The agent was already enabled by default on new instances during preview; GA does not establish a new default or new permissions. Google subsequently documented the legacy CLI removal from new images, making the transition concrete for teams rebuilding notebook environments.",
       "whyItMatters": "The notebook image is now a place to inventory agent access. An installed agent can help users exercise permissions their environment already has, so a review of the model alone misses part of the picture.",
-      "technicalImpact": "Check which images are eligible, what credentials and network access notebook sessions have, and whether the instance should expose the CLI. Keep identity permissions narrow independently of the CLI setting.",
+      "technicalImpact": "Check which images are eligible, what credentials and network access notebook sessions have, and whether the instance should expose the CLI. Keep identity permissions narrow independently of the CLI setting. Before rebuilding, inventory scripts and onboarding materials that assume the old CLI or launcher is present.",
       "businessImpact": "Teams can standardize notebook assistance without a separate install. They still need a clear owner for feature settings and exceptions on shared or governed images.",
       "outlook": "Conditional outlook: if agents become common defaults in managed notebook images, platform teams may start reviewing them as part of normal image approval.",
       "uncertainties": [
         "The release note does not show adoption, productivity gains or incident rates.",
         "The default concerns new instances on supported images; the announcement does not establish that existing instances changed.",
-        "The feature’s presence does not establish that it has broader permissions than the notebook environment already allows."
+        "The feature’s presence does not establish that it has broader permissions than the notebook environment already allows.",
+        "The removal note covers new images. It does not show that existing instances changed or that every script targeting the old CLI works with its replacement."
       ],
       "analysis": "The useful question is what this notebook can do once an agent helps operate it. GA makes that a question for the person who owns the image, the credentials and the network policy.",
       "sources": [
@@ -355,9 +363,18 @@
           "publishedAt": "2026-11-10",
           "accessedAt": "2026-12-01",
           "kind": "primary"
+        },
+        {
+          "id": "google-cloud-dec03",
+          "title": "Google Cloud release notes — December 3, 2026",
+          "publisher": "Google Cloud",
+          "url": "https://docs.cloud.google.com/release-notes#December_03_2026",
+          "publishedAt": "2026-12-03",
+          "accessedAt": "2026-12-04",
+          "kind": "primary"
         }
       ],
-      "sourceNote": "Google documents availability and defaults. The operational implications are editorial analysis.",
+      "sourceNote": "Google documents the preview and GA defaults and separately records the legacy CLI removal. Migration implications are editorial analysis.",
       "review": {
         "status": "pending",
         "factCheck": false,
@@ -366,7 +383,7 @@
         "copyCheck": false,
         "reviewer": "",
         "reviewedAt": null,
-        "notes": "Release and preview notes checked. Human editorial approval pending."
+        "notes": "GA, preview and removal notes checked. Human editorial approval pending."
       }
     },
     {
