@@ -4,18 +4,19 @@
     "id": "edition-47",
     "title": "What a safety report leaves open",
     "status": "editorial-review",
-    "preparedAt": "2026-12-03",
+    "preparedAt": "2026-12-05",
     "publicationDate": null,
     "editor": "Dugi Selmanaj",
-    "note": "One new draft and two published reference stories. Edition 46 is unchanged; reconcile carryovers with the then-current issue before promotion."
+    "note": "Two new drafts and two published reference stories. Reconcile carryovers with the then-current issue before promotion."
   },
   "signalMapChanges": [],
   "weekly": {
     "title": "What a safety report leaves open",
-    "intro": "Anthropic published selected objections from an internal risk review. Two previously published stories provide context on safety evidence and limits.",
+    "intro": "Anthropic published selected objections from an internal risk review. Two previously published stories provide context on safety evidence and limits. Anthropic also released a beta Terraform provider for selected Claude resources.",
     "theme": "What evidence is visible, who can challenge it, and how unresolved issues are tracked.",
     "watchNext": [
-      "Do follow-up reports show which objections were resolved and by what evidence?"
+      "Do follow-up reports show which objections were resolved and by what evidence?",
+      "Which agent settings can teams manage consistently across platforms?"
     ],
     "closing": "Ask for the review record and the follow-up, alongside the final assessment."
   },
@@ -97,6 +98,95 @@
         "reviewer": "",
         "reviewedAt": null,
         "notes": "Public excerpts and dated release note checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "anthropic-brings-agent-configuration-into-terraform",
+      "slug": "anthropic-brings-agent-configuration-into-terraform",
+      "title": "Anthropic brings agent configuration into Terraform",
+      "summary": "A beta provider lets teams manage selected Claude workspaces, identities and agent resources as code. Coverage depends on the platform.",
+      "topic": "Infrastructure as code for managed agents",
+      "category": "Infrastructure",
+      "signal": "Important",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-12-03",
+      "updatedAt": "2026-12-05",
+      "author": "Dugi Selmanaj",
+      "visual": "governance",
+      "scenario": "A platform team reviews a proposed agent configuration and the service account changes it requires in the same Terraform plan.",
+      "facts": [
+        {
+          "text": "On December 3, Anthropic announced its beta Terraform provider, published in the registry under anthropics/anthropic.",
+          "sourceIds": [
+            "claude-notes",
+            "tf-registry"
+          ],
+          "verifiedAt": "2026-12-05"
+        },
+        {
+          "text": "The release lists organization resources including workspaces, service accounts and workload identity federation rules, plus managed-agent resources including agents, environments, vaults and skills.",
+          "sourceIds": [
+            "claude-notes"
+          ],
+          "verifiedAt": "2026-12-05"
+        },
+        {
+          "text": "Supported resources vary by platform. Anthropic lists agents, memory stores and memories for Claude Managed Agents on Amazon Bedrock.",
+          "sourceIds": [
+            "claude-notes"
+          ],
+          "verifiedAt": "2026-12-05"
+        },
+        {
+          "text": "Anthropic’s provider documentation says Terraform state can contain agents’ MCP server URLs.",
+          "sourceIds": [
+            "tf-registry"
+          ],
+          "verifiedAt": "2026-12-05"
+        }
+      ],
+      "changed": "Teams can express supported Claude control-plane resources in Terraform configuration and review proposed changes as part of their existing infrastructure workflow.",
+      "whyItMatters": "When agent settings and access rules are changed in a console, they can be hard to review together. Putting supported settings into a plan gives a reviewer a chance to see the connection before applying a change.",
+      "technicalImpact": "Check resource coverage for the target platform. Start with a low-risk workspace, review plans and protect state as operational data.",
+      "businessImpact": "Platform owners can use existing approval practices for some agent configuration. Consolidating that work still depends on support for the resources teams actually use.",
+      "outlook": "Conditional outlook: if coverage broadens and the provider stabilizes, agent configuration could become part of routine infrastructure reviews.",
+      "uncertainties": [
+        "This is a beta; the release does not establish stability or complete coverage.",
+        "A Terraform plan describes resource changes. It does not show which actions an agent will take at runtime.",
+        "Teams still need a plan for settings and resources the provider cannot manage."
+      ],
+      "analysis": "The useful change is a reviewable diff for part of the agent control plane. Keep that review separate from runtime oversight and from protecting the details written into state.",
+      "sources": [
+        {
+          "id": "claude-notes",
+          "title": "Claude Platform release notes — December 3, 2026",
+          "publisher": "Anthropic",
+          "url": "https://platform.claude.com/docs/en/release-notes/overview?entry=september-28-2026",
+          "publishedAt": "2026-12-03",
+          "accessedAt": "2026-12-05",
+          "kind": "primary"
+        },
+        {
+          "id": "tf-registry",
+          "title": "Anthropic Terraform provider documentation",
+          "publisher": "Anthropic",
+          "url": "https://registry.terraform.io/providers/anthropics/anthropic/latest/docs",
+          "publishedAt": "2026-12-03",
+          "accessedAt": "2026-12-05",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "Anthropic documents beta scope and state behavior. No deployment or reliability test was performed.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Release notes and registry listing checked. Human editorial approval pending."
       }
     },
     {
