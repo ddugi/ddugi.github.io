@@ -1,0 +1,41 @@
+{
+  "run_date": "2026-12-05",
+  "research_window": {
+    "start": "2026-11-24T09:40:32Z",
+    "end": "2026-12-05T18:54:37Z"
+  },
+  "status": "awaiting_editorial_approval",
+  "checked_primary_sources": [
+    "https://platform.claude.com/docs/en/release-notes/overview?entry=september-28-2026",
+    "https://registry.terraform.io/providers/anthropics/anthropic/latest/docs",
+    "https://aws.amazon.com/about-aws/whats-new/2026/12/interconnect-last-mile-ga-megaport/"
+  ],
+  "accepted": [
+    {
+      "story_id": "anthropic-brings-agent-configuration-into-terraform",
+      "source_publication_date": "2026-12-03",
+      "action": "new_draft",
+      "reason": "Selected identity and agent settings can now be reviewed in an official Terraform workflow."
+    }
+  ],
+  "rejected": [
+    {
+      "candidate": "Claude Enterprise file checks for inference hooks",
+      "source_publication_date": "2026-12-04",
+      "reason": "A limited beta for some uploads; hold for clearer coverage and handling of unavailable checks."
+    },
+    {
+      "candidate": "AWS Interconnect last mile with Megaport",
+      "source_publication_date": "2026-12-04",
+      "reason": "Meaningful partner availability change for network teams, but the reviewed launch does not establish a distinct AI infrastructure change."
+    }
+  ],
+  "emerging_trends_detected": 0,
+  "notes": "Follow-up to prior audits in the open publication window. Edition 46, the public edition, Signal Map and publication cursor are unchanged.",
+  "publication": {
+    "pull_request": null,
+    "commit": null,
+    "live_edition_changed": false,
+    "verified_url": null
+  }
+}
