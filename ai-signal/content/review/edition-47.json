@@ -4,15 +4,15 @@
     "id": "edition-47",
     "title": "What a safety report leaves open",
     "status": "editorial-review",
-    "preparedAt": "2026-12-06",
+    "preparedAt": "2026-12-07",
     "publicationDate": null,
     "editor": "Dugi Selmanaj",
-    "note": "Three new drafts and two published reference stories. Reconcile carryovers with the then-current issue before promotion."
+    "note": "Four new drafts and one published reference story. Reconcile carryovers before promotion."
   },
   "signalMapChanges": [],
   "weekly": {
     "title": "What a safety report leaves open",
-    "intro": "Anthropic published selected objections from an internal risk review. Two previously published stories provide context on safety evidence and limits. Anthropic also released a beta Terraform provider for selected Claude resources. GitHub added per-user pull request counts to Copilot reports.",
+    "intro": "Anthropic published selected objections from an internal risk review. One previously published story provides context on safety evidence. Anthropic also released a beta Terraform provider for selected Claude resources. GitHub added per-user pull request counts to Copilot reports. Qwen released a downloadable Qwen4 checkpoint.",
     "theme": "What evidence is visible, who can challenge it, and how unresolved issues are tracked.",
     "watchNext": [
       "Do follow-up reports show which objections were resolved and by what evidence?",
@@ -401,107 +401,84 @@
       }
     },
     {
-      "id": "the-safety-limit-moved-upstream",
-      "slug": "the-safety-limit-moved-upstream",
-      "title": "The safety limit moved upstream.",
-      "summary": "OpenAI disclosed internal pretraining-loss measurements and proposed using comparable upstream metrics to pace frontier development against monitoring milestones. The signal is a governance proposal—not a universal intelligence score, causal risk threshold, adopted standard, or independently reproduced result.",
-      "topic": "Upstream capability metrics and frontier-development pacing",
-      "category": "Security & Governance",
+      "id": "qwen-releases-downloadable-qwen4-weights",
+      "slug": "qwen-releases-downloadable-qwen4-weights",
+      "title": "Qwen releases downloadable Qwen4 weights",
+      "summary": "Alibaba’s Qwen team released Qwen4-35B-A3B with downloadable weights and lists serving paths for vLLM and SGLang.",
+      "topic": "Open-weight multimodal inference",
+      "category": "Models",
       "signal": "Important",
       "status": "draft",
       "featured": false,
-      "publishedAt": "2026-11-22",
-      "updatedAt": "2026-11-23",
+      "publishedAt": "2026-12-04",
+      "updatedAt": "2026-12-07",
       "author": "Dugi Selmanaj",
       "visual": "governance",
-      "scenario": "A frontier lab watches a held-out pretraining metric before the model reaches a familiar benchmark or deployment gate. Crossing a pre-registered threshold does not prove a capability, but it pauses further scaling until an agreed monitoring or interpretability milestone is ready and independently checked.",
+      "scenario": "A team comparing hosted and self-hosted document analysis runs the same evaluation set against a model deployed on its own infrastructure.",
       "facts": [
         {
-          "text": "OpenAI published Perplexity and Intelligence on 22 November 2026 and reported approximate log-perplexity values measured on a fixed snapshot of an internal code dataset.",
+          "text": "The Qwen team announced on December 4 that Qwen4-35B-A3B weights were available on Hugging Face and ModelScope.",
           "sourceIds": [
-            "openai-perplexity-intelligence"
+            "qwen-release"
           ],
-          "verifiedAt": "2026-11-23"
+          "verifiedAt": "2026-12-07"
         },
         {
-          "text": "OpenAI reports approximately 0.99 for GPT-3.5, 0.91 for GPT-4, values below 0.8 for newer systems it associates with stronger cybersecurity and mathematics capability, and about 0.76 for a model it says began producing groundbreaking mathematical results.",
+          "text": "The developer model card lists Apache-2.0 and identifies the model as image-text-to-text.",
           "sourceIds": [
-            "openai-perplexity-intelligence"
+            "qwen-card"
           ],
-          "verifiedAt": "2026-11-23"
+          "verifiedAt": "2026-12-07"
         },
         {
-          "text": "The article proposes that frontier developers establish shared norms for comparing pretraining loss and consider development limits tied to monitoring or interpretability milestones.",
+          "text": "The project points to model-specific serving recipes for SGLang and vLLM.",
           "sourceIds": [
-            "openai-perplexity-intelligence"
+            "qwen-release"
           ],
-          "verifiedAt": "2026-11-23"
-        },
-        {
-          "text": "OpenAI's suggested shared limit is a proposal rather than a current rule or adopted cross-lab standard.",
-          "sourceIds": [
-            "openai-perplexity-intelligence"
-          ],
-          "verifiedAt": "2026-11-23"
-        },
-        {
-          "text": "OpenAI forecasts that further transformative capabilities could emerge around a 0.68 to 0.7 log-perplexity range; the article presents this as an extrapolation, not an observed result or release roadmap.",
-          "sourceIds": [
-            "openai-perplexity-intelligence"
-          ],
-          "verifiedAt": "2026-11-23"
-        },
-        {
-          "text": "OpenAI states that dataset choice complicates cross-lab comparison, loss does not directly correspond to an actionable task, post-training methods can add capability without reducing pretraining loss, and the theoretical loss floor is unknown.",
-          "sourceIds": [
-            "openai-perplexity-intelligence"
-          ],
-          "verifiedAt": "2026-11-23"
-        },
-        {
-          "text": "The article does not publish the held-out dataset, evaluation code, exact model-by-model measurements, uncertainty intervals, run variance, contamination analysis, or external audit.",
-          "sourceIds": [
-            "openai-perplexity-intelligence"
-          ],
-          "verifiedAt": "2026-11-23"
+          "verifiedAt": "2026-12-07"
         }
       ],
-      "changed": "A frontier laboratory has made an upstream training metric part of public governance discussion and attached a concrete pacing idea to it. The new artifact is not a verified capability threshold. It is a proposal to define a limit before downstream evaluations fully reveal what a model can do.",
-      "whyItMatters": "Capability benchmarks change, saturate, and often describe risk after training has already produced it. A comparable upstream measure could create earlier warning and a decision point—if laboratories publish compatible evaluations, pre-register triggers, and bind those triggers to auditable consequences rather than treating the metric as explanatory branding.",
-      "technicalImpact": "Treat pretraining loss as one monitoring input, not a general-intelligence score. Fix and document evaluation datasets, separate pretraining from post-training and inference-time gains, report uncertainty and run variance, test for contamination, preserve downstream task evaluations, and define the exact operational action attached to each threshold.",
-      "businessImpact": "Boards, regulators, and frontier-lab risk teams may gain an earlier planning signal for monitoring investment and deployment gates. A private, lab-specific metric can also create false precision, competitive disclosure risk, and governance theater if other developers cannot reproduce it or if crossing a line has no enforceable consequence.",
-      "outlook": "Conditional outlook: if several laboratories publish comparable held-out evaluations, pre-register thresholds, and connect them to enforceable monitoring or interpretability milestones, upstream loss could become one input to frontier pacing. If datasets remain private and incomparable, it will remain an internal progress measure presented as a shared standard.",
+      "changed": "Teams can evaluate this Qwen4 checkpoint on infrastructure they control rather than relying solely on a hosted endpoint.",
+      "whyItMatters": "Downloadable weights make deployment choice testable. Teams can compare quality, latency and resource use under the same workload before deciding who operates inference.",
+      "technicalImpact": "Pin a checkpoint and serving version. Test text and image inputs separately, measure memory and latency at realistic concurrency, and reevaluate quality if using quantized weights.",
+      "businessImpact": "Self-hosting offers another option for teams with data locality or spending constraints. Running capacity, upgrades, and monitoring can offset any savings.",
+      "outlook": "Conditional outlook: if independent runs show acceptable quality and operating cost on hardware teams already have, this checkpoint could become a practical alternative for selected workloads.",
       "uncertainties": [
-        "All measurements, historical associations, and forecasts are reported by OpenAI and have not been independently reproduced on the unpublished internal dataset.",
-        "The disclosed values are approximate and lack uncertainty intervals, run variance, exact model-by-model tables, contamination analysis, and external audit.",
-        "Correlation between lower loss and selected historical capabilities does not establish a causal threshold for any future capability or risk.",
-        "Tools, scaffolding, post-training, inference-time reasoning, and deployment context can materially change capability without a corresponding change in this pretraining metric.",
-        "Different laboratories use different datasets and mixtures, limiting direct cross-lab comparison unless they agree on a common evaluation protocol.",
-        "The proposed pacing limit is not an adopted OpenAI policy, cross-lab agreement, regulatory rule, or enforceable standard in the reviewed source.",
-        "The 0.68 to 0.7 range is an extrapolated forecast rather than an observed capability transition or release plan."
+        "The available weights do not by themselves establish training reproducibility or production readiness.",
+        "Serving recipes do not guarantee that all features work equally across runtimes and hardware.",
+        "The release does not establish a cost or quality advantage over hosted models on a given workload."
       ],
-      "analysis": "A number becomes governance only when crossing it changes what happens next. OpenAI has supplied an unusual upstream measurement and a proposal for a brake. The hard work begins where the chart ends: comparable data, independent scrutiny, a pre-registered trigger, and consequences that survive competitive pressure.",
+      "analysis": "The significant change is a checkpoint engineers can run and compare. The operational decision should come from representative traffic and measurements, not the model name or a leaderboard.",
       "sources": [
         {
-          "id": "openai-perplexity-intelligence",
-          "title": "Perplexity and Intelligence",
-          "publisher": "OpenAI",
-          "url": "https://openai.com/index/perplexity-and-intelligence/",
-          "publishedAt": "2026-11-22",
-          "accessedAt": "2026-11-23",
+          "id": "qwen-release",
+          "title": "Qwen4 — News: December 4 release",
+          "publisher": "Qwen Team",
+          "url": "https://github.com/QwenLM/Qwen4",
+          "publishedAt": "2026-12-04",
+          "accessedAt": "2026-12-07",
+          "kind": "primary"
+        },
+        {
+          "id": "qwen-card",
+          "title": "Qwen4-35B-A3B model card",
+          "publisher": "Qwen Team",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+          "publishedAt": "2026-12-04",
+          "accessedAt": "2026-12-07",
           "kind": "primary"
         }
       ],
-      "sourceNote": "OpenAI is both the source of the internal measurements and the author of the interpretation, forecast, and pacing proposal. This story keeps those four layers separate and does not treat the private dataset, approximate historical relationship, forecast range, or proposed limit as independently validated or adopted.",
+      "sourceNote": "The release date comes from Qwen’s project announcement. The model card documents the license and modality. No deployment or benchmark was run for this story.",
       "review": {
-        "status": "approved",
-        "factCheck": true,
-        "rightsCheck": true,
-        "fairnessCheck": true,
-        "copyCheck": true,
-        "reviewer": "Dugi Selmanaj",
-        "reviewedAt": "2026-11-23",
-        "notes": "The OpenAI article's approximate internal measurements, dataset description, stated limitations, forecast language, and shared-pacing proposal were checked. Copy separates measurement, interpretation, extrapolation, and proposal and avoids presenting perplexity as a universal intelligence score or adopted safety threshold."
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Release and model card checked. Human editorial approval pending."
       }
     }
   ]

@@ -1,0 +1,43 @@
+{
+  "run_date": "2026-12-07",
+  "research_window": {
+    "start": "2026-11-24T09:40:32Z",
+    "end": "2026-12-07T08:04:21Z"
+  },
+  "status": "awaiting_editorial_approval",
+  "checked_primary_sources": [
+    "https://github.com/QwenLM/Qwen4",
+    "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+    "https://ir.minimax.io/news-events/new-releases",
+    "https://code.minimax.io/tools/minimax-m4",
+    "https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai/"
+  ],
+  "accepted": [
+    {
+      "story_id": "qwen-releases-downloadable-qwen4-weights",
+      "source_publication_date": "2026-12-04",
+      "action": "new_draft",
+      "reason": "A downloadable checkpoint and documented serving options make self-hosted evaluation possible."
+    }
+  ],
+  "rejected": [
+    {
+      "candidate": "MiniMax M4 weight release",
+      "source_publication_date": "2026-12-04",
+      "reason": "Hosted access is documented but downloadable weights were described as planned, without a confirmed date or license in the reviewed material."
+    },
+    {
+      "candidate": "MiniMax Finance Last Exam",
+      "source_publication_date": "2026-12-05",
+      "reason": "Held pending review of the test artifacts, scoring rules and independence; vendor results alone do not establish readiness for finance workflows."
+    }
+  ],
+  "emerging_trends_detected": 0,
+  "notes": "Follow-up to prior audits in the open publication window. The oldest slot was freed by removing a published reference only from the draft selection. Edition 46, live Edition 45, Signal Map and publication cursor are unchanged.",
+  "publication": {
+    "pull_request": null,
+    "commit": null,
+    "live_edition_changed": false,
+    "verified_url": null
+  }
+}
