@@ -1,0 +1,48 @@
+{
+  "run_date": "2026-12-06",
+  "research_window": {
+    "start": "2026-11-24T09:40:32Z",
+    "end": "2026-12-07T04:28:57Z"
+  },
+  "status": "awaiting_editorial_approval",
+  "checked_primary_sources": [
+    "https://blog.github.com/changelog/2026-12-04-copilot-usage-metrics-api-adds-pull-request-activity-to-user-reports/",
+    "https://blog.github.com/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/",
+    "https://docs.cloud.google.com/billing/docs/release-notes#November_10_2026",
+    "https://github.com/bpx03/QEngine/releases",
+    "https://github.com/Breakthrough/PySceneDetect/releases/tag/v0.7.4"
+  ],
+  "accepted": [
+    {
+      "story_id": "copilot-pull-request-metrics-go-per-user",
+      "source_publication_date": "2026-12-04",
+      "action": "new_draft",
+      "reason": "User-level attribution changes what managers can see, with documented population and counting limits."
+    }
+  ],
+  "rejected": [
+    {
+      "candidate": "Copilot SDK server-to-server authentication GA",
+      "source_publication_date": "2026-12-03",
+      "reason": "Follow-up to Edition 25 preview coverage; GitHub reports no configuration change for preview users. No separate story in this run."
+    },
+    {
+      "candidate": "Google Cloud agent cost estimator preview",
+      "source_publication_date": "2026-11-10",
+      "reason": "The billing release note predates the open publication window."
+    },
+    {
+      "candidate": "PySceneDetect v0.7.4",
+      "source_publication_date": "2026-12-05",
+      "reason": "A specialist video workflow release, without a clear broader AI engineering change in the reviewed material."
+    }
+  ],
+  "emerging_trends_detected": 0,
+  "notes": "Follow-up to earlier audits in the open publication window. Edition 46, the public edition, Signal Map and publication cursor are unchanged.",
+  "publication": {
+    "pull_request": null,
+    "commit": null,
+    "live_edition_changed": false,
+    "verified_url": null
+  }
+}
