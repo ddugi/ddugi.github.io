@@ -4,15 +4,15 @@
     "id": "edition-47",
     "title": "What a safety report leaves open",
     "status": "editorial-review",
-    "preparedAt": "2026-12-05",
+    "preparedAt": "2026-12-06",
     "publicationDate": null,
     "editor": "Dugi Selmanaj",
-    "note": "Two new drafts and two published reference stories. Reconcile carryovers with the then-current issue before promotion."
+    "note": "Three new drafts and two published reference stories. Reconcile carryovers with the then-current issue before promotion."
   },
   "signalMapChanges": [],
   "weekly": {
     "title": "What a safety report leaves open",
-    "intro": "Anthropic published selected objections from an internal risk review. Two previously published stories provide context on safety evidence and limits. Anthropic also released a beta Terraform provider for selected Claude resources.",
+    "intro": "Anthropic published selected objections from an internal risk review. Two previously published stories provide context on safety evidence and limits. Anthropic also released a beta Terraform provider for selected Claude resources. GitHub added per-user pull request counts to Copilot reports.",
     "theme": "What evidence is visible, who can challenge it, and how unresolved issues are tracked.",
     "watchNext": [
       "Do follow-up reports show which objections were resolved and by what evidence?",
@@ -187,6 +187,85 @@
         "reviewer": "",
         "reviewedAt": null,
         "notes": "Release notes and registry listing checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "copilot-pull-request-metrics-go-per-user",
+      "slug": "copilot-pull-request-metrics-go-per-user",
+      "title": "Copilot pull request metrics go per user",
+      "summary": "GitHub moved pull request counts from aggregate Copilot reports into per-user reports. The counts show activity, with gaps that matter if managers use them to compare people.",
+      "topic": "Copilot reporting and measurement limits",
+      "category": "Security & Governance",
+      "signal": "Important",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-12-04",
+      "updatedAt": "2026-12-06",
+      "author": "Dugi Selmanaj",
+      "visual": "governance",
+      "scenario": "A team exports Copilot metrics to see how agents fit into code review. It checks which days and contributors disappear before comparing the numbers with repository activity.",
+      "facts": [
+        {
+          "text": "On December 4, GitHub announced per-user pull request activity in the Copilot usage metrics API for enterprise and organization one-day and 28-day reports.",
+          "sourceIds": [
+            "github-copilot-user-pr-metrics"
+          ],
+          "verifiedAt": "2026-12-06"
+        },
+        {
+          "text": "The reports count creation, review and merge activity and identify specified Copilot cloud agent and Copilot code review involvement. Copilot cloud agent pull requests are attributed to the user who started the agent.",
+          "sourceIds": [
+            "github-copilot-user-pr-metrics"
+          ],
+          "verifiedAt": "2026-12-06"
+        },
+        {
+          "text": "GitHub says users appear only on days when they used Copilot. Review counts can count one pull request for multiple reviewers, and median time to merge remains available only in aggregate reports.",
+          "sourceIds": [
+            "github-copilot-user-pr-metrics"
+          ],
+          "verifiedAt": "2026-12-06"
+        },
+        {
+          "text": "GitHub requires the Copilot usage metrics policy to be enabled and limits access to listed roles and permissions.",
+          "sourceIds": [
+            "github-copilot-user-pr-metrics"
+          ],
+          "verifiedAt": "2026-12-06"
+        }
+      ],
+      "changed": "Previously aggregate pull request figures can now be broken out by user in Copilot reporting. The API does not provide complete activity for every contributor.",
+      "whyItMatters": "The same report can help a team understand where it uses Copilot or tempt a manager to rank individuals. The difference matters because who appears in the data depends on whether they used the product.",
+      "technicalImpact": "Label the population and attribution rules in dashboards. Compare coverage with independent repository activity before interpreting changes and avoid summing per-user review counts as unique pull requests.",
+      "businessImpact": "Teams can spot patterns worth discussing, such as where agent-authored pull requests enter review. Counts alone cannot establish code quality, time saved, or individual performance.",
+      "outlook": "Conditional outlook: if managers adopt these exports, teams may need explicit rules for who can see per-user data and which decisions it can inform.",
+      "uncertainties": [
+        "Differences in workload, task complexity and review duties make raw counts poor comparisons between people.",
+        "Activity on non-Copilot days is absent, so the data cannot characterize an entire team’s throughput by itself.",
+        "GitHub has not shown that the new report measures productivity or the impact of Copilot."
+      ],
+      "analysis": "Use the counts to ask where assisted work enters a workflow. If a number is headed into a performance discussion, check first whether it covers the work and the people you think it does.",
+      "sources": [
+        {
+          "id": "github-copilot-user-pr-metrics",
+          "title": "Copilot usage metrics API adds user pull request activity",
+          "publisher": "GitHub",
+          "url": "https://blog.github.com/changelog/2026-12-04-copilot-usage-metrics-api-adds-pull-request-activity-to-user-reports/",
+          "publishedAt": "2026-12-04",
+          "accessedAt": "2026-12-06",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "GitHub documents the report fields and exclusions. Implications for management and measurement are editorial analysis.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "GitHub changelog and scope checked. Human editorial approval pending."
       }
     },
     {
