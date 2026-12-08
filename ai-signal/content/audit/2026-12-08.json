@@ -1,0 +1,36 @@
+{
+  "run_date": "2026-12-08",
+  "research_window": {
+    "start": "2026-11-24T09:40:32Z",
+    "end": "2026-12-08T07:59:32Z"
+  },
+  "status": "awaiting_editorial_approval",
+  "checked_primary_sources": [
+    "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+    "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/",
+    "https://huggingface.co/blog/KeepaceAI/report3"
+  ],
+  "accepted": [
+    {
+      "story_id": "two-ai-labs-bring-forward-post-quantum-migration",
+      "source_publication_date": "2026-12-05",
+      "action": "new_draft",
+      "reason": "The labs announced a concrete defensive migration target, separate from their undisclosed findings."
+    }
+  ],
+  "rejected": [
+    {
+      "candidate": "MoveBench leaderboard",
+      "source_publication_date": "2026-12-07",
+      "reason": "A specialist exercise benchmark; its rankings do not establish clinical or production readiness."
+    }
+  ],
+  "emerging_trends_detected": 0,
+  "notes": "Follow-up to prior audits in the open publication window. The last published reference story was removed only from the draft selection. Edition 46, live Edition 45, Signal Map and publication cursor are unchanged.",
+  "publication": {
+    "pull_request": null,
+    "commit": null,
+    "live_edition_changed": false,
+    "verified_url": null
+  }
+}
