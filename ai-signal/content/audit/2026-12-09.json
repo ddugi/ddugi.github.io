@@ -1,0 +1,48 @@
+{
+  "run_date": "2026-12-09",
+  "research_window": {
+    "start": "2026-11-24T09:40:32Z",
+    "end": "2026-12-09T07:58:08Z"
+  },
+  "status": "awaiting_editorial_approval",
+  "checked_primary_sources": [
+    "https://openai.com/index/eu-text-provenance/",
+    "https://github.com/openai/textgrain",
+    "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes",
+    "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
+    "https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex/"
+  ],
+  "accepted": [
+    {
+      "story_id": "openai-publishes-textgrain-reference-code",
+      "source_publication_date": "2026-12-08",
+      "action": "new_draft",
+      "reason": "Public reference code makes independent assessment possible without treating the detector as proof of authorship."
+    }
+  ],
+  "rejected": [
+    {
+      "candidate": "Gemini Robotics ER 2 Streaming preview",
+      "source_publication_date": "2026-12-08",
+      "reason": "Held for a closer look at reliability, deployment scope and how the preview fits with local robot controls."
+    },
+    {
+      "candidate": "Anthropic dwarf planet candidate case study",
+      "source_publication_date": "2026-12-08",
+      "reason": "A candidate, not a confirmed discovery; held for review of the underlying astronomy paper and the parallel search."
+    },
+    {
+      "candidate": "OpenAI Perplexity customer story",
+      "source_publication_date": "2026-12-08",
+      "reason": "A vendor case study that does not establish a new release or independently measured result."
+    }
+  ],
+  "emerging_trends_detected": 0,
+  "notes": "Follow-up to prior audits in the open publication window. Editions 46 and 47 are full and unchanged. The live edition, map and successful-publication cursor are unchanged.",
+  "publication": {
+    "pull_request": null,
+    "commit": null,
+    "live_edition_changed": false,
+    "verified_url": null
+  }
+}

@@ -1,0 +1,354 @@
+{
+  "schemaVersion": 1,
+  "edition": {
+    "id": "edition-48",
+    "title": "What public evidence can tell us",
+    "status": "editorial-review",
+    "preparedAt": "2026-12-09",
+    "publicationDate": null,
+    "editor": "Dugi Selmanaj",
+    "note": "One new draft and two published reference stories. Reconcile carryovers before promotion."
+  },
+  "signalMapChanges": [],
+  "weekly": {
+    "title": "What public evidence can tell us",
+    "intro": "OpenAI released reference code for its text watermark. Two published stories provide context on evaluating evidence and controls.",
+    "theme": "What teams can verify before relying on a new control.",
+    "watchNext": [
+      "How well does text watermark detection transfer to independent evaluations?"
+    ],
+    "closing": "Use provenance checks to inform decisions alongside other evidence."
+  },
+  "stories": [
+    {
+      "id": "openai-publishes-textgrain-reference-code",
+      "slug": "openai-publishes-textgrain-reference-code",
+      "title": "OpenAI publishes textGrain reference code",
+      "summary": "A public implementation lets researchers inspect and test OpenAI’s watermarking approach. It does not turn detection into proof of authorship.",
+      "topic": "Text provenance and independent evaluation",
+      "category": "Security & Governance",
+      "signal": "Important",
+      "status": "draft",
+      "featured": true,
+      "publishedAt": "2026-12-08",
+      "updatedAt": "2026-12-09",
+      "author": "Dugi Selmanaj",
+      "visual": "governance",
+      "scenario": "A review team tests whether a watermark detector’s output supports a provenance decision, then checks the result against other records.",
+      "facts": [
+        {
+          "text": "OpenAI said in its December 8 update that it published an expanded textGrain paper and made the reference code available on GitHub.",
+          "sourceIds": [
+            "openai-provenance",
+            "openai-textgrain"
+          ],
+          "verifiedAt": "2026-12-09"
+        },
+        {
+          "text": "The December 2 update reported watermarking on eligible ChatGPT and Codex text outputs in the European Union and opt-in availability for eligible models on Azure, Bedrock and Vertex AI.",
+          "sourceIds": [
+            "openai-provenance"
+          ],
+          "verifiedAt": "2026-12-09"
+        },
+        {
+          "text": "OpenAI describes detection as probabilistic and notes that it can produce both false positives and false negatives.",
+          "sourceIds": [
+            "openai-provenance"
+          ],
+          "verifiedAt": "2026-12-09"
+        }
+      ],
+      "changed": "Researchers now have a public implementation to inspect and test alongside OpenAI’s earlier deployment claims.",
+      "whyItMatters": "A publisher can evaluate a provenance signal before deciding what decisions it should inform. Public code makes evaluation easier; it does not make an ambiguous result conclusive.",
+      "technicalImpact": "Evaluate false positives and missed detections on representative text. Compare results with source records before relying on the detector in a review workflow.",
+      "businessImpact": "Review teams can set limits for where a watermark result is useful. Treating a detector as the sole basis for a decision can falsely attribute someone’s work.",
+      "outlook": "Conditional outlook: if independent studies find reliable behavior across relevant workloads, some organizations may add watermark results as a supporting signal in provenance reviews.",
+      "uncertainties": [
+        "Reference code does not establish parity with every production deployment.",
+        "A detector result does not establish who wrote a passage. An undetected watermark does not prove that a person wrote it.",
+        "This update does not establish independent performance across all languages, workflows or text lengths."
+      ],
+      "analysis": "The useful release is the implementation researchers can test. Keep its result next to other provenance evidence, where reviewers can see when it helps and when it does not.",
+      "sources": [
+        {
+          "id": "openai-provenance",
+          "title": "Our approach to EU text provenance rules — December 8 update",
+          "publisher": "OpenAI",
+          "url": "https://openai.com/index/eu-text-provenance/",
+          "publishedAt": "2026-12-08",
+          "accessedAt": "2026-12-09",
+          "kind": "primary"
+        },
+        {
+          "id": "openai-textgrain",
+          "title": "openai/textgrain reference implementation",
+          "publisher": "OpenAI",
+          "url": "https://github.com/openai/textgrain",
+          "publishedAt": "2026-12-08",
+          "accessedAt": "2026-12-09",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "The original provenance article appeared October 5; the dated December 8 update establishes when OpenAI announced the public code. No detector tests were run for this story.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Release and repository checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "the-safety-review-moved-into-the-customers-bucket",
+      "slug": "the-safety-review-moved-into-the-customers-bucket",
+      "title": "The safety review moved into the customer’s bucket.",
+      "summary": "Amazon Bedrock now exposes model-provider access programs as inspectable cloud state, while preview Anthropic safeguards connect retained prompts, automated monitoring, customer-controlled storage, and customer adjudication. The workflow is tangible; its detection quality and safety outcomes remain unpublished.",
+      "topic": "Cloud control planes for frontier-model access, evidence custody, and safety review",
+      "category": "Security & Governance",
+      "signal": "Important",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-11-23",
+      "updatedAt": "2026-11-24",
+      "author": "Dugi Selmanaj",
+      "visual": "governance",
+      "scenario": "A regulated company requests access to a frontier model through its cloud control plane. Administrators approve enrollment with IAM and organization policy, retained prompts land in a customer bucket under a customer key, automated monitoring creates a case, and the customer records whether the event violated policy.",
+      "facts": [
+        {
+          "text": "AWS published the Bedrock Trusted Access announcement with an embedded timestamp of 24 November 2026 at 05:01:14 UTC, inside this edition's research window.",
+          "sourceIds": [
+            "aws-bedrock-trusted-access"
+          ],
+          "verifiedAt": "2026-11-24"
+        },
+        {
+          "text": "AWS says the Trusted Access Program API is generally available and can discover, request, approve, enroll, disable, and inspect model-provider programs at project, account, or organization scope.",
+          "sourceIds": [
+            "aws-bedrock-trusted-access",
+            "aws-trusted-access-docs"
+          ],
+          "verifiedAt": "2026-11-24"
+        },
+        {
+          "text": "The first two programs, Anthropic Enterprise Frontier Safeguards and Enterprise Data Controls, are public previews rather than generally available safeguards.",
+          "sourceIds": [
+            "aws-bedrock-trusted-access",
+            "aws-efs-edc-docs"
+          ],
+          "verifiedAt": "2026-11-24"
+        },
+        {
+          "text": "Under EFS, Bedrock writes prompts and completions to a customer S3 bucket encrypted with a customer KMS key; automated monitoring runs in AWS-operated accounts, potential risks become cases in the customer's bucket, and the customer records violation or no-violation decisions.",
+          "sourceIds": [
+            "aws-bedrock-trusted-access"
+          ],
+          "verifiedAt": "2026-11-24"
+        },
+        {
+          "text": "AWS says EDC uses AWS-managed storage and keys while retaining a customer-review boundary, but the preview documentation says EDC cases are not delivered during preview.",
+          "sourceIds": [
+            "aws-bedrock-trusted-access",
+            "aws-efs-edc-docs"
+          ],
+          "verifiedAt": "2026-11-24"
+        },
+        {
+          "text": "The preview documentation instructs participants to use test accounts and test traffic, excludes PII and PHI, and says enrollment disables zero data retention for covered accounts or projects.",
+          "sourceIds": [
+            "aws-efs-edc-docs"
+          ],
+          "verifiedAt": "2026-11-24"
+        },
+        {
+          "text": "AWS says EFS records normally arrive within minutes but writes may retry for up to 72 hours; loss of required S3 or KMS access can stop covered-model service after 24 hours.",
+          "sourceIds": [
+            "aws-bedrock-trusted-access"
+          ],
+          "verifiedAt": "2026-11-24"
+        },
+        {
+          "text": "The reviewed sources publish no false-positive or false-negative rates, calibration data, case volume, reviewer burden, response time, enforcement outcome, adoption measure, or evidence of reduced misuse.",
+          "sourceIds": [
+            "aws-bedrock-trusted-access",
+            "aws-efs-edc-docs"
+          ],
+          "verifiedAt": "2026-11-24"
+        }
+      ],
+      "changed": "A frontier-model provider's special access terms can now be represented as cloud state: eligibility, approval, enrollment scope, retention mode, storage destination, key policy, evidence path, and customer review response. The API is GA, but the first safeguard programs remain preview-bound and operationally incomplete.",
+      "whyItMatters": "Enterprise teams can integrate model-access conditions into IAM, organization policy, storage, key management, evidence retention, and audit workflows instead of treating them as private account-team exceptions. Customer custody of retained evidence is meaningful, but it does not expose or validate the monitoring logic that decides which cases appear.",
+      "technicalImpact": "Separate enrollment authority from model use, log enrollment changes, test S3 and KMS failure paths, monitor evidence-delivery lag, define retention and reviewer access, and preserve incident runbooks for missing or delayed cases. Treat EFS and EDC as previews: do not use regulated data, assume API stability, or rely on an incomplete case interface.",
+      "businessImpact": "A cloud-native contract can make exceptional frontier access easier to audit, but it creates new dependencies and costs around storage, keys, reviewers, data retention, and model availability. Joining changes the zero-data-retention posture, and a broken evidence destination can eventually affect service continuity.",
+      "outlook": "Conditional outlook: if other providers and clouds expose comparable enrollment, evidence, storage, case, and audit contracts—and publish detection and review outcomes—trusted-access programs could become a recognizable governance layer. One vendor's preview implementation does not establish that standard or prove improved safety.",
+      "uncertainties": [
+        "AWS and Anthropic are the sources for the product behavior; no independent evaluator has published detection-quality or customer-outcome evidence for this implementation.",
+        "Customers control retained-data location, keys, and adjudication under EFS, but automated monitoring runs in AWS-operated accounts and its detection logic is undisclosed.",
+        "EDC cases are not delivered during the preview, so the announced customer-review boundary is not yet an operationally complete case workflow.",
+        "The preview excludes regulated data, has no console, can change APIs and action names, and is limited to specified regions, models, and inference profiles.",
+        "No source reports false positives, false negatives, calibration, case volume, reviewer burden, response SLAs, escalation outcomes, adoption, or measured misuse reduction.",
+        "Disabling zero data retention and coupling model availability to S3 and KMS access can create privacy, resilience, and operational trade-offs."
+      ],
+      "analysis": "The safeguard is becoming a contract the customer can inspect. That is progress because evidence location, enrollment authority, and review ownership are architecture—not fine print. But a case in a bucket is still only the output of an undisclosed detector. Custody is not calibration.",
+      "sources": [
+        {
+          "id": "aws-bedrock-trusted-access",
+          "title": "Introducing the Amazon Bedrock Trusted Access API with Anthropic's Enterprise Frontier Safeguards and Enterprise Data Controls",
+          "publisher": "Amazon Web Services",
+          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-the-amazon-bedrock-trusted-access-api-with-anthropics-enterprise-frontier-safeguards-and-enterprise-data-controls/",
+          "publishedAt": "2026-11-23",
+          "accessedAt": "2026-11-24",
+          "kind": "primary"
+        },
+        {
+          "id": "aws-trusted-access-docs",
+          "title": "Trusted access programs in Amazon Bedrock",
+          "publisher": "Amazon Web Services",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/trusted-access-programs.html",
+          "publishedAt": "2026-11-23",
+          "accessedAt": "2026-11-24",
+          "kind": "primary"
+        },
+        {
+          "id": "aws-efs-edc-docs",
+          "title": "Enterprise Frontier Safeguards and Enterprise Data Controls on Amazon Bedrock",
+          "publisher": "Amazon Web Services",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/anthropic-efs-enterprise-data-controls.html",
+          "publishedAt": "2026-11-23",
+          "accessedAt": "2026-11-24",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "AWS provides the launch facts, API behavior, preview boundaries, evidence flow, and operational limitations. The sources establish product behavior rather than independent safety effectiveness. The edition distinguishes GA API infrastructure from preview EFS and EDC programs and treats customer custody of evidence separately from custody or transparency of the monitoring implementation.",
+      "review": {
+        "status": "approved",
+        "factCheck": true,
+        "rightsCheck": true,
+        "fairnessCheck": true,
+        "copyCheck": true,
+        "reviewer": "Dugi Selmanaj",
+        "reviewedAt": "2026-11-24",
+        "notes": "The embedded publication timestamp, GA/preview split, enrollment scopes, IAM and SCP controls, EFS storage and review path, EDC case limitation, ZDR change, regional and data restrictions, delivery retry, service-coupling behavior, and missing effectiveness metrics were checked."
+      }
+    },
+    {
+      "id": "the-agent-endpoint-entered-the-firewall-inventory",
+      "slug": "the-agent-endpoint-entered-the-firewall-inventory",
+      "title": "The agent endpoint entered the firewall inventory.",
+      "summary": "AWS now discovers LLM, MCP, and A2A endpoints across common entry points and offers protocol-aware WAF inspection with optional Bedrock Guardrails checks. AI-specific interfaces have entered ordinary inventory and firewall policy; discovery completeness and protection effectiveness remain unmeasured.",
+      "topic": "AI endpoint inventory and protocol-aware managed inspection",
+      "category": "Security & Governance",
+      "signal": "Important",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-11-23",
+      "updatedAt": "2026-11-24",
+      "author": "Dugi Selmanaj",
+      "visual": "security",
+      "scenario": "A platform team discovers an undocumented MCP server behind a load balancer. The endpoint enters the same inventory as ordinary APIs, WAF recognizes its protocol, malformed requests can be blocked, and selected prompts or responses can be sent to Guardrails for content checks.",
+      "facts": [
+        {
+          "text": "AWS published its API and AI Security announcement with an embedded timestamp of 23 November 2026 at 20:25:17 UTC, inside this edition's research window.",
+          "sourceIds": [
+            "aws-api-ai-security"
+          ],
+          "verifiedAt": "2026-11-24"
+        },
+        {
+          "text": "AWS says API Portal can discover LLM inference, Model Context Protocol, and Agent2Agent endpoints behind API Gateway, Application Load Balancer, and CloudFront across an AWS organization.",
+          "sourceIds": [
+            "aws-api-ai-security",
+            "aws-waf-ai-launch"
+          ],
+          "verifiedAt": "2026-11-24"
+        },
+        {
+          "text": "API Portal builds inventory from service configuration and live traffic, identifies AI endpoint types, and can flag shadow, zombie, and orphaned APIs.",
+          "sourceIds": [
+            "aws-api-ai-security"
+          ],
+          "verifiedAt": "2026-11-24"
+        },
+        {
+          "text": "The generally available AWS WAF AI Security managed rule group recognizes LLM, MCP, and A2A traffic and checks malformed MCP and A2A requests against supported protocol versions.",
+          "sourceIds": [
+            "aws-api-ai-security",
+            "aws-waf-ai-launch"
+          ],
+          "verifiedAt": "2026-11-24"
+        },
+        {
+          "text": "When content inspection is enabled, AWS WAF can call Amazon Bedrock Guardrails to assess requests or responses for prompt attacks, harmful content, or sensitive information.",
+          "sourceIds": [
+            "aws-api-ai-security",
+            "aws-waf-ai-launch"
+          ],
+          "verifiedAt": "2026-11-24"
+        },
+        {
+          "text": "AWS says additional WAF fees apply and Bedrock charges separately for content inspection; API Portal and AI Security have different regional availability.",
+          "sourceIds": [
+            "aws-waf-ai-launch"
+          ],
+          "verifiedAt": "2026-11-24"
+        },
+        {
+          "text": "The reviewed sources publish no endpoint-discovery completeness measure, protocol coverage benchmark, false-positive or false-negative rate, prompt-injection bypass result, added-latency measurement, customer deployment count, blocked incident, or production outcome.",
+          "sourceIds": [
+            "aws-api-ai-security",
+            "aws-waf-ai-launch"
+          ],
+          "verifiedAt": "2026-11-24"
+        }
+      ],
+      "changed": "Agent-facing interfaces have moved into the same inventory and perimeter tooling used for ordinary APIs. AWS now identifies MCP, A2A, and LLM endpoints as network-visible application surfaces and applies protocol recognition, deterministic conformance checks, and optional content inspection at the WAF layer.",
+      "whyItMatters": "MCP and A2A make tools and cooperating agents reachable through self-describing protocols that can appear outside a central API registry. Discovering those interfaces and attaching managed inspection reduces the chance that an experimental server remains invisible. It does not decide whether an allowed tool call is authorized in application context.",
+      "technicalImpact": "Inventory AI endpoints from configuration and traffic, assign ownership, retire zombie paths, validate protocol versions, authenticate callers, verify tokens or signatures, set request-size and rate controls, and test content inspection for latency and bypass behavior. Keep application authorization, transaction policy, and tool-level permissions behind the perimeter.",
+      "businessImpact": "Security teams gain a familiar operating surface for AI endpoints, but protection adds regional, cost, tuning, and incident-response work. Managed rules can accelerate coverage while also creating false-positive, latency, and concentration risks that require measurement before broad enforcement.",
+      "outlook": "Conditional outlook: if independent testing shows reliable endpoint coverage, bounded latency, and credible bypass and false-positive rates, protocol-aware inventory and inspection could become standard agent-platform controls. Without that evidence, AWS has established a control surface—not its effectiveness.",
+      "uncertainties": [
+        "AWS is the source for discovery and protection claims; no independent benchmark or customer outcome validates the launch.",
+        "No source quantifies endpoint-discovery completeness, classification accuracy, protocol coverage, false positives, false negatives, added latency, or prompt-injection bypass rates.",
+        "Managed protocol and content inspection cannot determine whether an otherwise valid tool call is authorized by current user intent, application state, or business policy.",
+        "Response inspection is optional and limited by the body size AWS WAF inspects for the protected resource, leaving content beyond that limit unchecked.",
+        "Different regional availability and separate WAF and Bedrock charges can limit consistent enterprise rollout.",
+        "Availability does not establish adoption, blocked incidents, reduced loss, or operational maturity."
+      ],
+      "analysis": "The agent endpoint is becoming an ordinary security asset: discover it, name it, assign an owner, inspect its protocol, and watch its traffic. That is overdue. The firewall can reject a malformed message; it still cannot tell whether a perfectly formed request should have been allowed to move money or touch production.",
+      "sources": [
+        {
+          "id": "aws-api-ai-security",
+          "title": "Introducing API and AI security on AWS, from discovery to protection",
+          "publisher": "Amazon Web Services",
+          "url": "https://aws.amazon.com/blogs/security/introducing-api-and-ai-security-on-aws-from-discovery-to-protection/",
+          "publishedAt": "2026-11-23",
+          "accessedAt": "2026-11-24",
+          "kind": "primary"
+        },
+        {
+          "id": "aws-waf-ai-launch",
+          "title": "AWS WAF announces automated discovery and protection for LLM, MCP, and A2A endpoints using Amazon Bedrock Guardrails",
+          "publisher": "Amazon Web Services",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/waf-ai-endpoint-discovery-protection/",
+          "publishedAt": "2026-11-23",
+          "accessedAt": "2026-11-24",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "AWS primary sources establish the generally available discovery and managed-inspection features, supported entry points and protocols, regional availability, and pricing boundaries. They do not publish independent coverage, accuracy, bypass, latency, adoption, or incident-reduction evidence, so the story treats the launch as a new control surface rather than proven protection.",
+      "review": {
+        "status": "approved",
+        "factCheck": true,
+        "rightsCheck": true,
+        "fairnessCheck": true,
+        "copyCheck": true,
+        "reviewer": "Dugi Selmanaj",
+        "reviewedAt": "2026-11-24",
+        "notes": "The embedded publication timestamp, GA status, discovery inputs and entry points, AI endpoint types, protocol checks, Guardrails integration, regional and pricing boundaries, response-size limitation, and missing effectiveness metrics were checked."
+      }
+    }
+  ]
+}
