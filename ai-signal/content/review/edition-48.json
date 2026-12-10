@@ -4,15 +4,15 @@
     "id": "edition-48",
     "title": "What public evidence can tell us",
     "status": "editorial-review",
-    "preparedAt": "2026-12-09",
+    "preparedAt": "2026-12-10",
     "publicationDate": null,
     "editor": "Dugi Selmanaj",
-    "note": "One new draft and two published reference stories. Reconcile carryovers before promotion."
+    "note": "Two new drafts and two published reference stories. Reconcile carryovers before promotion."
   },
   "signalMapChanges": [],
   "weekly": {
     "title": "What public evidence can tell us",
-    "intro": "OpenAI released reference code for its text watermark. Two published stories provide context on evaluating evidence and controls.",
+    "intro": "OpenAI released reference code for its text watermark. Two published stories provide context on evaluating evidence and controls. OpenAI also published estimates of electricity and water use for sampled inference requests.",
     "theme": "What teams can verify before relying on a new control.",
     "watchNext": [
       "How well does text watermark detection transfer to independent evaluations?"
@@ -100,6 +100,94 @@
         "reviewer": "",
         "reviewedAt": null,
         "notes": "Release and repository checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "openai-reports-inference-energy-and-water",
+      "slug": "openai-reports-inference-energy-and-water",
+      "title": "OpenAI reports inference energy and water use",
+      "summary": "A July sample shows a wide gap between typical and average electricity use per ChatGPT and Codex request. The study also distinguishes water used onsite from water used to generate electricity.",
+      "topic": "Inference footprint and measurement boundaries",
+      "category": "Infrastructure",
+      "signal": "Important",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-12-09",
+      "updatedAt": "2026-12-10",
+      "author": "Dugi Selmanaj",
+      "visual": "governance",
+      "scenario": "A platform team comparing AI workloads asks which requests use the most electricity and which sites use water onsite rather than assuming one figure applies to every request.",
+      "facts": [
+        {
+          "text": "On December 9, OpenAI published estimates based on a July 2026 sample of ChatGPT and Codex requests and data center records from three cloud providers.",
+          "sourceIds": [
+            "openai-inference-report"
+          ],
+          "verifiedAt": "2026-12-10"
+        },
+        {
+          "text": "OpenAI estimated median electricity use at 0.33 watt-hours per query and mean electricity use at 2.9 watt-hours per query.",
+          "sourceIds": [
+            "openai-inference-report"
+          ],
+          "verifiedAt": "2026-12-10"
+        },
+        {
+          "text": "The report separates onsite water consumption from the water used for electricity generation, which it estimated for US sites only.",
+          "sourceIds": [
+            "openai-inference-report"
+          ],
+          "verifiedAt": "2026-12-10"
+        },
+        {
+          "text": "The study excludes API traffic and embodied impacts from construction and hardware manufacturing. An external reviewer reviewed the methodology without access to the underlying data or code.",
+          "sourceIds": [
+            "openai-inference-report"
+          ],
+          "verifiedAt": "2026-12-10"
+        }
+      ],
+      "changed": "OpenAI published a distribution for its sampled workloads and described what the estimates include, making it easier to see why different footprint figures can disagree.",
+      "whyItMatters": "The median describes a typical request in this sample. It cannot describe total demand when heavier requests account for a disproportionate share of electricity use.",
+      "technicalImpact": "When comparing studies, match the workload, time period, geography and accounting boundary. Separate water used onsite from water used to generate electricity.",
+      "businessImpact": "Capacity and sustainability teams can ask suppliers for distributions and regional coverage before using per-query figures for planning or reporting.",
+      "outlook": "Conditional outlook: if providers publish comparable distributions and accounting boundaries, buyers could compare inference footprints more reliably.",
+      "uncertainties": [
+        "The sample describes one month of user-facing traffic and does not establish a footprint for API workloads or present-day demand.",
+        "The reported estimates have not been independently verified against the underlying operational records.",
+        "Per-request figures do not show the total environmental impact of a facility or a model lifecycle."
+      ],
+      "analysis": "The useful disclosure is the gap between the median and the mean, together with the scope behind both. Use the numbers to ask better measurement questions before using them as planning assumptions.",
+      "sources": [
+        {
+          "id": "openai-inference-report",
+          "title": "Inference Water and Energy Use",
+          "publisher": "OpenAI",
+          "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+          "publishedAt": "2026-12-09",
+          "accessedAt": "2026-12-10",
+          "kind": "primary"
+        },
+        {
+          "id": "openai-inference-summary",
+          "title": "How much water and electricity does AI use?",
+          "publisher": "OpenAI",
+          "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
+          "publishedAt": "2026-12-09",
+          "accessedAt": "2026-12-10",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "OpenAI produced the estimates. The external review was limited to the methodology and did not verify results.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Report and dated summary checked. Human editorial approval pending."
       }
     },
     {

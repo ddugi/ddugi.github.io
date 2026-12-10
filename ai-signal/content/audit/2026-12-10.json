@@ -1,0 +1,36 @@
+{
+  "run_date": "2026-12-10",
+  "research_window": {
+    "start": "2026-11-24T09:40:32Z",
+    "end": "2026-12-10T07:56:10Z"
+  },
+  "status": "awaiting_editorial_approval",
+  "checked_primary_sources": [
+    "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
+    "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+    "https://alignment.anthropic.com/2026/pretraining-misalignment/"
+  ],
+  "accepted": [
+    {
+      "story_id": "openai-reports-inference-energy-and-water",
+      "source_publication_date": "2026-12-09",
+      "action": "new_draft",
+      "reason": "Operational estimates with explicit boundaries and a distribution provide more useful evidence than one per-query figure."
+    }
+  ],
+  "rejected": [
+    {
+      "candidate": "Anthropic pretraining and misalignment study",
+      "source_publication_date": "2026-12-09",
+      "reason": "Held: the reported experiments do not establish how broadly the findings transfer to other models and training pipelines."
+    }
+  ],
+  "emerging_trends_detected": 0,
+  "notes": "Follow-up to prior audits in the open publication window. Live Edition 45, Signal Map and successful-publication cursor are unchanged.",
+  "publication": {
+    "pull_request": null,
+    "commit": null,
+    "live_edition_changed": false,
+    "verified_url": null
+  }
+}
