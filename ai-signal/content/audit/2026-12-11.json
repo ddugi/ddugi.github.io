@@ -1,0 +1,42 @@
+{
+  "run_date": "2026-12-11",
+  "research_window": {
+    "start": "2026-11-24T09:40:32Z",
+    "end": "2026-12-11T07:58:58Z"
+  },
+  "status": "awaiting_editorial_approval",
+  "checked_primary_sources": [
+    "https://docs.cloud.google.com/release-notes",
+    "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+    "https://institute.anthropic.com/your-thoughts-on-ai/download/",
+    "https://blog.google/innovation-and-ai/technology/ai/playground-expansion/"
+  ],
+  "accepted": [
+    {
+      "story_id": "google-combines-image-detection-and-credentials",
+      "source_publication_date": "2026-12-10",
+      "action": "new_draft",
+      "reason": "The allowlisted API combines two distinct forms of image provenance evidence in a workflow-ready response."
+    }
+  ],
+  "rejected": [
+    {
+      "candidate": "Anthropic interview dataset",
+      "source_publication_date": "2026-12-10",
+      "reason": "Held pending review of participant recruitment and what the sample can support."
+    },
+    {
+      "candidate": "Google Playground geographic expansion",
+      "source_publication_date": "2026-12-10",
+      "reason": "A consumer rollout, without a distinct enterprise or engineering capability in this release."
+    }
+  ],
+  "emerging_trends_detected": 0,
+  "notes": "Follow-up to prior audits in the open publication window. Live Edition 45, Signal Map and successful-publication cursor are unchanged.",
+  "publication": {
+    "pull_request": null,
+    "commit": null,
+    "live_edition_changed": false,
+    "verified_url": null
+  }
+}

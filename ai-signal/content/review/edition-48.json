@@ -4,15 +4,15 @@
     "id": "edition-48",
     "title": "What public evidence can tell us",
     "status": "editorial-review",
-    "preparedAt": "2026-12-10",
+    "preparedAt": "2026-12-11",
     "publicationDate": null,
     "editor": "Dugi Selmanaj",
-    "note": "Two new drafts and two published reference stories. Reconcile carryovers before promotion."
+    "note": "Three new drafts and two published reference stories. Reconcile carryovers before promotion."
   },
   "signalMapChanges": [],
   "weekly": {
     "title": "What public evidence can tell us",
-    "intro": "OpenAI released reference code for its text watermark. Two published stories provide context on evaluating evidence and controls. OpenAI also published estimates of electricity and water use for sampled inference requests.",
+    "intro": "OpenAI released reference code for its text watermark. Two published stories provide context on evaluating evidence and controls. OpenAI also published estimates of electricity and water use for sampled inference requests. Google Cloud combined image detection and credential verification in one API response.",
     "theme": "What teams can verify before relying on a new control.",
     "watchNext": [
       "How well does text watermark detection transfer to independent evaluations?"
@@ -188,6 +188,88 @@
         "reviewer": "",
         "reviewedAt": null,
         "notes": "Report and dated summary checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "google-combines-image-detection-and-credentials",
+      "slug": "google-combines-image-detection-and-credentials",
+      "title": "Google puts image detection and credentials in one response",
+      "summary": "Google Cloud’s Verify AI API combines an AI-generation likelihood result with a check for C2PA Content Credentials. General availability still requires allowlisting.",
+      "topic": "Image provenance and review workflows",
+      "category": "Security & Governance",
+      "signal": "Important",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-12-10",
+      "updatedAt": "2026-12-11",
+      "author": "Dugi Selmanaj",
+      "visual": "governance",
+      "scenario": "A media reviewer sees a detector result but no content credential. The review queue keeps both findings separate and asks for the original file.",
+      "facts": [
+        {
+          "text": "On December 10, Google Cloud announced general availability of Verify AI for images by allowlist on its global endpoint.",
+          "sourceIds": [
+            "cloud-release"
+          ],
+          "verifiedAt": "2026-12-11"
+        },
+        {
+          "text": "Google documents JPEG, PNG and WebP support, with AI-generation likelihood categories and C2PA credential verification in one response.",
+          "sourceIds": [
+            "cloud-release"
+          ],
+          "verifiedAt": "2026-12-11"
+        },
+        {
+          "text": "Separately, Google announced that the SynthID Detector interface checks uploaded images, video and audio for C2PA credentials alongside watermark signals. The cloud API announcement covers images.",
+          "sourceIds": [
+            "google-announcement",
+            "cloud-release"
+          ],
+          "verifiedAt": "2026-12-11"
+        }
+      ],
+      "changed": "An image review workflow can retrieve both kinds of evidence through one API call. This is separate from the text watermark reference implementation covered elsewhere in the edition.",
+      "whyItMatters": "The results answer different questions. One estimates whether an image was AI-generated; the other checks available provenance credentials. Keeping them separate makes it easier to explain a review decision.",
+      "technicalImpact": "Store the two results separately and give reviewers a way to flag missing or conflicting evidence. Test the workflow on representative files, including those with no credentials.",
+      "businessImpact": "Review teams can simplify intake for supported images. They still need a clear policy for when a result warrants follow-up, and who makes the final decision.",
+      "outlook": "Conditional outlook: if more tools preserve credentials and publish evidence about detection reliability, provenance checks could inform more routine review decisions.",
+      "uncertainties": [
+        "An image can lack credentials for reasons unrelated to how it was created.",
+        "Valid credentials do not verify that the scene depicted actually happened.",
+        "The release does not establish independent accuracy on a particular organization’s image collection, and access is allowlisted."
+      ],
+      "analysis": "One response can save integration work. It should still produce two distinct pieces of evidence for the reviewer, with room for an inconclusive outcome.",
+      "sources": [
+        {
+          "id": "cloud-release",
+          "title": "Google Cloud release notes — December 10, 2026",
+          "publisher": "Google",
+          "url": "https://docs.cloud.google.com/release-notes",
+          "publishedAt": "2026-12-10",
+          "accessedAt": "2026-12-11",
+          "kind": "primary"
+        },
+        {
+          "id": "google-announcement",
+          "title": "New updates to SynthID Detector",
+          "publisher": "Google",
+          "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+          "publishedAt": "2026-12-10",
+          "accessedAt": "2026-12-11",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "Google provides the release scope. No detector tests were run for this story.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Both dated release notes checked. Human editorial approval pending."
       }
     },
     {
