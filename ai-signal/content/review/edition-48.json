@@ -4,15 +4,15 @@
     "id": "edition-48",
     "title": "What public evidence can tell us",
     "status": "editorial-review",
-    "preparedAt": "2026-12-11",
+    "preparedAt": "2026-12-13",
     "publicationDate": null,
     "editor": "Dugi Selmanaj",
-    "note": "Three new drafts and two published reference stories. Reconcile carryovers before promotion."
+    "note": "Four new drafts and one published reference story. Reconcile carryovers before promotion."
   },
   "signalMapChanges": [],
   "weekly": {
     "title": "What public evidence can tell us",
-    "intro": "OpenAI released reference code for its text watermark. Two published stories provide context on evaluating evidence and controls. OpenAI also published estimates of electricity and water use for sampled inference requests. Google Cloud combined image detection and credential verification in one API response.",
+    "intro": "OpenAI released reference code for its text watermark. One published story provides context on evaluating evidence and controls. OpenAI also published estimates of electricity and water use for sampled inference requests. Google Cloud combined image detection and credential verification in one API response. OpenAI also announced a beta for longer API turns.",
     "theme": "What teams can verify before relying on a new control.",
     "watchNext": [
       "How well does text watermark detection transfer to independent evaluations?"
@@ -405,119 +405,68 @@
       }
     },
     {
-      "id": "the-agent-endpoint-entered-the-firewall-inventory",
-      "slug": "the-agent-endpoint-entered-the-firewall-inventory",
-      "title": "The agent endpoint entered the firewall inventory.",
-      "summary": "AWS now discovers LLM, MCP, and A2A endpoints across common entry points and offers protocol-aware WAF inspection with optional Bedrock Guardrails checks. AI-specific interfaces have entered ordinary inventory and firewall policy; discovery completeness and protection effectiveness remain unmeasured.",
-      "topic": "AI endpoint inventory and protocol-aware managed inspection",
-      "category": "Security & Governance",
+      "id": "openai-tests-longer-responses-api-turns",
+      "slug": "openai-tests-longer-responses-api-turns",
+      "title": "OpenAI tests a longer Responses API turn",
+      "summary": "A GPT-6.3 Astra beta lets a single Responses API turn work toward a goal for up to 24 hours. Teams still need to decide when waiting longer is worth it.",
+      "topic": "Long-running inference and job operations",
+      "category": "Infrastructure",
       "signal": "Important",
       "status": "draft",
       "featured": false,
-      "publishedAt": "2026-11-23",
-      "updatedAt": "2026-11-24",
+      "publishedAt": "2026-12-11",
+      "updatedAt": "2026-12-13",
       "author": "Dugi Selmanaj",
-      "visual": "security",
-      "scenario": "A platform team discovers an undocumented MCP server behind a load balancer. The endpoint enters the same inventory as ordinary APIs, WAF recognizes its protocol, malformed requests can be blocked, and selected prompts or responses can be sent to Guardrails for content checks.",
+      "visual": "governance",
+      "scenario": "A team tests whether a long-running request helps prepare a draft schedule more reliably than several short requests, then checks the result before using it.",
       "facts": [
         {
-          "text": "AWS published its API and AI Security announcement with an embedded timestamp of 23 November 2026 at 20:25:17 UTC, inside this edition's research window.",
+          "text": "On December 11 OpenAI listed persistent reasoning as a beta for GPT-6.3 Astra in the Responses API.",
           "sourceIds": [
-            "aws-api-ai-security"
+            "openai-api-dec11"
           ],
-          "verifiedAt": "2026-11-24"
+          "verifiedAt": "2026-12-13"
         },
         {
-          "text": "AWS says API Portal can discover LLM inference, Model Context Protocol, and Agent2Agent endpoints behind API Gateway, Application Load Balancer, and CloudFront across an AWS organization.",
+          "text": "The changelog documents a time allowance of up to 24 hours for a single turn to work toward a goal across tool calls.",
           "sourceIds": [
-            "aws-api-ai-security",
-            "aws-waf-ai-launch"
+            "openai-api-dec11"
           ],
-          "verifiedAt": "2026-11-24"
-        },
-        {
-          "text": "API Portal builds inventory from service configuration and live traffic, identifies AI endpoint types, and can flag shadow, zombie, and orphaned APIs.",
-          "sourceIds": [
-            "aws-api-ai-security"
-          ],
-          "verifiedAt": "2026-11-24"
-        },
-        {
-          "text": "The generally available AWS WAF AI Security managed rule group recognizes LLM, MCP, and A2A traffic and checks malformed MCP and A2A requests against supported protocol versions.",
-          "sourceIds": [
-            "aws-api-ai-security",
-            "aws-waf-ai-launch"
-          ],
-          "verifiedAt": "2026-11-24"
-        },
-        {
-          "text": "When content inspection is enabled, AWS WAF can call Amazon Bedrock Guardrails to assess requests or responses for prompt attacks, harmful content, or sensitive information.",
-          "sourceIds": [
-            "aws-api-ai-security",
-            "aws-waf-ai-launch"
-          ],
-          "verifiedAt": "2026-11-24"
-        },
-        {
-          "text": "AWS says additional WAF fees apply and Bedrock charges separately for content inspection; API Portal and AI Security have different regional availability.",
-          "sourceIds": [
-            "aws-waf-ai-launch"
-          ],
-          "verifiedAt": "2026-11-24"
-        },
-        {
-          "text": "The reviewed sources publish no endpoint-discovery completeness measure, protocol coverage benchmark, false-positive or false-negative rate, prompt-injection bypass result, added-latency measurement, customer deployment count, blocked incident, or production outcome.",
-          "sourceIds": [
-            "aws-api-ai-security",
-            "aws-waf-ai-launch"
-          ],
-          "verifiedAt": "2026-11-24"
+          "verifiedAt": "2026-12-13"
         }
       ],
-      "changed": "Agent-facing interfaces have moved into the same inventory and perimeter tooling used for ordinary APIs. AWS now identifies MCP, A2A, and LLM endpoints as network-visible application surfaces and applies protocol recognition, deterministic conformance checks, and optional content inspection at the WAF layer.",
-      "whyItMatters": "MCP and A2A make tools and cooperating agents reachable through self-describing protocols that can appear outside a central API registry. Discovering those interfaces and attaching managed inspection reduces the chance that an experimental server remains invisible. It does not decide whether an allowed tool call is authorized in application context.",
-      "technicalImpact": "Inventory AI endpoints from configuration and traffic, assign ownership, retire zombie paths, validate protocol versions, authenticate callers, verify tokens or signatures, set request-size and rate controls, and test content inspection for latency and bypass behavior. Keep application authorization, transaction policy, and tool-level permissions behind the perimeter.",
-      "businessImpact": "Security teams gain a familiar operating surface for AI endpoints, but protection adds regional, cost, tuning, and incident-response work. Managed rules can accelerate coverage while also creating false-positive, latency, and concentration risks that require measurement before broad enforcement.",
-      "outlook": "Conditional outlook: if independent testing shows reliable endpoint coverage, bounded latency, and credible bypass and false-positive rates, protocol-aware inventory and inspection could become standard agent-platform controls. Without that evidence, AWS has established a control surface—not its effectiveness.",
+      "changed": "The API can give a single turn more time to work. A long request is still only one component of an application workflow.",
+      "whyItMatters": "Time to completion becomes a design choice. Some tasks benefit from more time, while others need a predictable response deadline or a result that a person can review quickly.",
+      "technicalImpact": "Start with bounded tasks and measure elapsed time, cost and usable completion. Decide how to handle a late or incomplete response before relying on it.",
+      "businessImpact": "Longer runs may help where repeated manual handoffs cost time, but the extra wait is hard to justify without evidence of better outcomes.",
+      "outlook": "Conditional outlook: if tests show more usable results at an acceptable cost, longer runs may fit work that already has an asynchronous review step.",
       "uncertainties": [
-        "AWS is the source for discovery and protection claims; no independent benchmark or customer outcome validates the launch.",
-        "No source quantifies endpoint-discovery completeness, classification accuracy, protocol coverage, false positives, false negatives, added latency, or prompt-injection bypass rates.",
-        "Managed protocol and content inspection cannot determine whether an otherwise valid tool call is authorized by current user intent, application state, or business policy.",
-        "Response inspection is optional and limited by the body size AWS WAF inspects for the protected resource, leaving content beyond that limit unchecked.",
-        "Different regional availability and separate WAF and Bedrock charges can limit consistent enterprise rollout.",
-        "Availability does not establish adoption, blocked incidents, reduced loss, or operational maturity."
+        "The 24-hour limit is a maximum, not a completion-time guarantee.",
+        "This is a beta and OpenAI says the interface may change.",
+        "The changelog provides no representative measure of success, cost or latency for a specific workflow."
       ],
-      "analysis": "The agent endpoint is becoming an ordinary security asset: discover it, name it, assign an owner, inspect its protocol, and watch its traffic. That is overdue. The firewall can reject a malformed message; it still cannot tell whether a perfectly formed request should have been allowed to move money or touch production.",
+      "analysis": "Give the job a clear finish condition before giving it a longer deadline. Measure success by the usable result, not how long the model kept working.",
       "sources": [
         {
-          "id": "aws-api-ai-security",
-          "title": "Introducing API and AI security on AWS, from discovery to protection",
-          "publisher": "Amazon Web Services",
-          "url": "https://aws.amazon.com/blogs/security/introducing-api-and-ai-security-on-aws-from-discovery-to-protection/",
-          "publishedAt": "2026-11-23",
-          "accessedAt": "2026-11-24",
-          "kind": "primary"
-        },
-        {
-          "id": "aws-waf-ai-launch",
-          "title": "AWS WAF announces automated discovery and protection for LLM, MCP, and A2A endpoints using Amazon Bedrock Guardrails",
-          "publisher": "Amazon Web Services",
-          "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/waf-ai-endpoint-discovery-protection/",
-          "publishedAt": "2026-11-23",
-          "accessedAt": "2026-11-24",
+          "id": "openai-api-dec11",
+          "title": "OpenAI API Changelog — December 11, 2026",
+          "publisher": "OpenAI",
+          "url": "https://developers.openai.com/api/docs/changelog?mw_entry=2026-09-29-6c7f4b1077236ab2",
+          "publishedAt": "2026-12-11",
+          "accessedAt": "2026-12-13",
           "kind": "primary"
         }
       ],
-      "sourceNote": "AWS primary sources establish the generally available discovery and managed-inspection features, supported entry points and protocols, regional availability, and pricing boundaries. They do not publish independent coverage, accuracy, bypass, latency, adoption, or incident-reduction evidence, so the story treats the launch as a new control surface rather than proven protection.",
+      "sourceNote": "The dated changelog establishes the announcement; the linked documentation describes current beta behavior. No workloads were run for this story.",
       "review": {
-        "status": "approved",
-        "factCheck": true,
-        "rightsCheck": true,
-        "fairnessCheck": true,
-        "copyCheck": true,
-        "reviewer": "Dugi Selmanaj",
-        "reviewedAt": "2026-11-24",
-        "notes": "The embedded publication timestamp, GA status, discovery inputs and entry points, AI endpoint types, protocol checks, Guardrails integration, regional and pricing boundaries, response-size limitation, and missing effectiveness metrics were checked."
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Changelog and beta guide checked. Human editorial approval pending."
       }
     }
   ]
