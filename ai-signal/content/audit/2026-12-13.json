@@ -1,0 +1,36 @@
+{
+  "run_date": "2026-12-13",
+  "research_window": {
+    "start": "2026-11-24T09:40:32Z",
+    "end": "2026-12-13T09:32:33Z"
+  },
+  "status": "awaiting_editorial_approval",
+  "checked_primary_sources": [
+    "https://developers.openai.com/api/docs/changelog?mw_entry=2026-09-29-6c7f4b1077236ab2",
+    "https://developers.openai.com/api/docs/guides/persistent-reasoning",
+    "https://www.anthropic.com/podcast/welcome-to-anthropic"
+  ],
+  "accepted": [
+    {
+      "story_id": "openai-tests-longer-responses-api-turns",
+      "source_publication_date": "2026-12-11",
+      "action": "new_draft",
+      "reason": "A longer API turn changes how teams can structure and evaluate asynchronous tasks."
+    }
+  ],
+  "rejected": [
+    {
+      "candidate": "Welcome to Anthropic podcast",
+      "source_publication_date": "2026-12-11",
+      "reason": "Company onboarding discussion, without a new engineering capability or independently evaluated result."
+    }
+  ],
+  "emerging_trends_detected": 0,
+  "notes": "Follow-up to prior audits in the open publication window, including December 11 findings not logged on December 12. One published reference was removed only from the draft selection. Live Edition 45, Signal Map and publication cursor are unchanged.",
+  "publication": {
+    "pull_request": null,
+    "commit": null,
+    "live_edition_changed": false,
+    "verified_url": null
+  }
+}
