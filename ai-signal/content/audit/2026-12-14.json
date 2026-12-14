@@ -1,0 +1,46 @@
+{
+  "run_date": "2026-12-14",
+  "research_window": {
+    "start": "2026-11-24T09:40:32Z",
+    "end": "2026-12-14T08:08:41Z"
+  },
+  "status": "awaiting_editorial_approval",
+  "checked_primary_sources": [
+    "https://developers.cloudflare.com/changelog/post/2026-12-11-clef-2-workers-ai/",
+    "https://huggingface.co/Cloudflare/clef-2",
+    "https://developers.cloudflare.com/workers-ai/models/clef-2/",
+    "https://grafana.com/whats-new/2026-12-10-introducing-grafana-o11y-1-flash--an-open-weight-model-for-observability/",
+    "https://grafana.com/blog/introducing-grafana-o11y-1-flash/",
+    "https://docs.cohere.com/v2/changelog",
+    "https://docs.cloud.google.com/release-notes",
+    "https://github.blog/changelog/"
+  ],
+  "accepted": [
+    {
+      "story_id": "cloudflare-clef-2-raises-image-limit",
+      "source_publication_date": "2026-12-11",
+      "action": "new_draft",
+      "reason": "The documented increase in images per request changes how teams can structure multi-page decisions. Public weights make a self-hosted evaluation possible."
+    }
+  ],
+  "rejected": [
+    {
+      "candidate": "Grafana O11y-1 Flash",
+      "source_publication_date": "2026-12-10",
+      "reason": "Self-hosted research and development release. Hold coverage until there is evidence on representative observability workloads beyond the vendor's synthetic tasks."
+    },
+    {
+      "candidate": "Cohere Transcribe 2 and Transcribe 2 Nano",
+      "source_publication_date": "2026-12-07",
+      "reason": "The dated release establishes the two models. Hold the claimed accuracy advantage until comparisons cover representative audio and deployment conditions."
+    }
+  ],
+  "emerging_trends_detected": 0,
+  "notes": "Follow-up to prior audits in the open publication window. The Clef 2 release predates this run and had not been logged. The two held releases address different workloads and do not establish a shared trend. The published reference remains in live Edition 45 and was removed only from this review bundle. The Signal Map and publication cursor are unchanged pending human approval.",
+  "publication": {
+    "pull_request": null,
+    "commit": null,
+    "live_edition_changed": false,
+    "verified_url": null
+  }
+}
