@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "edition": {
+    "id": "edition-49",
+    "title": "What teams can verify for themselves",
+    "status": "editorial-review",
+    "preparedAt": "2026-12-14",
+    "publicationDate": null,
+    "editor": "Dugi Selmanaj",
+    "note": "December 14 follow-up. Three new drafts for human review alongside the earlier Edition 48 bundle."
+  },
+  "signalMapChanges": [],
+  "weekly": {
+    "title": "What teams can verify for themselves",
+    "intro": "Nanolize checks agent-written replacements against original behavior. Anthropic opens a corpus of interviews about AI use. Pax adds ways to define where repository instructions come from and where its tools execute.",
+    "theme": "What to test before trusting a rewrite, a research finding or an agent configuration.",
+    "watchNext": [
+      "Can independent teams reproduce Nanolize results with tests based on real downstream use?",
+      "Which interview themes recur in studies outside Claude?",
+      "How well do Pax trust rules hold up when teams reorganize a repository?"
+    ],
+    "closing": "Set the evidence a decision needs before acting on the result."
+  },
+  "stories": [
+    {
+      "id": "nanolize-tests-rewrites-against-original-behavior",
+      "slug": "nanolize-tests-rewrites-against-original-behavior",
+      "title": "Nanolize freezes the tests before the agent rewrites the code",
+      "summary": "A research team tested agent-written replacements against behavior checks taken from the original projects. The result shows why test coverage matters more than a smaller repository.",
+      "topic": "Behavior checks for agent-assisted rewrites",
+      "category": "Agents",
+      "signal": "Important",
+      "status": "draft",
+      "featured": true,
+      "publishedAt": "2026-12-07",
+      "updatedAt": "2026-12-14",
+      "author": "Dugi Selmanaj",
+      "visual": "governance",
+      "scenario": "A team considering a replacement for an internal library first captures how its callers depend on error handling, output ordering and compatibility.",
+      "facts": [
+        {
+          "text": "The December 7 arXiv preprint describes Nanolize, which has an agent rewrite a repository from a specification of selected behaviors.",
+          "sourceIds": [
+            "primary"
+          ],
+          "verifiedAt": "2026-12-14"
+        },
+        {
+          "text": "The team strengthens and freezes checks on the original code before using them to evaluate the replacement.",
+          "sourceIds": [
+            "primary"
+          ],
+          "verifiedAt": "2026-12-14"
+        },
+        {
+          "text": "For nine open-source repositories, the authors reported that the rewrites passed all 715 frozen checks and averaged 45.3% fewer code tokens.",
+          "sourceIds": [
+            "primary"
+          ],
+          "verifiedAt": "2026-12-14"
+        }
+      ],
+      "changed": "The experiment defines the acceptance criteria on the original code and measures the rewrite against those criteria.",
+      "whyItMatters": "A migration team can review which behaviors it is willing to preserve or drop before evaluating the generated implementation. That decision is often more consequential than the rewrite itself.",
+      "technicalImpact": "Use real caller behavior to build a test set that covers error paths and compatibility. Check performance independently for workloads that have latency or memory limits.",
+      "businessImpact": "Evaluate a rewrite against the cost of incremental refactoring, including review, integration and the risk of breaking downstream consumers.",
+      "outlook": "Conditional outlook: if independent trials preserve the behaviors teams actually depend on, frozen checks could make selective rewrites practical for well-tested components.",
+      "uncertainties": [
+        "Passing frozen checks establishes the tested behavior only. Untested integrations and edge cases can still break.",
+        "The code-size result measures tokens on a specific set of projects. It does not measure long-term maintainability.",
+        "The preprint's downstream token savings for code comprehension were evaluated on Detectron2. The result may not transfer to other projects."
+      ],
+      "analysis": "The test contract is the result worth carrying into a migration. A smaller repository has value only if it still does the work its callers depend on.",
+      "sources": [
+        {
+          "id": "primary",
+          "title": "Nanolize Code with Agents",
+          "publisher": "Yukang Chen et al. (arXiv)",
+          "url": "https://arxiv.org/abs/2612.10354v1",
+          "publishedAt": "2026-12-07",
+          "accessedAt": "2026-12-14",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "The date is the preprint's v1 submission date. Reported outcomes are the authors' measurements and were not reproduced by AI Signal.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary source checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "anthropic-releases-claude-user-interview-transcripts",
+      "slug": "anthropic-releases-claude-user-interview-transcripts",
+      "title": "Anthropic opens a large set of Claude user interviews",
+      "summary": "The Anthropic Institute released 187,098 transcripts from an opt-in study. Product teams can use them to find questions worth testing with their own users.",
+      "topic": "User research and AI overreliance",
+      "category": "Research",
+      "signal": "Important",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-12-10",
+      "updatedAt": "2026-12-14",
+      "author": "Dugi Selmanaj",
+      "visual": "governance",
+      "scenario": "A team evaluating an AI writing assistant asks users when they choose to write on their own and what makes that choice easy or hard.",
+      "facts": [
+        {
+          "text": "On December 10, the Anthropic Institute published an analysis of 490,074 interviews conducted with volunteers recruited through Claude between September 29 and October 7.",
+          "sourceIds": [
+            "primary"
+          ],
+          "verifiedAt": "2026-12-14"
+        },
+        {
+          "text": "The institute reported that 187,098 transcripts were made public with participant permission.",
+          "sourceIds": [
+            "primary"
+          ],
+          "verifiedAt": "2026-12-14"
+        },
+        {
+          "text": "The report says interviewees raised concerns about relying on AI too much even though the interview did not ask about overreliance directly.",
+          "sourceIds": [
+            "primary"
+          ],
+          "verifiedAt": "2026-12-14"
+        }
+      ],
+      "changed": "The released transcripts give other researchers material to examine how users describe the effects of AI in their own words.",
+      "whyItMatters": "Usage counts miss cases where people deliberately avoid AI. The interviews can help a team identify workflows where users want to preserve their judgment and voice.",
+      "technicalImpact": "Use the findings to design interviews and compare assistive features against a manual baseline. Look for errors users overlook as well as time saved.",
+      "businessImpact": "Teams assessing adoption can ask whether higher usage coincides with better outcomes and whether users can choose when to work without assistance.",
+      "outlook": "Conditional outlook: if researchers find similar concerns in representative samples or observed behavior, product teams may have stronger grounds for giving users more control over when an assistant intervenes.",
+      "uncertainties": [
+        "Claude users who volunteered for an interview are a self-selected sample. The study cannot establish how common overreliance is in the general population.",
+        "A Claude-led interview uses adaptive follow-up questions. Different participants may have been given different opportunities to mention the same concern.",
+        "The public transcripts are a consented subset. People may omit sensitive experiences, and their accounts do not establish that AI caused an outcome."
+      ],
+      "analysis": "Read the interviews for situations to investigate. Measure how often those situations occur with a study designed for that purpose.",
+      "sources": [
+        {
+          "id": "primary",
+          "title": "What half a million people want from AI",
+          "publisher": "The Anthropic Institute",
+          "url": "https://institute.anthropic.com/your-thoughts-on-ai/analysis/",
+          "publishedAt": "2026-12-10",
+          "accessedAt": "2026-12-14",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "Interview dates refer to collection. December 10 is the publication date of the analysis and public release count. No individual transcript is quoted.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary source checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "pax-adds-trust-boundaries-for-repository-paths",
+      "slug": "pax-adds-trust-boundaries-for-repository-paths",
+      "title": "Pax lets teams mark parts of a trusted repository as untrusted",
+      "summary": "Pydantic AI v2.81.0 adds trust settings for paths such as vendored code and submodules, plus an Amazon Bedrock AgentCore workspace option.",
+      "topic": "Trust boundaries for coding agents",
+      "category": "Security & Governance",
+      "signal": "Important",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-12-11",
+      "updatedAt": "2026-12-14",
+      "author": "Dugi Selmanaj",
+      "visual": "governance",
+      "scenario": "A platform team reviewing a coding-agent rollout wants its project conventions to guide the agent while third-party files remain material to inspect.",
+      "facts": [
+        {
+          "text": "Pydantic AI released v2.81.0 on December 11. The release notes describe a Pax workspace setting for treating selected paths as untrusted inside a trusted folder.",
+          "sourceIds": [
+            "primary"
+          ],
+          "verifiedAt": "2026-12-14"
+        },
+        {
+          "text": "The release notes name vendored code and Git submodules as examples of paths teams can mark untrusted.",
+          "sourceIds": [
+            "primary"
+          ],
+          "verifiedAt": "2026-12-14"
+        },
+        {
+          "text": "The same release introduces a workspace implementation that runs harness tools in an Amazon Bedrock AgentCore Code Interpreter session.",
+          "sourceIds": [
+            "primary"
+          ],
+          "verifiedAt": "2026-12-14"
+        }
+      ],
+      "changed": "The release adds ways to set a finer-grained instruction boundary within a repository and to choose where harness tools execute.",
+      "whyItMatters": "Teams often trust a repository to build their software while still pulling files maintained by others. A path-level boundary gives them a specific way to express that distinction to the agent.",
+      "technicalImpact": "Validate the trust configuration on a test repository with representative dependencies. Evaluate runtime permissions, credentials and network access separately.",
+      "businessImpact": "A platform team can compare how much configuration and operational review these controls require across repositories before choosing a common rollout pattern.",
+      "outlook": "Conditional outlook: if teams can keep trust rules aligned with changing repository layouts, path-level controls could become a routine part of coding-agent setup.",
+      "uncertainties": [
+        "A path-based rule depends on correctly identifying and maintaining the relevant directories. Repository restructuring can change what it covers.",
+        "Release notes describe intended behavior. They do not measure how the control performs in practice.",
+        "A hosted workspace has its own identity, data-handling and permission boundaries. The presence of a workspace integration does not establish suitability for a particular workload."
+      ],
+      "analysis": "Treat repository instruction scope and runtime permissions as two things to verify. They answer different questions about what an agent can do.",
+      "sources": [
+        {
+          "id": "primary",
+          "title": "v2.81.0 (2026-12-11)",
+          "publisher": "Pydantic AI",
+          "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.81.0",
+          "publishedAt": "2026-12-11",
+          "accessedAt": "2026-12-14",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "The project changelog establishes the release date and features. AI Signal did not test either control.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary source checked. Human editorial approval pending."
+      }
+    }
+  ]
+}

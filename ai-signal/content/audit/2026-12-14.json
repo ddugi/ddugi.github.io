@@ -2,7 +2,7 @@
   "run_date": "2026-12-14",
   "research_window": {
     "start": "2026-11-24T09:40:32Z",
-    "end": "2026-12-14T08:08:41Z"
+    "end": "2026-12-14T09:51:13Z"
   },
   "status": "awaiting_editorial_approval",
   "checked_primary_sources": [
@@ -13,7 +13,16 @@
     "https://grafana.com/blog/introducing-grafana-o11y-1-flash/",
     "https://docs.cohere.com/v2/changelog",
     "https://docs.cloud.google.com/release-notes",
-    "https://github.blog/changelog/"
+    "https://github.blog/changelog/",
+    "https://arxiv.org/abs/2612.10354v1",
+    "https://nvlabs.github.io/nanolize/",
+    "https://institute.anthropic.com/your-thoughts-on-ai/analysis/",
+    "https://institute.anthropic.com/your-thoughts-on-ai/about/",
+    "https://github.com/pydantic/pydantic-ai/releases/tag/v2.81.0",
+    "https://github.com/pydantic/pydantic-ai/pull/16785",
+    "https://openai.com/index/introducing-gpt-6-3-astra/",
+    "https://allenai.org/blog/molmo3",
+    "https://github.com/allenai/molmo3"
   ],
   "accepted": [
     {
@@ -21,6 +30,24 @@
       "source_publication_date": "2026-12-11",
       "action": "new_draft",
       "reason": "The documented increase in images per request changes how teams can structure multi-page decisions. Public weights make a self-hosted evaluation possible."
+    },
+    {
+      "story_id": "nanolize-tests-rewrites-against-original-behavior",
+      "source_publication_date": "2026-12-07",
+      "action": "new_draft",
+      "reason": "A public preprint shows a way to make original behavior testable before evaluating agent-written replacements."
+    },
+    {
+      "story_id": "anthropic-releases-claude-user-interview-transcripts",
+      "source_publication_date": "2026-12-10",
+      "action": "new_draft",
+      "reason": "Consent-based transcript access lets researchers investigate user concerns beyond aggregate usage figures."
+    },
+    {
+      "story_id": "pax-adds-trust-boundaries-for-repository-paths",
+      "source_publication_date": "2026-12-11",
+      "action": "new_draft",
+      "reason": "Explicit repository path trust and a new workspace option give platform teams two controls they can evaluate separately."
     }
   ],
   "rejected": [
@@ -33,10 +60,20 @@
       "candidate": "Cohere Transcribe 2 and Transcribe 2 Nano",
       "source_publication_date": "2026-12-07",
       "reason": "The dated release establishes the two models. Hold the claimed accuracy advantage until comparisons cover representative audio and deployment conditions."
+    },
+    {
+      "candidate": "GPT-6.3 Astra general launch",
+      "source_publication_date": "2026-12-11",
+      "reason": "The release's persistent reasoning change is already in Edition 48. A separate story requires focused verification of what audio and video inputs change in real API workflows."
+    },
+    {
+      "candidate": "Molmo 3 full artifact release",
+      "source_publication_date": "2026-12-03",
+      "reason": "The announcement describes open weights, data and code, while the linked source repository still lists code as coming soon. Hold a full reproducibility story until artifact availability is verified."
     }
   ],
   "emerging_trends_detected": 0,
-  "notes": "Follow-up to prior audits in the open publication window. The Clef 2 release predates this run and had not been logged. The two held releases address different workloads and do not establish a shared trend. The published reference remains in live Edition 45 and was removed only from this review bundle. The Signal Map and publication cursor are unchanged pending human approval.",
+  "notes": "Follow-up to prior audits in the open publication window. The Clef 2 release predates this run and had not been logged. The two held releases address different workloads and do not establish a shared trend. The published reference remains in live Edition 45 and was removed only from this review bundle. The Signal Map and publication cursor are unchanged pending human approval. The follow-up began after the 08:08:41 UTC audit and surfaced earlier source-dated developments within the open research window. Edition 49 queues three additional drafts without replacing Edition 48. No independent trend was established. The Anthropic Institute analysis and methods pages were readable in web research. The local HTTPS checker could not validate the site's certificate chain.",
   "publication": {
     "pull_request": null,
     "commit": null,
