@@ -1,0 +1,325 @@
+{
+  "schemaVersion": 1,
+  "edition": {
+    "id": "edition-50",
+    "title": "What changes when tools act and train",
+    "status": "editorial-review",
+    "preparedAt": "2026-12-15",
+    "publicationDate": null,
+    "editor": "Dugi Selmanaj",
+    "note": "December 15 research pass. Four drafts for human review."
+  },
+  "signalMapChanges": [],
+  "weekly": {
+    "title": "What changes when tools act and train",
+    "intro": "Google separates inline credentials from agent exports. OpenAI brings live desktop control to macOS. IBM demonstrates generated checks and targeted retries. Axolotl changes the trainer behind asynchronous GRPO.",
+    "theme": "What to verify when agent capabilities or training defaults change.",
+    "watchNext": [
+      "Can restored agents authenticate in the destination environment?",
+      "How often can a person catch a mistaken desktop action in time?",
+      "Do generated checks improve task results under the same latency budget?"
+    ],
+    "closing": "Keep a baseline and test the behavior you depend on."
+  },
+  "stories": [
+    {
+      "id": "dialogflow-cx-strips-credentials-from-exports",
+      "slug": "dialogflow-cx-strips-credentials-from-exports",
+      "title": "Dialogflow CX strips raw credentials from agent exports",
+      "summary": "Agent exports no longer carry inline authentication values. Teams relying on those values need to test whether a restored agent can still authenticate.",
+      "topic": "Secret handling in agent backups",
+      "category": "Security & Governance",
+      "signal": "Important",
+      "status": "draft",
+      "featured": true,
+      "publishedAt": "2026-12-14",
+      "updatedAt": "2026-12-15",
+      "author": "Dugi Selmanaj",
+      "visual": "governance",
+      "scenario": "A team restores a contact-center agent into a new project and checks that its tools can still authenticate.",
+      "facts": [
+        {
+          "text": "Google's December 14 release notes say Dialogflow CX exports omit raw authentication values from agents, flows, playbooks and tools.",
+          "sourceIds": [
+            "dialogflow-release"
+          ],
+          "verifiedAt": "2026-12-15"
+        },
+        {
+          "text": "Google says the playbook import API also removes inline credentials from imported playbook tools, including older exports. It retains Secret Manager references and supported parameter references.",
+          "sourceIds": [
+            "dialogflow-release"
+          ],
+          "verifiedAt": "2026-12-15"
+        },
+        {
+          "text": "The release notes say an imported OAuth tool needs its client ID entered again, even if its client secret uses Secret Manager.",
+          "sourceIds": [
+            "dialogflow-release"
+          ],
+          "verifiedAt": "2026-12-15"
+        }
+      ],
+      "changed": "Exported configuration carries less sensitive material. Authentication may need separate setup before a restored agent can work.",
+      "whyItMatters": "A successful import can leave an agent unable to call its tools. Restore tests need to cover authentication as well as configuration.",
+      "technicalImpact": "Review existing exports for exposed values, rotate affected credentials, and check that the destination environment can use its secret references before testing a restore.",
+      "businessImpact": "Teams that promote agent configuration between environments may need to assign restore ownership to both the agent maintainer and the team that provisions credentials.",
+      "outlook": "Conditional outlook: if restore drills include tool authentication, this change could make it easier to share agent configurations without carrying live secrets into the next environment.",
+      "uncertainties": [
+        "The change does not remove secrets from backup files already copied or shared.",
+        "A retained secret reference will only work if the destination resolves it and has permission to use it.",
+        "The stated import behavior concerns playbook tools. Other restore paths need their own checks."
+      ],
+      "analysis": "A backup test is finished when the restored agent can reach its dependencies. Check that before retiring the old configuration.",
+      "sources": [
+        {
+          "id": "dialogflow-release",
+          "title": "Dialogflow release notes",
+          "publisher": "Google Cloud",
+          "url": "https://docs.cloud.google.com/dialogflow/docs/release-notes",
+          "publishedAt": "2026-12-14",
+          "accessedAt": "2026-12-15",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "The December 14 entry states the scope of the export and playbook import changes. AI Signal did not test a restore.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "openai-skydive-brings-live-control-to-macos",
+      "slug": "openai-skydive-brings-live-control-to-macos",
+      "title": "OpenAI starts rolling out live desktop control on macOS",
+      "summary": "Skydive works across apps from typed or spoken requests. People can watch as it acts and interrupt the session.",
+      "topic": "Supervision of desktop actions",
+      "category": "Agents",
+      "signal": "Important",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-12-14",
+      "updatedAt": "2026-12-15",
+      "author": "Dugi Selmanaj",
+      "visual": "governance",
+      "scenario": "An employee tries a desktop assistant on a repetitive task in a test workspace and measures how easily they can intervene before a change takes effect.",
+      "facts": [
+        {
+          "text": "OpenAI announced Skydive for the ChatGPT desktop app on macOS on December 14. It can view the screen and navigate apps in response to typed or spoken instructions.",
+          "sourceIds": [
+            "skydive-launch"
+          ],
+          "verifiedAt": "2026-12-15"
+        },
+        {
+          "text": "The announcement documents an on-screen stop control and a double-Escape shortcut to end a session.",
+          "sourceIds": [
+            "skydive-launch"
+          ],
+          "verifiedAt": "2026-12-15"
+        },
+        {
+          "text": "OpenAI announced rollout to Business Premium users globally and Pro users outside the EEA, the United Kingdom and Switzerland.",
+          "sourceIds": [
+            "skydive-launch"
+          ],
+          "verifiedAt": "2026-12-15"
+        }
+      ],
+      "changed": "The interaction is a live desktop session. A person can give feedback as the assistant works across apps.",
+      "whyItMatters": "Watching a cursor move gives a person a chance to intervene. How much oversight that provides depends on how easy it is to spot a wrong action before it takes effect.",
+      "technicalImpact": "In a test workspace, compare completion, interruption and recovery on the same tasks at different action speeds. Include slow-loading apps and screens with unsaved edits.",
+      "businessImpact": "Teams considering a rollout can judge where shared desktop access is appropriate by looking at the data visible during a session and the consequences of a mistaken action.",
+      "outlook": "Conditional outlook: if supervised sessions prove reliable on everyday tasks, desktop agents may find an early role in short workflows where actions are easy to see and undo.",
+      "uncertainties": [
+        "An interruption cannot reverse an action that has already taken effect.",
+        "OpenAI's action-speed measurements do not establish end-to-end improvements on an organization's workflows. App response times still matter.",
+        "A rollout announcement does not confirm availability for a particular account."
+      ],
+      "analysis": "Measure how quickly a person can catch and recover from a wrong action. That matters more than cursor speed on its own.",
+      "sources": [
+        {
+          "id": "skydive-launch",
+          "title": "Meet Skydive",
+          "publisher": "OpenAI",
+          "url": "https://openai.com/index/meet-skydive/",
+          "publishedAt": "2026-12-14",
+          "accessedAt": "2026-12-15",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "Capabilities and eligibility are from the dated launch announcement. AI Signal did not test Skydive or its safeguards.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "ibm-proginf-generates-checks-with-the-answer",
+      "slug": "ibm-proginf-generates-checks-with-the-answer",
+      "title": "IBM demonstrates inference that writes its own checks",
+      "summary": "ProgInf turns a request into a small program with checks and a retry budget. IBM released a hosted demonstration built with Granite 4.1.",
+      "topic": "Generated checks and targeted retries",
+      "category": "Research",
+      "signal": "Interesting",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-12-14",
+      "updatedAt": "2026-12-15",
+      "author": "Dugi Selmanaj",
+      "visual": "governance",
+      "scenario": "A report generator must return each requested column in order. A check catches a missing column before the application accepts the table.",
+      "facts": [
+        {
+          "text": "IBM Research published its ProgInf technical article and linked a hosted demonstration on December 14. The preprint was submitted to arXiv on December 4.",
+          "sourceIds": [
+            "ibm-demo",
+            "ibm-preprint"
+          ],
+          "verifiedAt": "2026-12-15"
+        },
+        {
+          "text": "The demonstration combines a program generator with a Granite 4.1 model that answers the program's model calls. Programs can check answers and retry the step that failed within an attempt budget.",
+          "sourceIds": [
+            "ibm-demo",
+            "ibm-preprint"
+          ],
+          "verifiedAt": "2026-12-15"
+        },
+        {
+          "text": "IBM reported higher average instruction-following scores at both model sizes it tested, compared with direct generation. Its article lists the trained adapter and toolkit as planned releases.",
+          "sourceIds": [
+            "ibm-demo"
+          ],
+          "verifiedAt": "2026-12-15"
+        }
+      ],
+      "changed": "The generated program can inspect individual outputs and repair the part that failed, giving researchers a trace to examine.",
+      "whyItMatters": "A task can need a correct result and a usable format. A generated check can catch an omitted field, while the application still needs an independent way to tell whether the field is correct.",
+      "technicalImpact": "Measure cost and latency against simple application validators. Compare which requirements are missed by the generated checks and use separate checks for decisions that depend on correctness.",
+      "businessImpact": "Workflows with many checkable requirements are the first place to look for reduced rework. The extra model calls and execution environment also need to be accounted for.",
+      "outlook": "Conditional outlook: if independent trials show reliable checks at acceptable cost, selective retries could become useful for tasks with several explicit constraints.",
+      "uncertainties": [
+        "The generator can omit a requirement or write a check that passes an incorrect answer.",
+        "The authors report benchmark results, not production cost or latency.",
+        "The demonstration does not establish that the trained adapter is available to run in another environment."
+      ],
+      "analysis": "A trace lets reviewers see why an answer passed. They still need to decide whether the check covered the requirement that mattered.",
+      "sources": [
+        {
+          "id": "ibm-demo",
+          "title": "Programmatic Inference: Compiling Requests into Self-Verifying Programs",
+          "publisher": "IBM Research",
+          "url": "https://huggingface.co/blog/ibm-research/programmatic-inference",
+          "publishedAt": "2026-12-14",
+          "accessedAt": "2026-12-15",
+          "kind": "primary"
+        },
+        {
+          "id": "ibm-preprint",
+          "title": "Programmatic Inference: Compiling Language-Model Requests into Self-Verifying Programs",
+          "publisher": "Shanmukha Guttula et al. (arXiv)",
+          "url": "https://arxiv.org/abs/2612.08326",
+          "publishedAt": "2026-12-04",
+          "accessedAt": "2026-12-15",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "The draft covers the December 14 demonstration. Evaluation results are reported by IBM and have not been independently reproduced here.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "axolotl-switches-async-grpo-trainer",
+      "slug": "axolotl-switches-async-grpo-trainer",
+      "title": "Axolotl changes how asynchronous training runs",
+      "summary": "Version 0.22.0 switches the asynchronous GRPO trainer and changes its default loss. Teams should establish a new baseline before comparing training runs.",
+      "topic": "Training comparability after a trainer upgrade",
+      "category": "Infrastructure",
+      "signal": "Important",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-12-14",
+      "updatedAt": "2026-12-15",
+      "author": "Dugi Selmanaj",
+      "visual": "governance",
+      "scenario": "A team upgrading a reinforcement-learning job reruns a known baseline before reading any change in its loss curve as an improvement.",
+      "facts": [
+        {
+          "text": "Axolotl released v0.22.0 on December 14. Asynchronous GRPO now uses TRL's AsyncGRPOTrainer, and the previous data-producer trainer is removed.",
+          "sourceIds": [
+            "axolotl-release"
+          ],
+          "verifiedAt": "2026-12-15"
+        },
+        {
+          "text": "The release notes name score centering as the new default loss and warn that loss curves will differ.",
+          "sourceIds": [
+            "axolotl-release"
+          ],
+          "verifiedAt": "2026-12-15"
+        },
+        {
+          "text": "The release notes require vLLM server mode with FSDP2 or DDP for asynchronous GRPO.",
+          "sourceIds": [
+            "axolotl-release"
+          ],
+          "verifiedAt": "2026-12-15"
+        }
+      ],
+      "changed": "Upgrading can change the training method and serving setup even when a team intends to repeat the same experiment.",
+      "whyItMatters": "A run can complete and still be hard to compare with the previous version. The trainer and its defaults belong in the record of what changed.",
+      "technicalImpact": "Pin the version and record the serving and loss settings. Run a small comparison before judging changes in output quality, runtime and hardware use.",
+      "businessImpact": "Teams with scheduled training or release gates may need time to revalidate their baseline before relying on results from the new version.",
+      "outlook": "Conditional outlook: if teams can reproduce their target quality and see a throughput benefit in their own workloads, the new trainer could simplify some asynchronous training setups.",
+      "uncertainties": [
+        "Changing a loss function changes the meaning of the curve. A lower value alone does not establish a better model.",
+        "A smaller or less stale sample stream can affect both throughput and the training data a job sees.",
+        "The release notes do not establish a speed or cost improvement on a particular job."
+      ],
+      "analysis": "Treat the trainer as part of the experiment. Keep enough detail to explain a result after the dependency changes.",
+      "sources": [
+        {
+          "id": "axolotl-release",
+          "title": "v0.22.0",
+          "publisher": "Axolotl",
+          "url": "https://github.com/axolotl-ai-cloud/axolotl/releases/tag/v0.22.0",
+          "publishedAt": "2026-12-14",
+          "accessedAt": "2026-12-15",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "The GitHub release dates the change. AI Signal did not run training benchmarks.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    }
+  ]
+}
