@@ -1,0 +1,334 @@
+{
+  "schemaVersion": 1,
+  "edition": {
+    "id": "edition-51",
+    "title": "The decisions and capacity behind agent work",
+    "status": "editorial-review",
+    "preparedAt": "2026-12-15",
+    "publicationDate": null,
+    "editor": "Dugi Selmanaj",
+    "note": "December 15 follow-up. Four drafts for human review alongside Edition 50."
+  },
+  "signalMapChanges": [],
+  "weekly": {
+    "title": "The decisions and capacity behind agent work",
+    "intro": "Claude's Python SDK adds a human decision path during check outages. Cloudflare discloses a dedicated CPU agreement. DeepSeek releases an updated Flash checkpoint. Gemini Live adds background handoffs.",
+    "theme": "What teams can measure when agents run more of a workflow.",
+    "watchNext": [
+      "How many decisions need a person when automated checks cannot run?",
+      "Does parallel tool use improve completion on independent workloads?",
+      "What capacity ships when Cloudflare's delivery milestones come due?"
+    ],
+    "closing": "Measure the completed work and keep track of the decisions that required a person."
+  },
+  "stories": [
+    {
+      "id": "claude-agent-sdk-adds-human-fallback-on-safety-check-outage",
+      "slug": "claude-agent-sdk-adds-human-fallback-on-safety-check-outage",
+      "title": "Claude Agent SDK adds a human fallback when a safety check is unavailable",
+      "summary": "The Python SDK can route affected decisions to the application's approval callback. The option is off by default.",
+      "topic": "Agent decisions during a check outage",
+      "category": "Security & Governance",
+      "signal": "Important",
+      "status": "draft",
+      "featured": true,
+      "publishedAt": "2026-12-15",
+      "updatedAt": "2026-12-15",
+      "author": "Dugi Selmanaj",
+      "visual": "governance",
+      "scenario": "An internal assistant is asked to update a shared record while its automatic check is unavailable. The application asks a reviewer to decide.",
+      "facts": [
+        {
+          "text": "Anthropic published Claude Agent SDK for Python v0.2.194 on December 15. The release adds an opt-in option for tool calls that need an unavailable safety check in auto permission mode.",
+          "sourceIds": [
+            "sdk-release"
+          ],
+          "verifiedAt": "2026-12-15"
+        },
+        {
+          "text": "The release notes say those calls are refused by default. With the new option enabled, the application receives the decision through its permission callback with the missing check flagged.",
+          "sourceIds": [
+            "sdk-release"
+          ],
+          "verifiedAt": "2026-12-15"
+        },
+        {
+          "text": "The release also adds an opt-in setting that keeps the response stream open while background subagents are still running.",
+          "sourceIds": [
+            "sdk-release"
+          ],
+          "verifiedAt": "2026-12-15"
+        }
+      ],
+      "changed": "Applications can send an eligible decision to their own approval process when the automatic check cannot run.",
+      "whyItMatters": "An unavailable check may interrupt work. A human fallback moves the decision to a reviewer who needs enough context and time to make it.",
+      "technicalImpact": "Test how the application behaves when review is unavailable or times out. Verify that a reviewer can see the proposed action and that the resulting decision is recorded.",
+      "businessImpact": "Decide which cases warrant reviewer time. A queue of routine requests can make it harder to notice the requests with serious consequences.",
+      "outlook": "Conditional outlook: if teams can keep the review queue small and give reviewers enough context, a human fallback could support limited operations during check outages.",
+      "uncertainties": [
+        "The option supplies a decision point. The application still has to implement the review workflow.",
+        "A hurried approval can be less informed than a refusal followed by an investigation.",
+        "The release notes do not establish the frequency of check outages or the impact on task completion."
+      ],
+      "analysis": "Decide what happens when nobody answers before you turn a safety check outage into a review request.",
+      "sources": [
+        {
+          "id": "sdk-release",
+          "title": "v0.2.194",
+          "publisher": "Anthropic",
+          "url": "https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.194",
+          "publishedAt": "2026-12-15",
+          "accessedAt": "2026-12-15",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "GitHub release metadata gives a publication time of 00:10:17 UTC on December 15. AI Signal did not test either option.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "cloudflare-discloses-dedicated-ai-cpu-contract",
+      "slug": "cloudflare-discloses-dedicated-ai-cpu-contract",
+      "title": "Cloudflare signs a dedicated CPU infrastructure agreement for an AI customer",
+      "summary": "The filing describes about $7.9 billion in payments over the term, subject to adjustments, with capacity due in stages during 2027.",
+      "topic": "Dedicated CPU capacity for AI workloads",
+      "category": "Infrastructure",
+      "signal": "Important",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-12-14",
+      "updatedAt": "2026-12-15",
+      "author": "Dugi Selmanaj",
+      "visual": "governance",
+      "scenario": "An infrastructure planner models CPU and accelerator capacity separately for a service that coordinates many concurrent workflows.",
+      "facts": [
+        {
+          "text": "In a Form 8-K filed December 14, Cloudflare disclosed a December 10 agreement to provide dedicated CPU infrastructure to an unnamed U.S. AI company.",
+          "sourceIds": [
+            "cloudflare-8k"
+          ],
+          "verifiedAt": "2026-12-15"
+        },
+        {
+          "text": "The filing describes about $7.9 billion in payments over the CPU agreement, subject to adjustments, discounts and credits. Cloudflare's release separately describes more than $750 million in expanded cloud-services commitment.",
+          "sourceIds": [
+            "cloudflare-8k",
+            "cloudflare-release"
+          ],
+          "verifiedAt": "2026-12-15"
+        },
+        {
+          "text": "Cloudflare plans deliveries in stages during 2027. The filing describes terms that allow the customer to withhold fees on delayed capacity until it is delivered and accepted.",
+          "sourceIds": [
+            "cloudflare-8k"
+          ],
+          "verifiedAt": "2026-12-15"
+        }
+      ],
+      "changed": "The buyer made a long-term commitment specifically for CPU capacity, with separate delivery milestones and acceptance conditions.",
+      "whyItMatters": "Large AI services also use general-purpose compute. A dedicated contract makes the CPU side visible in a discussion often dominated by accelerators.",
+      "technicalImpact": "Capacity models should distinguish CPU work such as orchestration and service execution from model serving. The filing does not disclose the customer's workload mix.",
+      "businessImpact": "Delivery timing and acceptance affect when committed capacity becomes usable. The payment figure is a contract amount subject to terms.",
+      "outlook": "Conditional outlook: if Cloudflare delivers the capacity and other buyers make comparable commitments, dedicated CPU fleets could become a more common part of AI capacity plans.",
+      "uncertainties": [
+        "The filing names neither the customer nor the workloads that will use the infrastructure.",
+        "Delivery, service availability and contract terms affect the amount ultimately paid.",
+        "One large agreement does not establish a market-wide shift in spending or the mix of CPU and accelerator demand."
+      ],
+      "analysis": "The useful detail is what capacity is being procured and when it is due. Watch deliveries before drawing conclusions about available supply.",
+      "sources": [
+        {
+          "id": "cloudflare-8k",
+          "title": "Form 8-K – Cloudflare, Inc.",
+          "publisher": "Cloudflare (SEC EDGAR)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000063/cloud-20261210.htm",
+          "publishedAt": "2026-12-14",
+          "accessedAt": "2026-12-15",
+          "kind": "primary"
+        },
+        {
+          "id": "cloudflare-release",
+          "title": "Cloudflare Announces $8.6+ Billion Agreement with Leading AI Company",
+          "publisher": "Cloudflare",
+          "url": "https://www.cloudflare.com/press/press-releases/2026/cloudflare-announces-86-billion-agreement-with-leading-ai-company/",
+          "publishedAt": "2026-12-14",
+          "accessedAt": "2026-12-15",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "The filing index dates the disclosure to December 14. December 10 is the date Cloudflare says it entered the underlying CPU agreement.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "deepseek-releases-flash-1214-checkpoint",
+      "slug": "deepseek-releases-flash-1214-checkpoint",
+      "title": "DeepSeek releases the Flash 1214 checkpoint under MIT",
+      "summary": "The release makes updated weights and reference encoding code available for teams evaluating multi-tool workloads.",
+      "topic": "Model and tool-runtime evaluation",
+      "category": "Models",
+      "signal": "Important",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-12-14",
+      "updatedAt": "2026-12-15",
+      "author": "Dugi Selmanaj",
+      "visual": "governance",
+      "scenario": "A team comparing checkpoint versions measures the time and outcome quality of a workflow that reads several independent sources.",
+      "facts": [
+        {
+          "text": "DeepSeek published the V4.1 Flash 1214 release commit on December 14. The model card lists the weights and repository under the MIT license.",
+          "sourceIds": [
+            "model-release",
+            "model-card"
+          ],
+          "verifiedAt": "2026-12-15"
+        },
+        {
+          "text": "The model card provides reference encoding code and tests for features including multi-turn conversations and tool calling.",
+          "sourceIds": [
+            "model-card"
+          ],
+          "verifiedAt": "2026-12-15"
+        },
+        {
+          "text": "DeepSeek reports that parallel tool calls reduced round trips compared with Flash 1017 in its evaluation.",
+          "sourceIds": [
+            "model-card"
+          ],
+          "verifiedAt": "2026-12-15"
+        }
+      ],
+      "changed": "The public checkpoint and reference encoding let teams test the update in their own serving setup with the same task inputs.",
+      "whyItMatters": "Tool latency can dominate some workflows. Parallel calls only save time where tasks can proceed independently and the runtime supports concurrency.",
+      "technicalImpact": "Compare serial and parallel operation on the same tasks and serving stack. Measure completion time, tool errors and answer correctness.",
+      "businessImpact": "A buyer can evaluate a hosted option alongside self-serving the checkpoint. Hardware, runtime and support costs still matter when comparing the two.",
+      "outlook": "Conditional outlook: if independent workload tests show shorter completion times at comparable quality and cost, this checkpoint could be useful for workflows that make several independent calls.",
+      "uncertainties": [
+        "The model card reports vendor measurements. Results can change with the harness or serving stack.",
+        "Tools with dependencies or shared writes may need to run in sequence.",
+        "A public license does not establish how much capacity the model needs for a particular workload."
+      ],
+      "analysis": "Measure the whole task. Faster tool dispatch helps only when the pieces can actually run together.",
+      "sources": [
+        {
+          "id": "model-release",
+          "title": "Release DeepSeek-V4.1-Flash-1214",
+          "publisher": "DeepSeek",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/commit/8108c1f477ea07125394e8be834696f6f9b13cfe",
+          "publishedAt": "2026-12-14",
+          "accessedAt": "2026-12-15",
+          "kind": "primary"
+        },
+        {
+          "id": "model-card",
+          "title": "DeepSeek-V4.1-Flash-1214",
+          "publisher": "DeepSeek",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+          "publishedAt": "2026-12-14",
+          "accessedAt": "2026-12-15",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "Hugging Face commit metadata dates the named release to 11:39:37 UTC on December 14. AI Signal did not run the benchmark workloads.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "gemini-live-adds-background-task-handoffs",
+      "slug": "gemini-live-adds-background-task-handoffs",
+      "title": "Gemini Live can hand off tasks that continue after a call",
+      "summary": "Google's rollout gives eligible personal accounts a way to ask for a task by voice and return later to review the result.",
+      "topic": "Background work from a live conversation",
+      "category": "Agents",
+      "signal": "Important",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-12-15",
+      "updatedAt": "2026-12-15",
+      "author": "Dugi Selmanaj",
+      "visual": "governance",
+      "scenario": "A user asks for an editable comparison sheet during a call, ends the call and reviews the resulting sheet when it is ready.",
+      "facts": [
+        {
+          "text": "Google Australia published a December 15 rollout notice for the new Gemini agent for eligible personal accounts. It lists Australia, the United States, Canada and South Korea for the Agent tab.",
+          "sourceIds": [
+            "google-australia"
+          ],
+          "verifiedAt": "2026-12-15"
+        },
+        {
+          "text": "The notice says mobile Gemini Live can hand off tasks that continue after a call and notify users when results such as spreadsheets or draft emails are ready.",
+          "sourceIds": [
+            "google-australia"
+          ],
+          "verifiedAt": "2026-12-15"
+        },
+        {
+          "text": "Google describes an Activity view and confirmation for important actions such as sending messages.",
+          "sourceIds": [
+            "google-australia"
+          ],
+          "verifiedAt": "2026-12-15"
+        }
+      ],
+      "changed": "A user can leave a conversation before the work is finished and return to check the output.",
+      "whyItMatters": "An assistant that works after a conversation ends needs to show the user's original request, current progress and any decisions still waiting for them.",
+      "technicalImpact": "Review the handoff from voice request to completed artifact. Track which apps were used, whether intermediate work can be corrected and where important actions need confirmation.",
+      "businessImpact": "Organizations should distinguish this personal-account rollout from the controls and eligibility of their managed work accounts.",
+      "outlook": "Conditional outlook: if users can consistently understand and correct work after a call, background handoffs could make voice useful for tasks that take longer than a conversation.",
+      "uncertainties": [
+        "Google describes a rollout. Availability can vary by country, account and feature.",
+        "The product announcement does not measure reliability on requests that change mid-conversation.",
+        "A completion notification does not establish that the generated document is ready to act on."
+      ],
+      "analysis": "The test is how easily a person can resume the work after leaving the conversation, including seeing what still needs their decision.",
+      "sources": [
+        {
+          "id": "google-australia",
+          "title": "The new Gemini agent is now rolling out in Australia",
+          "publisher": "Google Australia",
+          "url": "https://blog.google/intl/en-au/products/explore-get-answers/the-new-gemini-agent-australia/",
+          "publishedAt": "2026-12-15",
+          "accessedAt": "2026-12-15",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "December 15 is the date of the Australian rollout notice. This story covers background handoff for personal accounts, separate from the earlier telephone-calling story.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    }
+  ]
+}

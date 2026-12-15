@@ -2,7 +2,7 @@
   "run_date": "2026-12-15",
   "research_window": {
     "start": "2026-11-24T09:40:32Z",
-    "end": "2026-12-15T08:05:03Z"
+    "end": "2026-12-15T10:07:23Z"
   },
   "status": "awaiting_editorial_approval",
   "checked_primary_sources": [
@@ -13,7 +13,15 @@
     "https://github.com/axolotl-ai-cloud/axolotl/releases/tag/v0.22.0",
     "https://developers.openai.com/api/docs/deprecations?site_locale=en",
     "https://docs.cloud.google.com/release-notes",
-    "https://github.blog/changelog/"
+    "https://github.blog/changelog/",
+    "https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.194",
+    "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/commit/8108c1f477ea07125394e8be834696f6f9b13cfe",
+    "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000063/cloud-20261210.htm",
+    "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000063/0001477333-26-000063-index.htm",
+    "https://www.cloudflare.com/press/press-releases/2026/cloudflare-announces-86-billion-agreement-with-leading-ai-company/",
+    "https://blog.google/intl/en-au/products/explore-get-answers/the-new-gemini-agent-australia/",
+    "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.4"
   ],
   "accepted": [
     {
@@ -39,6 +47,30 @@
       "source_publication_date": "2026-12-14",
       "action": "new_draft",
       "reason": "A new trainer and loss default warrant a fresh baseline for existing training jobs."
+    },
+    {
+      "story_id": "claude-agent-sdk-adds-human-fallback-on-safety-check-outage",
+      "source_publication_date": "2026-12-15",
+      "action": "new_draft",
+      "reason": "An explicit human review path changes how applications handle an unavailable safety check."
+    },
+    {
+      "story_id": "cloudflare-discloses-dedicated-ai-cpu-contract",
+      "source_publication_date": "2026-12-14",
+      "action": "new_draft",
+      "reason": "A primary filing documents a dedicated CPU procurement commitment with delivery and acceptance terms."
+    },
+    {
+      "story_id": "deepseek-releases-flash-1214-checkpoint",
+      "source_publication_date": "2026-12-14",
+      "action": "new_draft",
+      "reason": "Public weights and encoding make a parallel tool-call claim testable in other environments."
+    },
+    {
+      "story_id": "gemini-live-adds-background-task-handoffs",
+      "source_publication_date": "2026-12-15",
+      "action": "new_draft",
+      "reason": "Background task handoffs extend a live session into work that can be reviewed after the call."
     }
   ],
   "rejected": [
@@ -46,10 +78,15 @@
       "candidate": "OpenAI self-serve fine-tuning cutoff",
       "source_publication_date": "2026-05-07",
       "reason": "May 7 is the listed notice date. December 15 is the documented effective date, and enforcement was not independently tested during this pass."
+    },
+    {
+      "candidate": "Hermes Agent v1.0.4",
+      "source_publication_date": "2026-12-14",
+      "reason": "GitHub lists December 14 publication, while the notes label the release December 13. The patch bundle defers the complete feature notes to v1.1.0. Hold general coverage until individual changes can be assessed."
     }
   ],
   "emerging_trends_detected": 0,
-  "notes": "Focused follow-up after the December 14 audit closed at 09:51:13 UTC. The accepted sources are dated December 14. They describe distinct changes and do not establish a broader trend. Edition 50 is queued for human review. Live Edition 45, Signal Map and publication cursor are unchanged.",
+  "notes": "Focused follow-up after the December 14 audit closed at 09:51:13 UTC. The accepted sources are dated December 14. They describe distinct changes and do not establish a broader trend. Edition 50 is queued for human review. Live Edition 45, Signal Map and publication cursor are unchanged. The follow-up after 08:05:03 UTC adds four drafts in Edition 51. The SEC filing and its index were readable through web research, while command-line requests to EDGAR returned HTTP 403. No trend or map movement was established.",
   "publication": {
     "pull_request": null,
     "commit": null,
