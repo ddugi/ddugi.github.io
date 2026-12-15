@@ -1,0 +1,59 @@
+{
+  "run_date": "2026-12-15",
+  "research_window": {
+    "start": "2026-11-24T09:40:32Z",
+    "end": "2026-12-15T08:05:03Z"
+  },
+  "status": "awaiting_editorial_approval",
+  "checked_primary_sources": [
+    "https://docs.cloud.google.com/dialogflow/docs/release-notes",
+    "https://openai.com/index/meet-skydive/",
+    "https://huggingface.co/blog/ibm-research/programmatic-inference",
+    "https://arxiv.org/abs/2612.08326",
+    "https://github.com/axolotl-ai-cloud/axolotl/releases/tag/v0.22.0",
+    "https://developers.openai.com/api/docs/deprecations?site_locale=en",
+    "https://docs.cloud.google.com/release-notes",
+    "https://github.blog/changelog/"
+  ],
+  "accepted": [
+    {
+      "story_id": "dialogflow-cx-strips-credentials-from-exports",
+      "source_publication_date": "2026-12-14",
+      "action": "new_draft",
+      "reason": "A breaking export and import change affects agent backup, restore and secret handling."
+    },
+    {
+      "story_id": "openai-skydive-brings-live-control-to-macos",
+      "source_publication_date": "2026-12-14",
+      "action": "new_draft",
+      "reason": "A dated rollout gives Mac users a live, interruptible way to guide desktop actions."
+    },
+    {
+      "story_id": "ibm-proginf-generates-checks-with-the-answer",
+      "source_publication_date": "2026-12-14",
+      "action": "new_draft",
+      "reason": "The technical demonstration exposes per-request checks and repair traces for evaluation."
+    },
+    {
+      "story_id": "axolotl-switches-async-grpo-trainer",
+      "source_publication_date": "2026-12-14",
+      "action": "new_draft",
+      "reason": "A new trainer and loss default warrant a fresh baseline for existing training jobs."
+    }
+  ],
+  "rejected": [
+    {
+      "candidate": "OpenAI self-serve fine-tuning cutoff",
+      "source_publication_date": "2026-05-07",
+      "reason": "May 7 is the listed notice date. December 15 is the documented effective date, and enforcement was not independently tested during this pass."
+    }
+  ],
+  "emerging_trends_detected": 0,
+  "notes": "Focused follow-up after the December 14 audit closed at 09:51:13 UTC. The accepted sources are dated December 14. They describe distinct changes and do not establish a broader trend. Edition 50 is queued for human review. Live Edition 45, Signal Map and publication cursor are unchanged.",
+  "publication": {
+    "pull_request": null,
+    "commit": null,
+    "live_edition_changed": false,
+    "verified_url": null
+  }
+}
