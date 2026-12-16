@@ -1,0 +1,314 @@
+{
+  "schemaVersion": 1,
+  "edition": {
+    "id": "edition-52",
+    "title": "Where the work runs and who can check it",
+    "status": "editorial-review",
+    "preparedAt": "2026-12-16",
+    "publicationDate": null,
+    "editor": "Dugi Selmanaj",
+    "note": "December 16 research pass. Four drafts for human review."
+  },
+  "signalMapChanges": [],
+  "weekly": {
+    "title": "Where the work runs and who can check it",
+    "intro": "Claude exposes more internal model work in traces. Hugging Face previews browser-local diffusion. OpenRouter combines decisions and extraction. Anthropic proposes rules for independent evaluators.",
+    "theme": "What teams can see and verify as execution moves across models, devices and organizations.",
+    "watchNext": [
+      "Do updated queries account for advisor calls and compaction correctly?",
+      "Which devices can run browser-local generation from a cold start?",
+      "What evidence and reporting rights would an external evaluator receive?"
+    ],
+    "closing": "Check the conditions under which a tool or evaluation produced its result."
+  },
+  "stories": [
+    {
+      "id": "claude-traces-compaction-and-advisor-model-usage",
+      "slug": "claude-traces-compaction-and-advisor-model-usage",
+      "title": "Claude expands traces for context compaction and advisor calls",
+      "summary": "Anthropic moved compaction token counts to model-request spans and added coverage for advisor calls. Existing dashboards may need a query update.",
+      "topic": "Tracing internal model work",
+      "category": "Infrastructure",
+      "signal": "Important",
+      "status": "draft",
+      "featured": true,
+      "publishedAt": "2026-12-16",
+      "updatedAt": "2026-12-16",
+      "author": "Dugi Selmanaj",
+      "visual": "governance",
+      "scenario": "A platform engineer notices that a dashboard reports zero tokens for context compaction and checks whether the query is reading the right span.",
+      "facts": [
+        {
+          "text": "The December 16 Claude Platform release notes say API tracing now covers the advisor tool's model calls, with the model and token usage on the corresponding request spans.",
+          "sourceIds": [
+            "primary"
+          ],
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "text": "Anthropic says traces now cover compactions in Managed Agents sessions. The compaction's model and token usage are recorded on its model-request spans.",
+          "sourceIds": [
+            "primary"
+          ],
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "text": "The release notes tell teams to update queries that obtain model and token usage from the compaction span itself.",
+          "sourceIds": [
+            "primary"
+          ],
+          "verifiedAt": "2026-12-16"
+        }
+      ],
+      "changed": "More internal model work is visible in the trace, and the fields for compaction usage are found at a different level.",
+      "whyItMatters": "A dashboard can appear to show a drop in context-management work when its query has simply stopped counting it. Keeping request spans tied to their parent operation lets an engineer investigate the difference.",
+      "technicalImpact": "Check the new query against a known session before replacing an existing dashboard. Keep advisor and compaction work identifiable when aggregating model usage.",
+      "businessImpact": "Teams attributing agent resource use by workflow can use the additional detail to compare runs and explain where extra work occurred.",
+      "outlook": "Conditional outlook: if workload traces are collected consistently, this detail could improve comparisons between short requests and long sessions that compact their context.",
+      "uncertainties": [
+        "A query that misses child spans can still undercount model work. Counting both parent and child data can inflate an aggregate.",
+        "Token measurements describe model usage. Actual charges and completion quality need separate evidence.",
+        "The release notes describe emitted data. They do not measure an individual team's sampling or ingestion coverage."
+      ],
+      "analysis": "When a chart changes after an instrumentation update, check the trace and the query before treating the movement as a change in the workload.",
+      "sources": [
+        {
+          "id": "primary",
+          "title": "Claude Platform release notes",
+          "publisher": "Anthropic",
+          "url": "https://platform.claude.com/docs/en/release-notes/overview#december-16-2026",
+          "publishedAt": "2026-12-16",
+          "accessedAt": "2026-12-16",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "The draft covers the December 16 tracing entries. AI Signal did not run a Managed Agents session.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary source checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "hugging-face-previews-diffusion-in-the-browser",
+      "slug": "hugging-face-previews-diffusion-in-the-browser",
+      "title": "Hugging Face previews browser-local diffusion with Diffusers.js",
+      "summary": "The JavaScript preview runs selected image, video and music models on a local GPU through WebGPU. The first run generally downloads several gigabytes.",
+      "topic": "Client-side generation",
+      "category": "Infrastructure",
+      "signal": "Important",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-12-15",
+      "updatedAt": "2026-12-16",
+      "author": "Dugi Selmanaj",
+      "visual": "governance",
+      "scenario": "A media tool tests local image generation on a range of staff laptops before deciding which devices can run the feature.",
+      "facts": [
+        {
+          "text": "Hugging Face released the Diffusers.js preview on December 15. It uses WebGPU to run supported diffusion models in the browser.",
+          "sourceIds": [
+            "primary"
+          ],
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "text": "The preview lists supported model families for images, video and music. It accepts a curated set of checkpoints, rather than every checkpoint in those families.",
+          "sourceIds": [
+            "primary"
+          ],
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "text": "Hugging Face says the first run typically downloads several gigabytes of weights and caches them for later visits.",
+          "sourceIds": [
+            "primary"
+          ],
+          "verifiedAt": "2026-12-16"
+        }
+      ],
+      "changed": "A web app can ship selected generation workflows to the browser. The device performs inference after loading the weights.",
+      "whyItMatters": "Moving inference to the device changes what the product team must plan for. Cold-start downloads and device coverage can matter more than steady-state model speed.",
+      "technicalImpact": "Test first-run and cached latency, memory pressure and behavior without WebGPU across the actual device fleet. Verify what the application sends over the network separately from where the model runs.",
+      "businessImpact": "Local generation may reduce some recurring server work. Download size, support and accessibility can change which users benefit.",
+      "outlook": "Conditional outlook: if the supported checkpoints fit more devices and deliver acceptable first-run times, browser-local generation could serve more routine editing tasks.",
+      "uncertainties": [
+        "The preview API and supported-checkpoint list can change.",
+        "A device may support WebGPU yet lack enough memory for a particular model.",
+        "A model running locally does not determine the network or telemetry behavior of the surrounding web application."
+      ],
+      "analysis": "Measure the experience from an empty browser cache and again after the weights are loaded. Those are two different user journeys.",
+      "sources": [
+        {
+          "id": "primary",
+          "title": "Introducing Diffusers.js: local image, video and music generation in your browser",
+          "publisher": "Hugging Face",
+          "url": "https://huggingface.co/blog/diffusersjs",
+          "publishedAt": "2026-12-15",
+          "accessedAt": "2026-12-16",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "The dated announcement describes preview behavior and limitations. AI Signal did not reproduce the performance results.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary source checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "openrouter-combines-decisions-and-extractions-in-v1",
+      "slug": "openrouter-combines-decisions-and-extractions-in-v1",
+      "title": "OpenRouter combines classification and extraction in one API call",
+      "summary": "Decisions API v1 can return a judgment and typed fields together when the selected endpoint supports both.",
+      "topic": "Typed document decisions and extraction",
+      "category": "Enterprise AI",
+      "signal": "Important",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-12-15",
+      "updatedAt": "2026-12-16",
+      "author": "Dugi Selmanaj",
+      "visual": "governance",
+      "scenario": "A support pipeline tries routing a ticket and reading its reference number in one call before comparing the result with its separate steps.",
+      "facts": [
+        {
+          "text": "OpenRouter announced Decisions API v1 on December 15. The v1 endpoint supports combining judgment and extraction questions in one request.",
+          "sourceIds": [
+            "primary"
+          ],
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "text": "The announcement says mixed requests are processed as a single generation and require an endpoint that supports every requested question type.",
+          "sourceIds": [
+            "primary"
+          ],
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "text": "OpenRouter says existing alpha Decisions request bodies can use the new route unchanged. Alpha Extractions request bodies need field and type changes.",
+          "sourceIds": [
+            "primary"
+          ],
+          "verifiedAt": "2026-12-16"
+        }
+      ],
+      "changed": "An application can receive a routing decision and the fields that the next step needs from one generation.",
+      "whyItMatters": "Combining both steps can remove a round trip and some glue code, but also gives them a shared failure boundary. One unsupported field can stop the whole request.",
+      "technicalImpact": "Check the available question types for each endpoint and test mixed requests before migrating. Validate extracted fields separately from route accuracy.",
+      "businessImpact": "A team can compare cost, latency and error handling with its current pipeline on representative documents. The combined request may also make fallbacks more important.",
+      "outlook": "Conditional outlook: if the combined output meets a team's tolerances for both tasks, the endpoint could simplify routine triage.",
+      "uncertainties": [
+        "A probability or typed response is not proof of correctness on unfamiliar input.",
+        "Endpoint support varies, including among providers serving the same model.",
+        "A single bill and round trip do not establish lower total cost after errors and retries."
+      ],
+      "analysis": "Use one request when both outputs can share a model and a failure path. Keep independent checks where a wrong field has consequences.",
+      "sources": [
+        {
+          "id": "primary",
+          "title": "Decisions API v1: Decisions and Extractions, one endpoint",
+          "publisher": "OpenRouter",
+          "url": "https://openrouter.ai/blog/announcements/decisions-api-v1/",
+          "publishedAt": "2026-12-15",
+          "accessedAt": "2026-12-16",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "Product announcement and migration notes checked. No API requests or cost comparisons were run.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary source checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "anthropic-proposes-rules-for-embedded-evaluators",
+      "slug": "anthropic-proposes-rules-for-embedded-evaluators",
+      "title": "Anthropic proposes rules for independent evaluators inside AI labs",
+      "summary": "The policy proposal calls for ongoing access and publication of key findings. It describes how oversight might work rather than a new legal requirement.",
+      "topic": "Independence and access in frontier evaluation",
+      "category": "Security & Governance",
+      "signal": "Important",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-12-15",
+      "updatedAt": "2026-12-16",
+      "author": "Dugi Selmanaj",
+      "visual": "governance",
+      "scenario": "An external evaluator needs internal evidence to check a company's safety claim and a way to challenge limits on what they can inspect.",
+      "facts": [
+        {
+          "text": "Anthropic published seven principles for laws governing embedded independent evaluators on December 15.",
+          "sourceIds": [
+            "primary"
+          ],
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "text": "The proposal calls for ongoing access to assess developer safety practices and for evaluators to publish key findings without developer editorial control.",
+          "sourceIds": [
+            "primary"
+          ],
+          "verifiedAt": "2026-12-16"
+        },
+        {
+          "text": "Anthropic proposes a way to bring disputed limits on access to a neutral body. It says its own work with embedded evaluators has only recently begun.",
+          "sourceIds": [
+            "primary"
+          ],
+          "verifiedAt": "2026-12-16"
+        }
+      ],
+      "changed": "The December paper puts access, publication and dispute resolution into a concrete policy proposal.",
+      "whyItMatters": "A review can only address the systems an evaluator can inspect. Reporting and dispute rights affect whether outsiders can tell where evidence was limited.",
+      "technicalImpact": "When assessing an evaluation, look for a clear account of the evidence available, checks performed and questions the evaluator could not answer.",
+      "businessImpact": "Teams relying on external assurance can ask who sets the scope and who controls what may be published. These details affect the weight of the findings.",
+      "outlook": "Conditional outlook: if policymakers or evaluators adopt comparable rules for access and reporting, independent findings could be easier to compare across developers.",
+      "uncertainties": [
+        "The principles are Anthropic's recommendations and do not establish a legal requirement.",
+        "Access to internal systems has to be weighed against privacy, confidentiality and security.",
+        "An evaluator's independence depends on how funding, staffing and disputes are handled in practice."
+      ],
+      "analysis": "Look for what an evaluator could inspect and what they could say afterward. An embedded role alone answers neither question.",
+      "sources": [
+        {
+          "id": "primary",
+          "title": "Policy principles for embedding independent evaluators in frontier AI companies",
+          "publisher": "Anthropic",
+          "url": "https://www.anthropic.com/news/policy-principles-embedded-evaluators",
+          "publishedAt": "2026-12-15",
+          "accessedAt": "2026-12-16",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "The source is a developer's policy proposal. The draft does not treat the proposal as enacted law or its benefits as measured outcomes.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary source checked. Human editorial approval pending."
+      }
+    }
+  ]
+}

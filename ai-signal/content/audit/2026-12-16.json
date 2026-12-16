@@ -1,0 +1,62 @@
+{
+  "run_date": "2026-12-16",
+  "research_window": {
+    "start": "2026-11-24T09:40:32Z",
+    "end": "2026-12-16T08:41:47Z"
+  },
+  "status": "awaiting_editorial_approval",
+  "checked_primary_sources": [
+    "https://platform.claude.com/docs/en/release-notes/overview#december-16-2026",
+    "https://huggingface.co/blog/diffusersjs",
+    "https://openrouter.ai/blog/announcements/decisions-api-v1/",
+    "https://www.anthropic.com/news/policy-principles-embedded-evaluators",
+    "https://news.siemens.com/en-gb/siemens-mendix-headless/",
+    "https://openai.com/signals/enterprise-data/"
+  ],
+  "accepted": [
+    {
+      "story_id": "claude-traces-compaction-and-advisor-model-usage",
+      "source_publication_date": "2026-12-16",
+      "action": "new_draft",
+      "reason": "Instrumentation coverage and field placement change how teams count agent work."
+    },
+    {
+      "story_id": "hugging-face-previews-diffusion-in-the-browser",
+      "source_publication_date": "2026-12-15",
+      "action": "new_draft",
+      "reason": "A public JavaScript preview gives developers a browser execution option with concrete device and download limits."
+    },
+    {
+      "story_id": "openrouter-combines-decisions-and-extractions-in-v1",
+      "source_publication_date": "2026-12-15",
+      "action": "new_draft",
+      "reason": "The v1 endpoint changes the integration and failure boundary for mixed judgment and extraction workflows."
+    },
+    {
+      "story_id": "anthropic-proposes-rules-for-embedded-evaluators",
+      "source_publication_date": "2026-12-15",
+      "action": "new_draft",
+      "reason": "The proposal specifies access and publication rights relevant to the quality of independent assurance."
+    }
+  ],
+  "rejected": [
+    {
+      "candidate": "Mendix headless development and CLI",
+      "source_publication_date": "2026-12-15",
+      "reason": "The announcement schedules public beta for December 18. Hold coverage until the beta can be evaluated."
+    },
+    {
+      "candidate": "OpenAI Enterprise Signals adoption-gap report",
+      "source_publication_date": "2026-12-15",
+      "reason": "The report uses output tokens and defines groups by usage rank. Hold the broader adoption claim pending evidence on completed work and other providers."
+    }
+  ],
+  "emerging_trends_detected": 0,
+  "notes": "Focused follow-up after the December 15 audit closed at 10:07:23 UTC. Edition 52 queues four source-dated drafts. The items do not establish an independent shared trend. Live Edition 45, Signal Map and publication cursor are unchanged pending human approval.",
+  "publication": {
+    "pull_request": null,
+    "commit": null,
+    "live_edition_changed": false,
+    "verified_url": null
+  }
+}
