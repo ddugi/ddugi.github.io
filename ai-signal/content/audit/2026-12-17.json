@@ -1,0 +1,58 @@
+{
+  "run_date": "2026-12-17",
+  "research_window": {
+    "start": "2026-11-24T09:40:32Z",
+    "end": "2026-12-17T08:08:59Z"
+  },
+  "status": "awaiting_editorial_approval",
+  "checked_primary_sources": [
+    "https://developers.openai.com/api/docs/changelog?mw_entry=2026-09-10-f35b72a1a7114c5e",
+    "https://developers.openai.com/api/docs/deprecations?trk=public_post_comment-text",
+    "https://github.blog/changelog/2026-12-15-new-ways-to-build-and-test-with-copilot-in-the-cloud/",
+    "https://vercel.com/changelog/typesafe-ais-jev-1-16-now-available-on-ai-gateway",
+    "https://www.anthropic.com/news/model-hardware-standard-arm",
+    "https://newsroom.arm.com/news/arm-anthropic-model-hardware-standard",
+    "https://vercel.com/changelog/vercel-sandbox-adds-managed-github-access-in-public-beta"
+  ],
+  "accepted": [
+    {
+      "story_id": "openai-confirms-self-serve-fine-tuning-shutdown",
+      "source_publication_date": "2026-12-15",
+      "action": "new_draft",
+      "reason": "The dated shutdown confirmation resolves the uncertainty recorded December 15 and changes the training lineage available to customers."
+    },
+    {
+      "story_id": "github-copilot-opens-cloud-workbench-for-review",
+      "source_publication_date": "2026-12-15",
+      "action": "new_draft",
+      "reason": "Remote access to an agent's working environment changes how developers can inspect and reproduce results."
+    },
+    {
+      "story_id": "jev-1-16-adds-a-long-term-support-window",
+      "source_publication_date": "2026-12-16",
+      "action": "new_draft",
+      "reason": "A specific version-support horizon changes how teams can plan decision-model migrations."
+    },
+    {
+      "story_id": "arm-and-anthropic-extend-hardware-standard-research-preview",
+      "source_publication_date": "2026-12-16",
+      "action": "new_draft",
+      "reason": "Two co-developers describe the expansion of a physical-device interface research preview."
+    }
+  ],
+  "rejected": [
+    {
+      "candidate": "Vercel Sandbox managed GitHub access",
+      "source_publication_date": "2026-12-16",
+      "reason": "A vendor search result describes a public beta. Both direct web retrieval and the shell link checker failed; the latter returned HTTP 404. Hold until the dated announcement is reachable."
+    }
+  ],
+  "emerging_trends_detected": 0,
+  "notes": "Follow-up after the December 16 audit closed at 08:41:47 UTC. The OpenAI cutoff was held in the December 15 audit; the dated changelog now confirms shutdown. Edition 53 queues four drafts. No broader trend or map movement is established by these items. Live Edition 45 and the publication cursor remain unchanged pending human approval.",
+  "publication": {
+    "pull_request": null,
+    "commit": null,
+    "live_edition_changed": false,
+    "verified_url": null
+  }
+}
