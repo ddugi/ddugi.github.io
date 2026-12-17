@@ -1,0 +1,335 @@
+{
+  "schemaVersion": 1,
+  "edition": {
+    "id": "edition-53",
+    "title": "The dependencies behind automation",
+    "status": "editorial-review",
+    "preparedAt": "2026-12-17",
+    "publicationDate": null,
+    "editor": "Dugi Selmanaj",
+    "note": "December 17 research pass. Four drafts for human review."
+  },
+  "signalMapChanges": [],
+  "weekly": {
+    "title": "The dependencies behind automation",
+    "intro": "OpenAI confirms its fine-tuning shutdown. GitHub adds cloud session inspection. Vercel lists Jev with a support horizon. Arm and Anthropic extend the hardware standard preview.",
+    "theme": "What teams must account for when agent environments and model dependencies change.",
+    "watchNext": [
+      "Which existing tuned models can still be evaluated against replacements?",
+      "Can developers reproduce cloud-session results in independent CI?",
+      "When will the hardware interface be available to evaluate outside the preview?"
+    ],
+    "closing": "Keep track of the dependencies and checks that make a result reproducible."
+  },
+  "stories": [
+    {
+      "id": "openai-confirms-self-serve-fine-tuning-shutdown",
+      "slug": "openai-confirms-self-serve-fine-tuning-shutdown",
+      "title": "OpenAI confirms the end of self-serve fine-tuning",
+      "summary": "New training jobs and old job-history queries have stopped. Existing fine-tuned models can still serve inference until their underlying models retire.",
+      "topic": "Training and inference lifecycle dependencies",
+      "category": "Infrastructure",
+      "signal": "Important",
+      "status": "draft",
+      "featured": true,
+      "publishedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
+      "author": "Dugi Selmanaj",
+      "visual": "governance",
+      "scenario": "A team using a fine-tuned model checks which records it retained and how long its existing inference dependency will remain available.",
+      "facts": [
+        {
+          "text": "OpenAI's December 15 changelog confirms that the self-serve fine-tuning API has shut down.",
+          "sourceIds": [
+            "changelog"
+          ],
+          "verifiedAt": "2026-12-17"
+        },
+        {
+          "text": "OpenAI's deprecation guidance says creating jobs and querying previous job history are no longer available. Existing fine-tuned models can be used until their respective base models retire.",
+          "sourceIds": [
+            "changelog",
+            "deprecations"
+          ],
+          "verifiedAt": "2026-12-17"
+        },
+        {
+          "text": "The guidance states that the new cutoff was earlier than the original January 6, 2027 date for job creation. The original deprecation notice is dated May 7, 2026.",
+          "sourceIds": [
+            "deprecations"
+          ],
+          "verifiedAt": "2026-12-17"
+        }
+      ],
+      "changed": "A previously announced cutoff is now documented as completed. Teams may still run existing tuned models while their ability to create or inspect training jobs has ended.",
+      "whyItMatters": "An inference endpoint can still work after an important upstream capability has disappeared. Teams need to know whether they can reproduce a tuned model or replace it when its base version retires.",
+      "technicalImpact": "Inventory active fine-tuned model IDs, stored datasets, evaluation results and base-model retirement dates. Test candidate replacements on the same saved cases.",
+      "businessImpact": "Capacity planning should include the time needed to replace a working model that can no longer be retrained through the same service.",
+      "outlook": "Conditional outlook: if teams cannot recreate tuned models through the original service, more of their migration work may depend on retaining evaluation material and training records outside the provider.",
+      "uncertainties": [
+        "The shutdown affects self-serve fine-tuning. It does not establish that every provider customization option has ended.",
+        "Existing inference availability depends on each underlying model and project access.",
+        "A replacement workflow may require new evaluations even if the original training files are retained."
+      ],
+      "analysis": "Keep training and evaluation lineage as part of the production dependency record. The ability to call a model can outlast the ability to reproduce it.",
+      "sources": [
+        {
+          "id": "changelog",
+          "title": "Changelog",
+          "publisher": "OpenAI",
+          "url": "https://developers.openai.com/api/docs/changelog?mw_entry=2026-09-10-f35b72a1a7114c5e",
+          "publishedAt": "2026-12-15",
+          "accessedAt": "2026-12-17",
+          "kind": "primary"
+        },
+        {
+          "id": "deprecations",
+          "title": "Deprecations",
+          "publisher": "OpenAI",
+          "url": "https://developers.openai.com/api/docs/deprecations?trk=public_post_comment-text",
+          "publishedAt": "2026-12-15",
+          "accessedAt": "2026-12-17",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "The December 15 dated changelog confirms the effective event previously held in the December 15 audit. The deprecations page is maintained over time. AI Signal did not call a fine-tuning endpoint.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "github-copilot-opens-cloud-workbench-for-review",
+      "slug": "github-copilot-opens-cloud-workbench-for-review",
+      "title": "GitHub opens Copilot's cloud workbench to developers",
+      "summary": "Developers can inspect files, use a terminal and try running web apps in Copilot's own environment. The port-forwarding rollout is phased.",
+      "topic": "Inspecting agent work in remote environments",
+      "category": "Agents",
+      "signal": "Important",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
+      "author": "Dugi Selmanaj",
+      "visual": "governance",
+      "scenario": "A developer investigates a test that failed while a cloud agent was working on a change and checks its output in the same environment.",
+      "facts": [
+        {
+          "text": "GitHub announced filesystem access and interactive terminals in Copilot cloud sessions on December 15.",
+          "sourceIds": [
+            "release"
+          ],
+          "verifiedAt": "2026-12-17"
+        },
+        {
+          "text": "The announcement lists port forwarding for testing running applications from a signed-in user's device. GitHub says availability expands in phases during December.",
+          "sourceIds": [
+            "release"
+          ],
+          "verifiedAt": "2026-12-17"
+        },
+        {
+          "text": "GitHub also describes support for connecting cloud sessions to a Tailscale network, with resource access controlled through its grants.",
+          "sourceIds": [
+            "release"
+          ],
+          "verifiedAt": "2026-12-17"
+        }
+      ],
+      "changed": "Developers have more ways to inspect and participate in the agent's execution environment before its change reaches the repository.",
+      "whyItMatters": "When a cloud agent reports a passing test, the engineer can investigate the same context. The quality of that review depends on whether the environment and tests match the intended deployment.",
+      "technicalImpact": "Use an isolated test session to verify filesystem access, test outputs and authorization to any connected internal service. Keep independent required checks on the final commit.",
+      "businessImpact": "A shared remote debugging environment may reduce the effort required to reproduce failures. It also brings access decisions for the sandbox into everyday developer workflows.",
+      "outlook": "Conditional outlook: if teams can keep remote test environments reproducible and permission scope predictable, in-session review could reduce some handoffs between an agent and a human developer.",
+      "uncertainties": [
+        "A private preview URL does not establish that the application is ready for production traffic.",
+        "Interactive changes can make the session diverge from a clean CI environment.",
+        "The scope of access to internal services depends on the network configuration."
+      ],
+      "analysis": "Use the workbench to understand the result, then verify the exact revision with reproducible checks.",
+      "sources": [
+        {
+          "id": "release",
+          "title": "New ways to build and test with Copilot in the cloud",
+          "publisher": "GitHub",
+          "url": "https://github.blog/changelog/2026-12-15-new-ways-to-build-and-test-with-copilot-in-the-cloud/",
+          "publishedAt": "2026-12-15",
+          "accessedAt": "2026-12-17",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "The dated announcement covers the workbench and related access features. AI Signal did not test a cloud session.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "jev-1-16-adds-a-long-term-support-window",
+      "slug": "jev-1-16-adds-a-long-term-support-window",
+      "title": "Vercel adds a decision model with an explicit support horizon",
+      "summary": "AI Gateway now lists TypeSafe Jev 1.16 with support through at least December 16, 2028. Teams using earlier versions can compare results before moving.",
+      "topic": "Version-pinned decision models",
+      "category": "Models",
+      "signal": "Important",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-12-16",
+      "updatedAt": "2026-12-17",
+      "author": "Dugi Selmanaj",
+      "visual": "governance",
+      "scenario": "A service desk compares a pinned routing model against a new release using cases around its existing review thresholds.",
+      "facts": [
+        {
+          "text": "Vercel announced the availability of TypeSafe Jev 1.16 on AI Gateway on December 16.",
+          "sourceIds": [
+            "gateway"
+          ],
+          "verifiedAt": "2026-12-17"
+        },
+        {
+          "text": "Vercel describes Jev 1.16 as TypeSafe's first long-term support release and lists December 16, 2028 as the earliest end of support.",
+          "sourceIds": [
+            "gateway"
+          ],
+          "verifiedAt": "2026-12-17"
+        },
+        {
+          "text": "The release says Jev 1.14 and 1.13 remain available on AI Gateway for comparison and warns that different model versions can return different probability values.",
+          "sourceIds": [
+            "gateway"
+          ],
+          "verifiedAt": "2026-12-17"
+        }
+      ],
+      "changed": "The gateway announcement gives teams a specific support horizon for this version and an opportunity to compare it with prior releases.",
+      "whyItMatters": "A classification threshold often becomes part of a business rule. Knowing how long a version is expected to remain available gives teams more time to plan and test a change.",
+      "technicalImpact": "Record the model ID, threshold settings and evaluation cases. Test scores near decision boundaries before replacing the earlier version.",
+      "businessImpact": "An explicit vendor support window can inform migration planning while leaving room to evaluate changing quality and costs.",
+      "outlook": "Conditional outlook: if more providers offer dependable version support, teams might schedule model upgrades alongside other dependency maintenance.",
+      "uncertainties": [
+        "The published support horizon is a provider commitment. Future service behavior still depends on the applicable terms.",
+        "Scores can drift across model versions even when the API shape is the same.",
+        "A long support window does not establish accuracy on a team's own data."
+      ],
+      "analysis": "Treat the model version as part of the decision rule. Keep the tests needed to change either one.",
+      "sources": [
+        {
+          "id": "gateway",
+          "title": "TypeSafe AI's Jev 1.16 50% off on AI Gateway",
+          "publisher": "Vercel",
+          "url": "https://vercel.com/changelog/typesafe-ais-jev-1-16-now-available-on-ai-gateway",
+          "publishedAt": "2026-12-16",
+          "accessedAt": "2026-12-17",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "The dated gateway announcement establishes availability and reported support horizon. AI Signal did not run comparative evaluations.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "arm-and-anthropic-extend-hardware-standard-research-preview",
+      "slug": "arm-and-anthropic-extend-hardware-standard-research-preview",
+      "title": "Arm and Anthropic extend their hardware interface research preview",
+      "summary": "The partners describe work to let agents discover equipment from different manufacturers and request supported actions under device-level limits.",
+      "topic": "Device interfaces and independent safety controls",
+      "category": "Robotics",
+      "signal": "Interesting",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-12-16",
+      "updatedAt": "2026-12-17",
+      "author": "Dugi Selmanaj",
+      "visual": "governance",
+      "scenario": "A manufacturer evaluating an experimental device interface asks how different machines expose capabilities and how their existing safety controls remain enforced.",
+      "facts": [
+        {
+          "text": "On December 16, Arm and Anthropic published updates to their work with HHMI Janelia Research Campus on the Model Hardware Standard research preview.",
+          "sourceIds": [
+            "anthropic",
+            "arm"
+          ],
+          "verifiedAt": "2026-12-17"
+        },
+        {
+          "text": "Arm describes its contribution as a way to describe equipment capabilities, coordinate devices on a network and limit requested actions according to equipment-owner permissions.",
+          "sourceIds": [
+            "arm"
+          ],
+          "verifiedAt": "2026-12-17"
+        },
+        {
+          "text": "Anthropic and Arm say the standard is still being prepared for open-source release. Their announcements describe work with device makers and cloud providers.",
+          "sourceIds": [
+            "anthropic",
+            "arm"
+          ],
+          "verifiedAt": "2026-12-17"
+        }
+      ],
+      "changed": "The research effort is extending a shared device interface beyond individual research instruments toward more kinds of equipment.",
+      "whyItMatters": "Equipment integration and safety are separate engineering responsibilities. A common interface may make coordination easier while the device and its operating environment still need their own validated safeguards.",
+      "technicalImpact": "Evaluate interface conformance and failure behavior in a safe test environment with the equipment's independent checks intact. Record which capabilities the device exposes and what its operator must approve.",
+      "businessImpact": "Manufacturers could compare the cost of a shared device interface with separate integrations. Adoption depends on available device support and evidence of reliable operation.",
+      "outlook": "Conditional outlook: if participating vendors publish interoperable implementations and independent tests support their behavior, fewer workflows may require a separate agent integration for each piece of equipment.",
+      "uncertainties": [
+        "The standard remains a research preview, and open-source availability is still planned.",
+        "An interface specification cannot establish the safety of a whole physical system in a particular environment.",
+        "The announcements do not quantify integration savings or establish adoption beyond named partner work."
+      ],
+      "analysis": "Assess what the interface allows an agent to request alongside how the equipment independently enforces its limits.",
+      "sources": [
+        {
+          "id": "anthropic",
+          "title": "Advancing the Model Hardware Standard with Arm",
+          "publisher": "Anthropic",
+          "url": "https://www.anthropic.com/news/model-hardware-standard-arm",
+          "publishedAt": "2026-12-16",
+          "accessedAt": "2026-12-17",
+          "kind": "primary"
+        },
+        {
+          "id": "arm",
+          "title": "Arm and Anthropic join forces to connect AI agents to the physical world",
+          "publisher": "Arm",
+          "url": "https://newsroom.arm.com/news/arm-anthropic-model-hardware-standard",
+          "publishedAt": "2026-12-16",
+          "accessedAt": "2026-12-17",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "Both co-developers published on December 16. The draft reports the partnership update and research status; it does not treat the planned open-source release as completed.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    }
+  ]
+}
