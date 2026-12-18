@@ -1,0 +1,344 @@
+{
+  "schemaVersion": 1,
+  "edition": {
+    "id": "edition-54",
+    "title": "Who controls the agent's dependencies",
+    "status": "editorial-review",
+    "preparedAt": "2026-12-18",
+    "publicationDate": null,
+    "editor": "Dugi Selmanaj",
+    "note": "December 18 research pass. Four drafts for human review."
+  },
+  "signalMapChanges": [],
+  "weekly": {
+    "title": "Who controls the agent's dependencies",
+    "intro": "Cloudflare brokers temporary credentials for Workers. Cohere introduces North Code. Replit acquires Cline as its account services wind down. LangChain adds evidence-linked trajectory evaluations.",
+    "theme": "Trace the permissions, services and evidence on which an agent workflow depends.",
+    "watchNext": [
+      "Which provider operations can a Worker reach through its federated identity?",
+      "Can local and cloud coding sessions consistently enforce the same policy?",
+      "Do evaluator evidence references help reviewers find missed context?"
+    ],
+    "closing": "Keep track of the boundaries that make each workflow dependable."
+  },
+  "stories": [
+    {
+      "id": "cloudflare-workers-brokers-federated-credentials",
+      "slug": "cloudflare-workers-brokers-federated-credentials",
+      "title": "Cloudflare Workers moves federated credential handling outside application memory",
+      "summary": "A new beta lets Worker code call supported provider APIs through a runtime binding that handles temporary credentials.",
+      "topic": "Workload identity and credential exposure",
+      "category": "Security & Governance",
+      "signal": "Important",
+      "status": "draft",
+      "featured": true,
+      "publishedAt": "2026-12-16",
+      "updatedAt": "2026-12-18",
+      "author": "Dugi Selmanaj",
+      "visual": "governance",
+      "scenario": "A platform engineer designs an AI service that calls a model endpoint using a workload identity and checks which permissions the application can exercise.",
+      "facts": [
+        {
+          "text": "Cloudflare announced federated credential bindings in beta on December 16 for Workers calling AWS, Google Cloud, Anthropic and OpenAI.",
+          "sourceIds": [
+            "release"
+          ],
+          "verifiedAt": "2026-12-18"
+        },
+        {
+          "text": "Cloudflare describes a runtime-managed exchange of workload identity assertions for temporary provider credentials. It says this takes place outside the Worker code's memory.",
+          "sourceIds": [
+            "release",
+            "docs"
+          ],
+          "verifiedAt": "2026-12-18"
+        },
+        {
+          "text": "The release distinguishes this binding from the separate OIDC token binding, which supplies a token to the Worker for other provider integrations.",
+          "sourceIds": [
+            "release",
+            "docs"
+          ],
+          "verifiedAt": "2026-12-18"
+        }
+      ],
+      "changed": "Cloudflare can handle authentication for supported outbound calls at the runtime boundary, while application code receives a request interface.",
+      "whyItMatters": "Rotating credentials helps limit their lifetime. Keeping the credential bytes outside application memory also reduces the places where ordinary application logging or dependencies could expose them.",
+      "technicalImpact": "Evaluate the beta with a narrowly scoped test identity. Check the provider's allowed operations, observed authentication behavior, and how denied requests are handled.",
+      "businessImpact": "Platform teams can compare managed federation with existing key-distribution processes, including how permission changes and identity revocation are administered.",
+      "outlook": "Conditional outlook: if runtime-managed federation proves reliable across more integrations, applications may need fewer direct credentials while platform teams retain responsibility for the permissions attached to each identity.",
+      "uncertainties": [
+        "The feature is in beta and provider support differs by binding type.",
+        "Keeping tokens outside application memory does not prevent an application from requesting an operation that its permissions already allow.",
+        "The vendor documentation describes the intended boundary. AI Signal did not independently test isolation or revocation."
+      ],
+      "analysis": "Review what the workload can do as well as where its credentials reside. Both are part of the trust boundary.",
+      "sources": [
+        {
+          "id": "release",
+          "title": "Call AWS, Google Cloud, Anthropic, and OpenAI without extractable tokens using federated credential bindings",
+          "publisher": "Cloudflare",
+          "url": "https://developers.cloudflare.com/changelog/post/2026-12-16-federated-credential-bindings/",
+          "publishedAt": "2026-12-16",
+          "accessedAt": "2026-12-18",
+          "kind": "primary"
+        },
+        {
+          "id": "docs",
+          "title": "Federated credentials (OIDC)",
+          "publisher": "Cloudflare",
+          "url": "https://developers.cloudflare.com/workers/configuration/federated-credentials/",
+          "publishedAt": "2026-12-16",
+          "accessedAt": "2026-12-18",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "The December 16 changelog dates the beta, and the configuration documentation is marked updated on the same day.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "cohere-north-code-launches-centralized-agent-policy",
+      "slug": "cohere-north-code-launches-centralized-agent-policy",
+      "title": "Cohere North Code brings coding-agent policies into a shared control plane",
+      "summary": "The enterprise launch offers dedicated Cohere hosting and centralized model and tool rules across device and cloud sessions. Additional hosting options are planned for 2027.",
+      "topic": "Central policy for development agents",
+      "category": "Enterprise AI",
+      "signal": "Important",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-12-17",
+      "updatedAt": "2026-12-18",
+      "author": "Dugi Selmanaj",
+      "visual": "governance",
+      "scenario": "An organization compares the same coding workflow on an engineer's laptop and in a cloud sandbox, checking that the approved tools and models match.",
+      "facts": [
+        {
+          "text": "Cohere introduced North Code on December 17 and says enterprise deployments can run on dedicated Cohere infrastructure.",
+          "sourceIds": [
+            "launch"
+          ],
+          "verifiedAt": "2026-12-18"
+        },
+        {
+          "text": "Cohere describes administrative policies for models, tools, commands and MCP servers across developer devices and cloud sandboxes, including actions requiring human approval.",
+          "sourceIds": [
+            "launch"
+          ],
+          "verifiedAt": "2026-12-18"
+        },
+        {
+          "text": "The announcement lists customer cloud accounts and on-premises deployment as plans for 2027.",
+          "sourceIds": [
+            "launch"
+          ],
+          "verifiedAt": "2026-12-18"
+        }
+      ],
+      "changed": "A customer can evaluate a coding-agent suite whose announced policy applies across local and cloud workflows and can be configured for approved model endpoints.",
+      "whyItMatters": "Teams often use different agents and execution environments. The difficult part is determining whether a policy decision actually follows the work between them.",
+      "technicalImpact": "Test representative allowed and denied behaviors across the supported environments. Verify policy precedence, model routing and the availability of the audit records a team needs.",
+      "businessImpact": "A common policy interface may reduce configuration overhead, but integration effort and coverage across engineering workflows must be measured.",
+      "outlook": "Conditional outlook: if policies behave consistently across both environments and planned deployment options become available, some organizations could manage coding-agent access more centrally.",
+      "uncertainties": [
+        "The currently announced hosting option is dedicated Cohere infrastructure. Customer-controlled cloud and on-premises capabilities have future availability.",
+        "Product documentation does not establish that every execution path is governed in practice.",
+        "Internal adoption metrics do not establish productivity gains or security outcomes at other companies."
+      ],
+      "analysis": "Choose a boundary you can test. A central configuration becomes useful when engineers can verify that the same rule applies in both places.",
+      "sources": [
+        {
+          "id": "launch",
+          "title": "Introducing North Code: The sovereign AI coding platform, built for enterprise control",
+          "publisher": "Cohere",
+          "url": "https://cohere.com/blog/introducing-north-code",
+          "publishedAt": "2026-12-17",
+          "accessedAt": "2026-12-18",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "Cohere's article metadata gives December 17, 2026 at 14:00 UTC. AI Signal did not test deployment or policy enforcement.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "replit-acquires-cline-and-account-services-wind-down",
+      "slug": "replit-acquires-cline-and-account-services-wind-down",
+      "title": "Replit acquires Cline as Cline account services wind down",
+      "summary": "The acquisition leaves the open-source project available. Cline's announcement also closes new account registration and sets January 15 as the end of current credits and ClinePass access.",
+      "topic": "Coding-agent service and source-code lifecycles",
+      "category": "Agents",
+      "signal": "Important",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-12-16",
+      "updatedAt": "2026-12-18",
+      "author": "Dugi Selmanaj",
+      "visual": "governance",
+      "scenario": "A team using Cline distinguishes the extension and its own model connection from account-based services it pays for.",
+      "facts": [
+        {
+          "text": "Replit announced its acquisition of Cline on December 16 and says the Cline project will remain available under Apache 2.0.",
+          "sourceIds": [
+            "acquisition",
+            "faq"
+          ],
+          "verifiedAt": "2026-12-18"
+        },
+        {
+          "text": "Cline's announcement says new account registrations closed on December 16. Existing Cline Credits and ClinePass access are scheduled to remain usable until January 15, 2027.",
+          "sourceIds": [
+            "faq"
+          ],
+          "verifiedAt": "2026-12-18"
+        },
+        {
+          "text": "Cline says it will contact enterprise customers separately about their transition.",
+          "sourceIds": [
+            "faq"
+          ],
+          "verifiedAt": "2026-12-18"
+        }
+      ],
+      "changed": "The service transition changes the future of Cline's account-based offering even as the project source remains available.",
+      "whyItMatters": "A team can depend on an open-source client and still depend on a vendor-managed service for billing, authentication or inference. Those dependencies can have different lifetimes.",
+      "technicalImpact": "Inventory which installations use their own model endpoints and which depend on Cline's account services. Verify required functionality on the intended replacement before moving a team.",
+      "businessImpact": "Affected teams may need to coordinate subscription changes and enterprise support with the developer-tool migration.",
+      "outlook": "Conditional outlook: if the community maintains the client and independent model integrations remain workable, some users may continue existing workflows without the discontinued account services.",
+      "uncertainties": [
+        "The FAQ addresses its announced service transition. Enterprise arrangements may have separate terms.",
+        "Open-source availability does not establish future maintenance cadence or compatibility.",
+        "The acquisition announcement does not verify how long each existing integration will work."
+      ],
+      "analysis": "Inventory the complete dependency, including the account and model service. The license tells you about the code; operations also depend on how the service is delivered.",
+      "sources": [
+        {
+          "id": "acquisition",
+          "title": "Replit Acquires Cline to Accelerate Enterprise AI Software Development",
+          "publisher": "Replit",
+          "url": "https://ld.replit.com/news/replit-acquires-cline",
+          "publishedAt": "2026-12-16",
+          "accessedAt": "2026-12-18",
+          "kind": "primary"
+        },
+        {
+          "id": "faq",
+          "title": "Cline is joining Replit!",
+          "publisher": "Cline",
+          "url": "https://cline.bot/?trk=article-ssr-frontend-pulse_little-text-block",
+          "publishedAt": "2026-12-16",
+          "accessedAt": "2026-12-18",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "The dated Replit announcement establishes the acquisition date. Cline's corresponding transition FAQ gives December 16 as the effective account-registration cutoff, with January 15 as the scheduled service deadline.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "langchain-raven-links-agent-evaluations-to-trace-evidence",
+      "slug": "langchain-raven-links-agent-evaluations-to-trace-evidence",
+      "title": "LangChain's raven-1 links evaluation results to agent trace evidence",
+      "summary": "The trajectory model returns structured answers and references to relevant messages and tool calls in a run.",
+      "topic": "Evidence-linked agent evaluation",
+      "category": "Research",
+      "signal": "Important",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-12-16",
+      "updatedAt": "2026-12-18",
+      "author": "Dugi Selmanaj",
+      "visual": "governance",
+      "scenario": "An operator investigating a failed automation opens the trace section cited by an evaluator and compares it with the original task outcome.",
+      "facts": [
+        {
+          "text": "LangChain released raven-1 on December 16 for evaluating agent trajectories. It lists availability in LangSmith Online Evaluators and through OpenRouter.",
+          "sourceIds": [
+            "launch"
+          ],
+          "verifiedAt": "2026-12-18"
+        },
+        {
+          "text": "The launch describes evidence spans that reference parts of the original messages and tool calls behind an evaluation answer.",
+          "sourceIds": [
+            "launch"
+          ],
+          "verifiedAt": "2026-12-18"
+        },
+        {
+          "text": "LangChain's technical report says the evaluation set uses trajectories from six internal agents and describes a projection step that selects material relevant to evaluation questions.",
+          "sourceIds": [
+            "technical"
+          ],
+          "verifiedAt": "2026-12-18"
+        }
+      ],
+      "changed": "A structured evaluation result can point a reviewer directly to the portions of an agent trace that the model considered relevant.",
+      "whyItMatters": "A flag becomes easier to investigate when its claimed evidence is accessible. The reviewer can assess whether the cited material supports the decision and whether other relevant evidence was missed.",
+      "technicalImpact": "Compare evaluation results and their evidence against human-labeled examples. Include long traces with both successful and failed tasks, and inspect privacy and region requirements before sending trace content.",
+      "businessImpact": "Teams can compare the cost of reviewing flagged traces with their current sampling workflow. They should measure false negatives and reviewer effort as well as the evaluation bill.",
+      "outlook": "Conditional outlook: if evidence-linked judgments remain reliable over representative traces, operators may be able to prioritize review more efficiently.",
+      "uncertainties": [
+        "A highlighted section can be relevant yet insufficient to support an evaluation conclusion.",
+        "The selection step can omit information that matters to the final result.",
+        "The published benchmark uses internal trajectories. It does not establish accuracy on another organization's workload."
+      ],
+      "analysis": "Use the cited trace to investigate the judgment, and keep an independent check of whether the agent actually achieved the requested outcome.",
+      "sources": [
+        {
+          "id": "launch",
+          "title": "raven-1: a model for evaluating agent trajectories",
+          "publisher": "LangChain",
+          "url": "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories",
+          "publishedAt": "2026-12-16",
+          "accessedAt": "2026-12-18",
+          "kind": "primary"
+        },
+        {
+          "id": "technical",
+          "title": "How we built raven-1 to evaluate million-token agent trajectories",
+          "publisher": "LangChain",
+          "url": "https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories",
+          "publishedAt": "2026-12-16",
+          "accessedAt": "2026-12-18",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "Both articles are dated December 16. The reported benchmark was not reproduced in this research pass.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    }
+  ]
+}
