@@ -1,0 +1,59 @@
+{
+  "run_date": "2026-12-18",
+  "research_window": {
+    "start": "2026-11-24T09:40:32Z",
+    "end": "2026-12-18T07:45:20Z"
+  },
+  "status": "awaiting_editorial_approval",
+  "checked_primary_sources": [
+    "https://developers.cloudflare.com/changelog/post/2026-12-16-federated-credential-bindings/",
+    "https://developers.cloudflare.com/workers/configuration/federated-credentials/",
+    "https://cohere.com/blog/introducing-north-code",
+    "https://ld.replit.com/news/replit-acquires-cline",
+    "https://cline.bot/?trk=article-ssr-frontend-pulse_little-text-block",
+    "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories",
+    "https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories",
+    "https://blog.github.com/engineering/engineering-principles/building-the-agent-host-protocol-for-sessions-that-continue-across-devices/?trk=public_post_comment-text"
+  ],
+  "accepted": [
+    {
+      "story_id": "cloudflare-workers-brokers-federated-credentials",
+      "source_publication_date": "2026-12-16",
+      "action": "new_draft",
+      "reason": "Runtime-managed federation changes where credential exchange occurs and what application code sees."
+    },
+    {
+      "story_id": "cohere-north-code-launches-centralized-agent-policy",
+      "source_publication_date": "2026-12-17",
+      "action": "new_draft",
+      "reason": "A dated enterprise launch specifies shared coding-agent policy and distinguishes available hosting from future options."
+    },
+    {
+      "story_id": "replit-acquires-cline-and-account-services-wind-down",
+      "source_publication_date": "2026-12-16",
+      "action": "new_draft",
+      "reason": "The acquisition and service wind-down have a concrete effect on teams using account-based coding-agent services."
+    },
+    {
+      "story_id": "langchain-raven-links-agent-evaluations-to-trace-evidence",
+      "source_publication_date": "2026-12-16",
+      "action": "new_draft",
+      "reason": "Trace-linked evidence gives operators a way to inspect individual evaluation judgments."
+    }
+  ],
+  "rejected": [
+    {
+      "candidate": "Agent Host Protocol introductory article",
+      "source_publication_date": "2026-11-17",
+      "reason": "GitHub's original engineering article dates to November 17, before the open publication window. Discovery coverage does not establish a new protocol release on December 17."
+    }
+  ],
+  "emerging_trends_detected": 0,
+  "notes": "Focused follow-up after the December 17 audit closed at 08:08:59 UTC. The accepted sources describe distinct changes from December 16 and 17. Edition 54 queues four drafts. No broader trend or map movement is established. Live Edition 45 and the publication cursor remain unchanged pending human approval.",
+  "publication": {
+    "pull_request": null,
+    "commit": null,
+    "live_edition_changed": false,
+    "verified_url": null
+  }
+}
