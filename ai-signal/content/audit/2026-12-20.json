@@ -1,0 +1,73 @@
+{
+  "run_date": "2026-12-20",
+  "research_window": {
+    "start": "2026-11-24T09:40:32Z",
+    "end": "2026-12-20T09:20:06Z"
+  },
+  "status": "awaiting_editorial_approval",
+  "checked_primary_sources": [
+    "https://developers.cloudflare.com/changelog/post/2026-12-18-gateway-scoped-tokens/",
+    "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes",
+    "https://docs.cloud.google.com/gemini/platform/govern/policies/configure-cel-policies",
+    "https://blog.github.com/changelog/2026-12-18-ai-scan-support-for-cryptographic-strength-and-pqc-migration-alerts-public-previ/",
+    "https://developers.cloudflare.com/changelog/post/2026-12-18-jwt-discovery/",
+    "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+    "https://www.primeintellect.ai/blog/intellect-4",
+    "https://cloud.google.com/blog/topics/consulting/fix-production-issues-faster-with-real-time-agent-evaluation",
+    "https://www.primeintellect.ai/papers/intellect-4.pdf",
+    "https://developers.cloudflare.com/changelog/post/2026-12-18-mcp-portals-ema/",
+    "https://openai.com/research/index/release/"
+  ],
+  "accepted": [
+    {
+      "story_id": "agent-controls-narrow-to-gateway-and-tool-arguments",
+      "source_publication_date": "2026-12-18",
+      "action": "new_draft",
+      "reason": "Independent platform releases describe narrower resource and operation enforcement."
+    },
+    {
+      "story_id": "github-and-cloudflare-add-cryptographic-discovery-controls",
+      "source_publication_date": "2026-12-18",
+      "action": "new_draft",
+      "reason": "Two distinct discovery surfaces add concrete implementation evidence to earlier migration coverage."
+    },
+    {
+      "story_id": "anthropic-announces-pretraining-research-restrictions-for-next-opus",
+      "source_publication_date": "2026-12-18",
+      "action": "new_draft",
+      "reason": "The dated announcement separates future request blocks from stated existing training changes."
+    },
+    {
+      "story_id": "prime-intellect-releases-model-with-agent-post-training-stack",
+      "source_publication_date": "2026-12-18",
+      "action": "new_draft",
+      "reason": "A released model and linked training components provide a concrete model-harness dependency to examine."
+    },
+    {
+      "story_id": "google-cloud-reports-retry-and-duplication-failures-in-agent-evaluation-pipeline",
+      "source_publication_date": "2026-12-19",
+      "action": "new_draft",
+      "reason": "A newly dated field report identifies specific reliability failures and reported corrective changes."
+    }
+  ],
+  "rejected": [
+    {
+      "candidate": "Cloudflare MCP server portals support Enterprise-Managed Authorization",
+      "source_publication_date": "2026-12-18",
+      "reason": "The release establishes an integration for compatible upstream servers and a supported identity provider. Existing coverage addresses centralized agent identity. The more directly testable gateway and tool-level permission changes are prioritized in this edition."
+    },
+    {
+      "candidate": "OpenAI GPT-Live-1.2",
+      "source_publication_date": "2026-12-18",
+      "reason": "Already included in Edition 55's combined continuous audio-video interaction story. No separately verified material update was found."
+    }
+  ],
+  "emerging_trends_detected": 2,
+  "notes": "Focused follow-up after the December 19 audit closed at 17:44:15 UTC. The open publication window includes the previously unselected December 18 developments and the December 19 field report. Independent Cloudflare and Google releases support a direction toward narrower enforceable agent permissions, while GitHub and Cloudflare describe complementary cryptographic inventory capabilities. Neither comparison establishes broad adoption or effectiveness. Edition 56 queues five drafts. Live Edition 45, Signal Map and publication cursor remain unchanged pending human approval.",
+  "publication": {
+    "pull_request": null,
+    "commit": null,
+    "live_edition_changed": false,
+    "verified_url": null
+  }
+}

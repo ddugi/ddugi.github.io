@@ -1,0 +1,436 @@
+{
+  "schemaVersion": 1,
+  "edition": {
+    "id": "edition-56",
+    "title": "Evidence at the boundaries of agent systems",
+    "status": "editorial-review",
+    "preparedAt": "2026-12-20",
+    "publicationDate": null,
+    "editor": "Dugi Selmanaj",
+    "note": "December 20 follow-up research pass. Five drafts for human review."
+  },
+  "signalMapChanges": [],
+  "weekly": {
+    "title": "Evidence at the boundaries of agent systems",
+    "intro": "Cloudflare and Google add granular authorization controls. GitHub and Cloudflare introduce cryptographic discovery features. Anthropic announces new research limits. Prime Intellect pairs weights with agent training software. Google Cloud describes failures in an evaluation pipeline's load tests.",
+    "theme": "Identify the evidence, permission scope and operational dependencies behind autonomous work.",
+    "watchNext": [
+      "Can platform teams test permission boundaries consistently across shared infrastructure?",
+      "Can code findings and deployed traffic reveal complementary migration dependencies?",
+      "How do research model version changes affect the reproducibility of workflows?",
+      "Can agent evaluation pipelines preserve trustworthy records through overload and retries?"
+    ],
+    "closing": "Measure the system around the model as carefully as the result it produces."
+  },
+  "stories": [
+    {
+      "id": "agent-controls-narrow-to-gateway-and-tool-arguments",
+      "slug": "agent-controls-narrow-to-gateway-and-tool-arguments",
+      "title": "AI platform controls narrow to individual gateways and tool arguments",
+      "summary": "Cloudflare adds resource-scoped inference tokens while Google's Gemini platform previews deterministic rules for individual MCP tool calls.",
+      "topic": "Granular agent authorization",
+      "category": "Security & Governance",
+      "signal": "Important",
+      "status": "draft",
+      "featured": true,
+      "publishedAt": "2026-12-18",
+      "updatedAt": "2026-12-20",
+      "author": "Dugi Selmanaj",
+      "visual": "governance",
+      "scenario": "A platform team gives a service access to its own model gateway and checks whether a refund tool rejects amounts outside its approved range.",
+      "facts": [
+        {
+          "text": "Cloudflare announced gateway-specific API tokens on December 18, with separate inference, read and management permissions for selected gateways.",
+          "sourceIds": [
+            "cloudflare"
+          ],
+          "verifiedAt": "2026-12-20"
+        },
+        {
+          "text": "The new tokens bind to an internal gateway identifier. Recreating a gateway under the same public name does not carry over its token authorization.",
+          "sourceIds": [
+            "cloudflare"
+          ],
+          "verifiedAt": "2026-12-20"
+        },
+        {
+          "text": "Google announced a preview of Common Expression Language (CEL) rules for semantic governance on December 18. An expression evaluates arguments to a particular MCP tool and can run in a logging-only test mode.",
+          "sourceIds": [
+            "release",
+            "cel"
+          ],
+          "verifiedAt": "2026-12-20"
+        },
+        {
+          "text": "Google's configuration guide says intent matching remains enabled by default, and that policy matching uses the tool name rather than the upstream server.",
+          "sourceIds": [
+            "cel"
+          ],
+          "verifiedAt": "2026-12-20"
+        }
+      ],
+      "changed": "The two releases give teams separate ways to reduce an application's reachable resources and constrain the specific operation it requests.",
+      "whyItMatters": "An identity authorized to invoke a shared gateway can still reach resources belonging to other applications if its credentials are too broad. Likewise, permission to call a tool can be much broader than permission to perform a particular transaction.",
+      "technicalImpact": "Test permissions across gateway boundaries, including read and management operations. For CEL, maintain representative allow and deny cases, check tool-name collisions and track schema changes as tools evolve.",
+      "businessImpact": "Teams sharing AI infrastructure can assess whether smaller permission scopes and explicit transaction limits make shared services easier to govern.",
+      "outlook": "Conditional outlook: if these controls prove dependable and are adopted across more runtimes, platform teams could move more agent-specific restrictions into testable service policies.",
+      "uncertainties": [
+        "The products enforce different boundaries and require separate configuration.",
+        "Google's CEL feature is in preview. An allowed argument range cannot establish the user intended the action.",
+        "Existing account-wide tokens retain their broader permissions until replaced or revoked."
+      ],
+      "analysis": "Check the resource boundary and the action boundary independently. A deterministic rule is easiest to trust when its allowed and denied cases are visible in tests.",
+      "sources": [
+        {
+          "id": "cloudflare",
+          "title": "AI Gateway API tokens can now be scoped to specific gateways",
+          "publisher": "Cloudflare",
+          "url": "https://developers.cloudflare.com/changelog/post/2026-12-18-gateway-scoped-tokens/",
+          "publishedAt": "2026-12-18",
+          "accessedAt": "2026-12-20",
+          "kind": "primary"
+        },
+        {
+          "id": "release",
+          "title": "Gemini platform release notes",
+          "publisher": "Google Cloud",
+          "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes",
+          "publishedAt": "2026-12-18",
+          "accessedAt": "2026-12-20",
+          "kind": "primary"
+        },
+        {
+          "id": "cel",
+          "title": "Configure CEL policies",
+          "publisher": "Google Cloud",
+          "url": "https://docs.cloud.google.com/gemini/platform/govern/policies/configure-cel-policies",
+          "publishedAt": "2026-12-18",
+          "accessedAt": "2026-12-20",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "Both releases appear in dated December 18 entries. The CEL guide is marked updated December 18 UTC. AI Signal has not independently tested enforcement.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "github-and-cloudflare-add-cryptographic-discovery-controls",
+      "slug": "github-and-cloudflare-add-cryptographic-discovery-controls",
+      "title": "Cryptographic migration gains new evidence from repositories and traffic",
+      "summary": "GitHub previews AI scanning for cryptographic code while Cloudflare adds sampled JWT signing-algorithm discovery across observed requests.",
+      "topic": "Cryptographic dependency inventory",
+      "category": "Security & Governance",
+      "signal": "Important",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-12-18",
+      "updatedAt": "2026-12-20",
+      "author": "Dugi Selmanaj",
+      "visual": "governance",
+      "scenario": "A security architect compares cryptography flagged in a codebase with token signing algorithms declared in traffic to the deployed service.",
+      "facts": [
+        {
+          "text": "GitHub announced public-preview AI Scan alerts on December 18 for selected weak cryptography and classical cryptography that may warrant post-quantum migration review.",
+          "sourceIds": [
+            "github"
+          ],
+          "verifiedAt": "2026-12-20"
+        },
+        {
+          "text": "GitHub says the feature is enabled by default for repositories using AI Scan on GitHub.com and unavailable on GitHub Enterprise Server. Scans consume Code Security AI credits and Actions minutes.",
+          "sourceIds": [
+            "github"
+          ],
+          "verifiedAt": "2026-12-20"
+        },
+        {
+          "text": "Cloudflare released JWT discovery analytics on December 18 that group declared token issuer and signing algorithm, among other dimensions.",
+          "sourceIds": [
+            "cloudflare"
+          ],
+          "verifiedAt": "2026-12-20"
+        },
+        {
+          "text": "Cloudflare samples one percent of requests and reports JWT observations from sampled successful HTTP responses. The service does not verify token signatures.",
+          "sourceIds": [
+            "cloudflare"
+          ],
+          "verifiedAt": "2026-12-20"
+        }
+      ],
+      "changed": "Teams have additional discovery surfaces for code and deployed traffic when preparing an inventory of cryptographic dependencies.",
+      "whyItMatters": "A repository may contain a signing implementation without using it in production. Conversely, a deployed service may depend on tokens issued by partners whose implementation is outside the organization's repository.",
+      "technicalImpact": "Use scan findings and observed token declarations as leads. Verify the corresponding implementation, active configuration and dependency owner before classifying a migration requirement.",
+      "businessImpact": "An inventory spanning repositories and deployed services could help organizations identify ownership and coordinate migrations with external identity providers.",
+      "outlook": "Conditional outlook: if repository and traffic discovery improve coverage, cryptography migration programs may be able to prioritize dependencies using more concrete operational evidence.",
+      "uncertainties": [
+        "GitHub explicitly limits the preview to selected findings and gives no completeness guarantee.",
+        "Cloudflare samples traffic and only reports observations from successful responses. A declaration does not prove a token was validated by the application.",
+        "These capabilities do not demonstrate that a particular algorithm has been broken or that an organization is compliant."
+      ],
+      "analysis": "An actionable inventory links a cryptographic dependency to the service, owner and migration path. Each observation is a lead to verify.",
+      "sources": [
+        {
+          "id": "github",
+          "title": "AI Scan adds alerts for weak and classical cryptography",
+          "publisher": "GitHub",
+          "url": "https://blog.github.com/changelog/2026-12-18-ai-scan-support-for-cryptographic-strength-and-pqc-migration-alerts-public-previ/",
+          "publishedAt": "2026-12-18",
+          "accessedAt": "2026-12-20",
+          "kind": "primary"
+        },
+        {
+          "id": "cloudflare",
+          "title": "JWT discovery analytics for post-quantum readiness",
+          "publisher": "Cloudflare",
+          "url": "https://developers.cloudflare.com/changelog/post/2026-12-18-jwt-discovery/",
+          "publishedAt": "2026-12-18",
+          "accessedAt": "2026-12-20",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "The two December 18 announcements provide distinct code and traffic discovery capabilities. They add implementation details to earlier coverage of post-quantum migration plans.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "anthropic-announces-pretraining-research-restrictions-for-next-opus",
+      "slug": "anthropic-announces-pretraining-research-restrictions-for-next-opus",
+      "title": "Anthropic announces new limits on LLM pretraining research in its next Opus model",
+      "summary": "Anthropic describes planned visible restrictions with fallback to an earlier model and discloses targeted training changes intended to limit progress on LLM research tasks.",
+      "topic": "Research access and model capability policy",
+      "category": "Research",
+      "signal": "Important",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-12-18",
+      "updatedAt": "2026-12-20",
+      "author": "Dugi Selmanaj",
+      "visual": "governance",
+      "scenario": "A research team evaluating a new model identifies which parts of its LLM training workflow may need an alternative model or execution path.",
+      "facts": [
+        {
+          "text": "On December 18, Anthropic said its next Opus model would restrict assistance with LLM pretraining topics, including training data, tokenization, architectures, optimization and scaling.",
+          "sourceIds": [
+            "policy"
+          ],
+          "verifiedAt": "2026-12-20"
+        },
+        {
+          "text": "The company says blocked work will visibly fall back to an older model in its apps, with an opt-in fallback for API customers.",
+          "sourceIds": [
+            "policy"
+          ],
+          "verifiedAt": "2026-12-20"
+        },
+        {
+          "text": "Anthropic says it has also made training changes since Fable 5.2 intended to moderate gains in particular AI research capabilities. It states its internal research models do not have these limits.",
+          "sourceIds": [
+            "policy"
+          ],
+          "verifiedAt": "2026-12-20"
+        }
+      ],
+      "changed": "The announcement distinguishes a restriction that will apply to requests in a future release from capability changes the company says are already incorporated into its public model training.",
+      "whyItMatters": "A team that depends on a model for AI research needs to evaluate which workflows will still be supported as it changes versions. A model version can alter both capability and access policy.",
+      "technicalImpact": "Track model-specific behavior with representative research tasks. Record fallback events and confirm the output can be interpreted in the context of the model that produced it.",
+      "businessImpact": "Research organizations may need to reassess provider dependency and maintain reproducible workflows that can be evaluated across model and policy changes.",
+      "outlook": "Conditional outlook: if other model providers adopt similar restrictions, availability of research assistance may diverge more sharply between public services and internal lab environments.",
+      "uncertainties": [
+        "The next Opus model's restrictions are announced plans. Their effectiveness and false-positive rates are not yet established.",
+        "Anthropic's training and safety claims rely on its own evidence.",
+        "The restrictions may affect legitimate research and adjacent engineering. The full operational consequences depend on the released implementation."
+      ],
+      "analysis": "Model selection increasingly includes the policy under which the model operates. For research workflows, preserve the identity of the model and the conditions that shaped each result.",
+      "sources": [
+        {
+          "id": "policy",
+          "title": "Expanding our safeguards on AI research",
+          "publisher": "Anthropic",
+          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+          "publishedAt": "2026-12-18",
+          "accessedAt": "2026-12-20",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "Anthropic's Responsible Scaling Officer describes future request restrictions and earlier training changes. The article establishes the announcement and the company's stated rationale, rather than independently demonstrating effectiveness.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "prime-intellect-releases-model-with-agent-post-training-stack",
+      "slug": "prime-intellect-releases-model-with-agent-post-training-stack",
+      "title": "INTELLECT-4 pairs model weights with the software used to train its agent workflows",
+      "summary": "Prime Intellect releases the model and describes coordinated post-training across its agent harness, environments and asynchronous training system.",
+      "topic": "Reproducible agent-oriented model training",
+      "category": "Models",
+      "signal": "Important",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-12-18",
+      "updatedAt": "2026-12-20",
+      "author": "Dugi Selmanaj",
+      "visual": "governance",
+      "scenario": "An engineering team evaluates the same model with its native agent harness and a separate in-house harness on identical tasks.",
+      "facts": [
+        {
+          "text": "Prime Intellect announced INTELLECT-4 on December 18, a DeepSeek-V4-Flash-derived mixture-of-experts model with 284 billion parameters, 13 billion active parameters and a one-million-token context window.",
+          "sourceIds": [
+            "launch"
+          ],
+          "verifiedAt": "2026-12-20"
+        },
+        {
+          "text": "The announcement links model weights and the source repositories for prime-rl, verifiers and Prime Agent.",
+          "sourceIds": [
+            "launch"
+          ],
+          "verifiedAt": "2026-12-20"
+        },
+        {
+          "text": "The team describes training the model for its Prime Agent environment, which supports persistent Python execution, tool calls, task delegation and context compaction.",
+          "sourceIds": [
+            "launch"
+          ],
+          "verifiedAt": "2026-12-20"
+        }
+      ],
+      "changed": "The release connects the downloadable model to a documented post-training and execution stack, giving teams more information about how its agent behavior was developed.",
+      "whyItMatters": "A model's observed performance depends on its interaction with tools, context management, task orchestration and the surrounding execution environment. Model weights alone capture only part of that system.",
+      "technicalImpact": "Compare the native and intended deployment harnesses with a shared task set. Record completion, resource consumption and failed tool interactions, and verify local serving and licensing requirements.",
+      "businessImpact": "Teams evaluating open-weight agents can inspect more of the implementation before deciding how much of the associated training and execution stack they would need to maintain.",
+      "outlook": "Conditional outlook: if more teams release independently usable training and agent components together, researchers could gain a stronger basis for studying how the harness affects model behavior.",
+      "uncertainties": [
+        "The released components and report do not independently establish that every training result can be reproduced.",
+        "Published benchmark comparisons mix different harnesses and reporting configurations.",
+        "The resources required for adaptation and production serving depend on the deployment and workload."
+      ],
+      "analysis": "Evaluate the model and the execution environment as a system. Reusing the weights may produce different results when the tool interface or agent loop changes.",
+      "sources": [
+        {
+          "id": "launch",
+          "title": "INTELLECT-4",
+          "publisher": "Prime Intellect",
+          "url": "https://www.primeintellect.ai/blog/intellect-4",
+          "publishedAt": "2026-12-18",
+          "accessedAt": "2026-12-20",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "The dated announcement links the technical report, weights and core code repositories. AI Signal reviewed the report for context and makes no independent performance or reproducibility claim.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "google-cloud-reports-retry-and-duplication-failures-in-agent-evaluation-pipeline",
+      "slug": "google-cloud-reports-retry-and-duplication-failures-in-agent-evaluation-pipeline",
+      "title": "Google Cloud documents what failed under load in an agent evaluation pipeline",
+      "summary": "A field engineering report describes timeout loops, repeated work and duplicate evaluation records found during load testing, with changes to worker concurrency, retry pacing and data integrity.",
+      "topic": "Reliability of continuous agent evaluation",
+      "category": "Infrastructure",
+      "signal": "Important",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-12-19",
+      "updatedAt": "2026-12-20",
+      "author": "Dugi Selmanaj",
+      "visual": "governance",
+      "scenario": "A team load-tests its asynchronous evaluation service, introduces slow responses and repeated events, and verifies that the scores still correspond to unique interactions.",
+      "facts": [
+        {
+          "text": "Google Cloud Consulting's article dated December 19 describes asynchronous grading of conversation turns using Pub/Sub, Cloud Run, a Gemini evaluation service and BigQuery.",
+          "sourceIds": [
+            "report"
+          ],
+          "verifiedAt": "2026-12-20"
+        },
+        {
+          "text": "The authors report that tests simulating one million interactions per day exposed compute exhaustion, request timeouts, retransmission and duplicate result records.",
+          "sourceIds": [
+            "report"
+          ],
+          "verifiedAt": "2026-12-20"
+        },
+        {
+          "text": "Their revised design adjusts worker capacity, runs metric requests concurrently, changes retry timing and checks invocation identifiers before processing and writing.",
+          "sourceIds": [
+            "report"
+          ],
+          "verifiedAt": "2026-12-20"
+        },
+        {
+          "text": "The authors report that the final load test avoided the previous timeout loops and duplicate rows.",
+          "sourceIds": [
+            "report"
+          ],
+          "verifiedAt": "2026-12-20"
+        }
+      ],
+      "changed": "The field report provides a concrete account of reliability problems in the measurement pipeline itself, separately from the agent's answer quality.",
+      "whyItMatters": "Retries can distort evaluation results if multiple records represent the same original interaction. Overloaded evaluation infrastructure can also delay or omit the evidence a team uses to identify regressions.",
+      "technicalImpact": "Test retry semantics, duplicate handling, backlog limits and correlation of scores to original interactions at realistic concurrency. Verify how the pipeline behaves if a worker fails during a write.",
+      "businessImpact": "Engineering leaders can assess whether the evaluation service meets its own availability, integrity and cost requirements before relying on its measurements for decisions.",
+      "outlook": "Conditional outlook: if continuous grading becomes a routine production control, teams may increasingly assign explicit reliability objectives to the evaluation pipeline.",
+      "uncertainties": [
+        "The article describes the authors' load tests, with no independent reproduction or quantified end-to-end reliability guarantee.",
+        "Application-level duplicate checks require careful concurrency and failure semantics. The reported outcome does not establish correctness for all workloads.",
+        "Reliable score delivery cannot establish that the model acting as a judge evaluates every answer correctly."
+      ],
+      "analysis": "Treat evaluation records as production data. Test how they are produced before using their trends to decide whether the agent improved.",
+      "sources": [
+        {
+          "id": "report",
+          "title": "How our field engineers fixed production issues faster with real-time agent evaluation",
+          "publisher": "Google Cloud",
+          "url": "https://cloud.google.com/blog/topics/consulting/fix-production-issues-faster-with-real-time-agent-evaluation",
+          "publishedAt": "2026-12-19",
+          "accessedAt": "2026-12-20",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "The rendered source article displays December 19, 2026, which is used here despite a discovery snippet showing December 18. The load-test results are the authors' reported observations.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    }
+  ]
+}
