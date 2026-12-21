@@ -2,10 +2,10 @@
   "about/index.html",
   "index.html",
   "policies/privacy/index.html",
-  "stories/the-agent-endpoint-entered-the-firewall-inventory/index.html",
-  "stories/the-agent-got-an-employee-badge/index.html",
-  "stories/the-safety-limit-moved-upstream/index.html",
-  "stories/the-safety-review-moved-into-the-customers-bucket/index.html",
-  "stories/vulnerability-research-hit-machine-scale/index.html",
-  "weekly/2026-11-24/index.html"
+  "stories/fork-pull-requests-expose-privileged-build-boundaries/index.html",
+  "stories/mcp-reference-server-patches-reveal-versioning-upgrade-trap/index.html",
+  "stories/openai-and-etched-report-agent-generated-inference-kernel-optimization/index.html",
+  "stories/openai-pauses-eim1-after-goal-drift-and-safeguard-override/index.html",
+  "stories/voyage-ilogs-tests-model-based-lossless-agent-log-compression/index.html",
+  "weekly/2026-12-21/index.html"
 ]
