@@ -1,0 +1,366 @@
+{
+  "schemaVersion": 1,
+  "edition": {
+    "id": "edition-58",
+    "title": "Where access, execution and validation meet",
+    "status": "editorial-review",
+    "preparedAt": "2026-12-22",
+    "publicationDate": null,
+    "editor": "Dugi Selmanaj",
+    "note": "December 22 research pass. Four new drafts for human review; the existing Anthropic research restrictions draft is updated separately in Edition 56."
+  },
+  "signalMapChanges": [],
+  "weekly": {
+    "title": "Where access, execution and validation meet",
+    "intro": "OpenAI and AWS open a restricted model preview. Liquid AI releases edge-oriented drafters. Google Cloud adds dedicated agent reliability and cost guidance. Amazon FinTech describes expert-reviewed SQL rules for repeatable reconciliation.",
+    "theme": "Identify what a model is permitted to do, how the surrounding workflow controls execution, and how its outcomes can be measured.",
+    "watchNext": [
+      "How are approved preview workloads monitored and supported?",
+      "Can on-device decoding improvements transfer to other hardware and workloads?",
+      "Can agents reliably resume work without duplicating side effects?",
+      "Which model-proposed business rules can be validated and executed with ordinary software?"
+    ],
+    "closing": "Measure access, completed work and recoverability together."
+  },
+  "stories": [
+    {
+      "id": "openai-voyager-gpt-ada-enters-gated-cloud-preview",
+      "slug": "openai-voyager-gpt-ada-enters-gated-cloud-preview",
+      "title": "GPT-Ada enters a limited enterprise preview through OpenAI and Bedrock",
+      "summary": "Voyager opens access to its first model for selected partners, with eligibility checks and application-specific restrictions.",
+      "topic": "Controlled frontier model access",
+      "category": "Enterprise AI",
+      "signal": "Important",
+      "status": "draft",
+      "featured": true,
+      "publishedAt": "2026-12-21",
+      "updatedAt": "2026-12-22",
+      "author": "Dugi Selmanaj",
+      "visual": "governance",
+      "scenario": "A platform architect evaluates a narrowly scoped preview workload and records the contractual, technical and operational boundaries that apply to its model access.",
+      "facts": [
+        {
+          "text": "OpenAI introduced Voyager with GPT-Ada as its first model on December 21. It describes working with selected companies and research organizations on difficult projects.",
+          "sourceIds": [
+            "launch",
+            "card"
+          ],
+          "verifiedAt": "2026-12-22"
+        },
+        {
+          "text": "The system card describes an invitation-only preview with eligibility and geographic checks and additional preview terms.",
+          "sourceIds": [
+            "card"
+          ],
+          "verifiedAt": "2026-12-22"
+        },
+        {
+          "text": "AWS announced gated preview access on Amazon Bedrock on December 21. It says OpenAI manages participation, all current participants have been notified, and access is limited to specific applications.",
+          "sourceIds": [
+            "aws"
+          ],
+          "verifiedAt": "2026-12-22"
+        }
+      ],
+      "changed": "A cloud-based distribution path is available for selected users of a model whose public release remains restricted. The program links access to a participating organization and an approved scope of work.",
+      "whyItMatters": "Using a model through a familiar cloud interface can simplify integration. It also makes model eligibility and application restrictions a distinct part of a platform team's deployment decision.",
+      "technicalImpact": "Document the permitted workload, model identifier and available controls. Measure the model's output against acceptance tests for that workload, and define a fallback if preview availability changes.",
+      "businessImpact": "Enterprise evaluation needs to account for access terms, dependence on the preview and the effort to validate results before relying on them in production.",
+      "outlook": "Conditional outlook: if limited cloud previews continue to expand, access approval and workload scope may become increasingly important inputs to model selection.",
+      "uncertainties": [
+        "The preview is restricted and does not establish a general availability date or criteria for unrestricted access.",
+        "OpenAI's initial demonstrations and safety assessments do not establish effectiveness across customer environments.",
+        "The published material does not establish commercial terms for individual partners."
+      ],
+      "analysis": "Treat access eligibility as part of the deployment contract. The model's reported capability is only one part of deciding whether an organization can operate a dependable service with it.",
+      "sources": [
+        {
+          "id": "launch",
+          "title": "Introducing OpenAI Voyager",
+          "publisher": "OpenAI",
+          "url": "https://openai.com/index/voyager/",
+          "publishedAt": "2026-12-21",
+          "accessedAt": "2026-12-22",
+          "kind": "primary"
+        },
+        {
+          "id": "card",
+          "title": "Addendum to GPT-6.3 Astra System Card: GPT-Ada",
+          "publisher": "OpenAI",
+          "url": "https://deploymentsafety.openai.com/gpt-ada/",
+          "publishedAt": "2026-12-21",
+          "accessedAt": "2026-12-22",
+          "kind": "primary"
+        },
+        {
+          "id": "aws",
+          "title": "OpenAI Voyager program is now available to AWS customers in gated preview",
+          "publisher": "AWS",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-voyager-program-gpt-ada-amazon-bedrock/",
+          "publishedAt": "2026-12-21",
+          "accessedAt": "2026-12-22",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "OpenAI's research news index dates the launch to December 21, as do the accompanying system card and AWS announcement. The launch page describes early partner outcomes; the draft does not treat them as independently validated performance measurements.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "liquid-ai-releases-edge-speculative-drafters-for-quantized-lfm3",
+      "slug": "liquid-ai-releases-edge-speculative-drafters-for-quantized-lfm3",
+      "title": "Liquid AI releases speculative-decoding drafters tuned for 4-bit edge models",
+      "summary": "The DFlash2 release pairs small draft models with quantized LFM3 targets for local decoding on tested laptop and phone hardware.",
+      "topic": "On-device inference efficiency",
+      "category": "Infrastructure",
+      "signal": "Important",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-12-21",
+      "updatedAt": "2026-12-22",
+      "author": "Dugi Selmanaj",
+      "visual": "governance",
+      "scenario": "An edge AI team compares the same quantized target on a supported device, with and without its matching draft model, measuring latency and device resource use.",
+      "facts": [
+        {
+          "text": "Liquid AI published two LFM3 DFlash2 drafters on December 21, for LFM3-1.7B and LFM3-VL-2B, optimized for inference against 4-bit targets.",
+          "sourceIds": [
+            "release"
+          ],
+          "verifiedAt": "2026-12-22"
+        },
+        {
+          "text": "The authors describe generating candidate token branches with a smaller model and verifying them using the target, with a sampling method intended to preserve the target distribution.",
+          "sourceIds": [
+            "release"
+          ],
+          "verifiedAt": "2026-12-22"
+        },
+        {
+          "text": "In the vendor's batch-size-one measurements with stated sampling settings, the text model reached 1,353 versus 400 tokens per second on an M5 Max, and 178 versus 40 on a Galaxy S26 Ultra.",
+          "sourceIds": [
+            "release"
+          ],
+          "verifiedAt": "2026-12-22"
+        },
+        {
+          "text": "The release links a reference engine for supported Apple hardware and specifies M5 or A19 generation or newer for that implementation.",
+          "sourceIds": [
+            "release"
+          ],
+          "verifiedAt": "2026-12-22"
+        }
+      ],
+      "changed": "The release provides matching drafters and a described verification approach for quantized edge deployments, with measured results on two specific device configurations.",
+      "whyItMatters": "For local AI, the time spent generating each token can determine whether a feature feels responsive. Additional draft computation can help when the hardware can verify several likely tokens efficiently.",
+      "technicalImpact": "Test end-to-end response latency, energy use, memory and output behavior on the intended device and workload. Confirm that the target quantization, sampling settings and runtime support the drafter.",
+      "businessImpact": "A successful local performance improvement could make additional workloads viable without off-device inference, subject to quality, battery life and device coverage.",
+      "outlook": "Conditional outlook: if similar decoding gains are reproduced across more edge devices and tasks, developers may gain additional flexibility in placing model execution locally.",
+      "uncertainties": [
+        "The performance numbers come from the release authors' engine and selected evaluation sets.",
+        "Decode throughput is not complete request latency or a measurement of battery or thermal cost for every workload.",
+        "The benefit depends on draft acceptance and the accelerator's available resources."
+      ],
+      "analysis": "Evaluate the model-runtime-device combination. The reported gain depends on whether the target can verify drafted tokens more efficiently than it can generate them individually.",
+      "sources": [
+        {
+          "id": "release",
+          "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+          "publisher": "Liquid AI",
+          "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+          "publishedAt": "2026-12-21",
+          "accessedAt": "2026-12-22",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "The dated Liquid AI team article reports the release, benchmark comparison, sampling settings and device configurations. AI Signal did not independently reproduce the tests.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "google-well-architected-adds-agent-reliability-and-cost-pillars",
+      "slug": "google-well-architected-adds-agent-reliability-and-cost-pillars",
+      "title": "Google adds agent-specific reliability and cost guidance to its Well-Architected Framework",
+      "summary": "The initial Agentic AI perspective describes bounded execution, safe retries, persistent state and cost per successful task as architecture concerns.",
+      "topic": "Production agent reliability and FinOps",
+      "category": "Enterprise AI",
+      "signal": "Important",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-12-21",
+      "updatedAt": "2026-12-22",
+      "author": "Dugi Selmanaj",
+      "visual": "governance",
+      "scenario": "A platform team replays an interrupted agent workflow without duplicating an external transaction, then measures the cost of successful completion including human review.",
+      "facts": [
+        {
+          "text": "Google Cloud added an Agentic AI perspective to its Well-Architected Framework on December 21, with initial reliability and cost optimization guides.",
+          "sourceIds": [
+            "release"
+          ],
+          "verifiedAt": "2026-12-22"
+        },
+        {
+          "text": "The reliability guide recommends durable checkpoints, idempotency for operations that change external state, and execution boundaries for reasoning loops.",
+          "sourceIds": [
+            "reliability"
+          ],
+          "verifiedAt": "2026-12-22"
+        },
+        {
+          "text": "The cost guide recommends model tier selection, context management, resource attribution, execution budgets and measurement of cost per successfully completed task.",
+          "sourceIds": [
+            "cost"
+          ],
+          "verifiedAt": "2026-12-22"
+        }
+      ],
+      "changed": "The architecture framework now brings agent-specific failure modes and operating economics together as a dedicated set of recommendations.",
+      "whyItMatters": "A workflow can fail because an external action is repeated after a retry, an agent loses state, or its execution continues beyond a practical budget. These behaviors arise across the model, tools and orchestration layers.",
+      "technicalImpact": "For side-effecting tools, define transaction identifiers and replay tests. Set execution bounds and trace costs across the components responsible for a completed task.",
+      "businessImpact": "Platform and FinOps teams can use these guidelines to establish service objectives that include completed work, recovery and review effort.",
+      "outlook": "Conditional outlook: if platform teams adopt comparable operating measures, agent architectures may become easier to evaluate against conventional workflow systems.",
+      "uncertainties": [
+        "The documents describe recommendations rather than measured production outcomes.",
+        "Individual implementations still need to demonstrate actual idempotency, state integrity and recovery.",
+        "Cost controls and human review have trade-offs that depend on the task's consequences and quality requirements."
+      ],
+      "analysis": "Make successful and recoverable completion a service-level concern. Counting inference calls tells an operator less than understanding what work those calls produced.",
+      "sources": [
+        {
+          "id": "release",
+          "title": "What's new in the Well-Architected Framework",
+          "publisher": "Google Cloud",
+          "url": "https://docs.cloud.google.com/architecture/framework/whats-new",
+          "publishedAt": "2026-12-21",
+          "accessedAt": "2026-12-22",
+          "kind": "primary"
+        },
+        {
+          "id": "reliability",
+          "title": "Agentic AI perspective: Reliability",
+          "publisher": "Google Cloud",
+          "url": "https://docs.cloud.google.com/architecture/framework/perspectives/agentic-ai/reliability",
+          "publishedAt": "2026-12-21",
+          "accessedAt": "2026-12-22",
+          "kind": "primary"
+        },
+        {
+          "id": "cost",
+          "title": "Agentic AI perspective: Cost optimization",
+          "publisher": "Google Cloud",
+          "url": "https://docs.cloud.google.com/architecture/framework/perspectives/agentic-ai/cost-optimization",
+          "publishedAt": "2026-12-21",
+          "accessedAt": "2026-12-22",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "The dated framework changelog lists both guides as new on December 21. Each guide is marked reviewed on the same UTC date. The draft reports the recommendations and does not infer a new service capability or efficacy measurement.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "aws-fintech-encodes-model-discovered-linkage-rules-as-versioned-sql",
+      "slug": "aws-fintech-encodes-model-discovered-linkage-rules-as-versioned-sql",
+      "title": "Amazon FinTech separates AI rule discovery from recurring transaction reconciliation",
+      "summary": "An engineering report describes using models for document interpretation and rule discovery, then applying expert-reviewed rules through SQL for repeatable audit-packet linkage.",
+      "topic": "Deterministic execution for AI-assisted workflows",
+      "category": "Enterprise AI",
+      "signal": "Important",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-12-21",
+      "updatedAt": "2026-12-22",
+      "author": "Dugi Selmanaj",
+      "visual": "governance",
+      "scenario": "A finance engineering team uses sample records to propose document-linkage criteria, validates the criteria with domain specialists and compares subsequent batch results with source evidence.",
+      "facts": [
+        {
+          "text": "An Amazon FinTech engineering article published December 21 describes a document workflow using Bedrock models and Amazon Textract for classification and extraction.",
+          "sourceIds": [
+            "report"
+          ],
+          "verifiedAt": "2026-12-22"
+        },
+        {
+          "text": "The authors describe using an AI model with sample audit packets to identify candidate linkage rules, having specialists validate the rules, and encoding the resulting logic in versioned Redshift SQL.",
+          "sourceIds": [
+            "report"
+          ],
+          "verifiedAt": "2026-12-22"
+        },
+        {
+          "text": "The authors report that the production workflow ran across several processing cycles and that its SQL linked more than 12,000 documents across eight types in about six minutes for a year's data.",
+          "sourceIds": [
+            "report"
+          ],
+          "verifiedAt": "2026-12-22"
+        },
+        {
+          "text": "The article distinguishes ongoing model-assisted ingestion from deterministic reconciliation and describes exception review when documents or fields fail the rules.",
+          "sourceIds": [
+            "report"
+          ],
+          "verifiedAt": "2026-12-22"
+        }
+      ],
+      "changed": "The report documents an implemented pattern where a model helps design a rule that ordinary software can apply repeatedly, while people review changes and exceptions.",
+      "whyItMatters": "A repeated business decision can be more inspectable when it is implemented as a versioned rule with explicit inputs. The language model can remain useful for interpreting documents whose layout or vocabulary varies.",
+      "technicalImpact": "Separate extraction accuracy from reconciliation correctness. Validate each candidate rule on representative cases, persist its version and test how missing or changed fields produce exceptions.",
+      "businessImpact": "Organizations considering AI for recurring reconciliation can compare the total cost and audit evidence of model-assisted discovery with continuous model judgment.",
+      "outlook": "Conditional outlook: if similar patterns work across more stable business rules, teams may increasingly use models to propose automation that conventional systems execute under review.",
+      "uncertainties": [
+        "The reported timings are specific to the authors' workflow and warehouse configuration.",
+        "Deterministic linkage can still be wrong if an extracted field or approved rule is incorrect.",
+        "The case report does not establish equivalent results for other document sets or guarantee audit compliance."
+      ],
+      "analysis": "Identify which decision changes from transaction to transaction. A stable decision can often be encoded and then tested, leaving the model to handle the variable input.",
+      "sources": [
+        {
+          "id": "report",
+          "title": "Encoding AI-discovered document linkage rules with Amazon Bedrock and Amazon Redshift",
+          "publisher": "AWS Machine Learning Blog",
+          "url": "https://aws.amazon.com/blogs/machine-learning/encoding-ai-discovered-document-linkage-rules-with-amazon-bedrock-and-amazon-redshift/",
+          "publishedAt": "2026-12-21",
+          "accessedAt": "2026-12-22",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "The dated article is written by Amazon FinTech engineers describing their own implementation. The reported timing covers SQL linkage and does not include document ingestion, independent validation or human review.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    }
+  ]
+}

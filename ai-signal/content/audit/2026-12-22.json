@@ -1,0 +1,76 @@
+{
+  "run_date": "2026-12-22",
+  "research_window": {
+    "start": "2026-11-24T09:40:32Z",
+    "end": "2026-12-22T09:58:40Z"
+  },
+  "status": "awaiting_editorial_approval",
+  "checked_primary_sources": [
+    "https://openai.com/index/voyager/",
+    "https://deploymentsafety.openai.com/gpt-ada/",
+    "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-voyager-program-gpt-ada-amazon-bedrock/",
+    "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+    "https://docs.cloud.google.com/architecture/framework/whats-new",
+    "https://docs.cloud.google.com/architecture/framework/perspectives/agentic-ai/reliability",
+    "https://docs.cloud.google.com/architecture/framework/perspectives/agentic-ai/cost-optimization",
+    "https://aws.amazon.com/blogs/machine-learning/encoding-ai-discovered-document-linkage-rules-with-amazon-bedrock-and-amazon-redshift/",
+    "https://openai.com/news/research/?display=list",
+    "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+    "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+    "https://www.anthropic.com/news/announcements",
+    "https://cloud.google.com/blog/topics/ai-infrastructure/whats-new-in-ai-infrastructure-this-month?e=0&hl=en",
+    "https://techcommunity.microsoft.com/blog/microsoft-security-blog/your-container-isnt-a-cage-securing-ai-agents-on-kubernetes/4583709"
+  ],
+  "accepted": [
+    {
+      "story_id": "openai-voyager-gpt-ada-enters-gated-cloud-preview",
+      "source_publication_date": "2026-12-21",
+      "action": "new_draft",
+      "reason": "A newly announced cloud delivery path has explicit access and workload limitations."
+    },
+    {
+      "story_id": "liquid-ai-releases-edge-speculative-drafters-for-quantized-lfm3",
+      "source_publication_date": "2026-12-21",
+      "action": "new_draft",
+      "reason": "The released drafters and documented device measurements support a concrete local inference evaluation."
+    },
+    {
+      "story_id": "google-well-architected-adds-agent-reliability-and-cost-pillars",
+      "source_publication_date": "2026-12-21",
+      "action": "new_draft",
+      "reason": "A newly dated framework addition establishes agent-specific architecture recommendations."
+    },
+    {
+      "story_id": "aws-fintech-encodes-model-discovered-linkage-rules-as-versioned-sql",
+      "source_publication_date": "2026-12-21",
+      "action": "new_draft",
+      "reason": "A first-party implementation report documents the division of model judgment and repeatable SQL execution."
+    },
+    {
+      "story_id": "anthropic-announces-pretraining-research-restrictions-for-next-opus",
+      "source_publication_date": "2026-12-21",
+      "action": "updated_draft",
+      "reason": "The December 21 launch implements the previously announced restriction and clarifies the Opus and Sonnet differences and API migration behavior. Revised the existing Edition 56 story under its original ID."
+    }
+  ],
+  "rejected": [
+    {
+      "candidate": "Google Cloud December AI infrastructure roundup",
+      "source_publication_date": "2026-12-21",
+      "reason": "The article compiles earlier announcements and vendor measurements. The individually dated Well-Architected change provides distinct technical material for this update."
+    },
+    {
+      "candidate": "Microsoft Kubernetes agent security scenario",
+      "source_publication_date": "2026-12-21",
+      "reason": "The source was readable through web research, but a direct HTTP check returned 403. The blog labels the scenario illustrative and does not report a new measured production incident, control release or original experimental result."
+    }
+  ],
+  "emerging_trends_detected": 2,
+  "notes": "Focused follow-up after the December 21 audit closed at 07:28:08 UTC. OpenAI's restricted preview and Anthropic's release-specific safeguards offer independent evidence of access and capability boundaries becoming model deployment considerations. Google Cloud's framework and the separate Amazon FinTech implementation document explicit deterministic execution controls for agentic or AI-assisted workflows. These comparisons do not establish market-wide adoption or effectiveness. Edition 58 queues four new drafts and Edition 56 receives one materially revised draft. Live Edition 45, Signal Map and publication cursor remain unchanged pending human approval.",
+  "publication": {
+    "pull_request": null,
+    "commit": null,
+    "live_edition_changed": false,
+    "verified_url": null
+  }
+}

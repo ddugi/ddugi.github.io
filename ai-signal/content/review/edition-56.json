@@ -7,12 +7,12 @@
     "preparedAt": "2026-12-20",
     "publicationDate": null,
     "editor": "Dugi Selmanaj",
-    "note": "December 20 follow-up research pass. Five drafts for human review."
+    "note": "December 20 research pass. Five drafts for human review; the Anthropic research restrictions draft was updated December 22 following the model release."
   },
   "signalMapChanges": [],
   "weekly": {
     "title": "Evidence at the boundaries of agent systems",
-    "intro": "Cloudflare and Google add granular authorization controls. GitHub and Cloudflare introduce cryptographic discovery features. Anthropic announces new research limits. Prime Intellect pairs weights with agent training software. Google Cloud describes failures in an evaluation pipeline's load tests.",
+    "intro": "Cloudflare and Google add granular authorization controls. GitHub and Cloudflare introduce cryptographic discovery features. Anthropic releases Opus 5.6 with its previously announced research limits. Prime Intellect pairs weights with agent training software. Google Cloud describes failures in an evaluation pipeline's load tests.",
     "theme": "Identify the evidence, permission scope and operational dependencies behind autonomous work.",
     "watchNext": [
       "Can platform teams test permission boundaries consistently across shared infrastructure?",
@@ -212,50 +212,57 @@
     {
       "id": "anthropic-announces-pretraining-research-restrictions-for-next-opus",
       "slug": "anthropic-announces-pretraining-research-restrictions-for-next-opus",
-      "title": "Anthropic announces new limits on LLM pretraining research in its next Opus model",
-      "summary": "Anthropic describes planned visible restrictions with fallback to an earlier model and discloses targeted training changes intended to limit progress on LLM research tasks.",
+      "title": "Claude Opus 5.6 launches with the announced restrictions on LLM pretraining",
+      "summary": "The December 21 release implements a visible pretraining classifier in Opus 5.6, clarifies its distinction from Sonnet 5.6 and changes the thinking configuration for both models.",
       "topic": "Research access and model capability policy",
       "category": "Research",
       "signal": "Important",
       "status": "draft",
       "featured": false,
       "publishedAt": "2026-12-18",
-      "updatedAt": "2026-12-20",
+      "updatedAt": "2026-12-22",
       "author": "Dugi Selmanaj",
       "visual": "governance",
       "scenario": "A research team evaluating a new model identifies which parts of its LLM training workflow may need an alternative model or execution path.",
       "facts": [
         {
-          "text": "On December 18, Anthropic said its next Opus model would restrict assistance with LLM pretraining topics, including training data, tokenization, architectures, optimization and scaling.",
+          "text": "On December 18, Anthropic announced its intention to restrict assistance with LLM pretraining in its next Opus model and said it had made targeted training changes to moderate gains in AI research capabilities.",
           "sourceIds": [
             "policy"
           ],
-          "verifiedAt": "2026-12-20"
+          "verifiedAt": "2026-12-22"
         },
         {
-          "text": "The company says blocked work will visibly fall back to an older model in its apps, with an opt-in fallback for API customers.",
+          "text": "Anthropic launched Opus 5.6 and Sonnet 5.6 on December 21. It says the Opus pretraining classifier will redirect affected requests to Opus 5.5 with a notice in its apps, and API developers can enable fallback.",
           "sourceIds": [
-            "policy"
+            "launch"
           ],
-          "verifiedAt": "2026-12-20"
+          "verifiedAt": "2026-12-22"
         },
         {
-          "text": "Anthropic says it has also made training changes since Fable 5.2 intended to moderate gains in particular AI research capabilities. It states its internal research models do not have these limits.",
+          "text": "Anthropic says Sonnet 5.6 lacks that specific pretraining classifier. Both models have targeted training changes that aim to limit capability gains in areas including LLM pretraining, model architecture research and kernel development.",
           "sourceIds": [
-            "policy"
+            "launch"
           ],
-          "verifiedAt": "2026-12-20"
+          "verifiedAt": "2026-12-22"
+        },
+        {
+          "text": "The launch lists availability through Claude Platform and cloud providers. Both models have adaptive thinking enabled by design; the release notes say requests that disable thinking now return an error.",
+          "sourceIds": [
+            "launch"
+          ],
+          "verifiedAt": "2026-12-22"
         }
       ],
-      "changed": "The announcement distinguishes a restriction that will apply to requests in a future release from capability changes the company says are already incorporated into its public model training.",
+      "changed": "The previous proposal has become a release-specific policy with a named fallback, a distinct classifier for Opus and an API configuration change. The two versions have different restriction mechanisms.",
       "whyItMatters": "A team that depends on a model for AI research needs to evaluate which workflows will still be supported as it changes versions. A model version can alter both capability and access policy.",
-      "technicalImpact": "Track model-specific behavior with representative research tasks. Record fallback events and confirm the output can be interpreted in the context of the model that produced it.",
+      "technicalImpact": "Test representative workflows against the exact model and API configuration. Record the model that produces a result, account for fallback events and update clients that previously disabled thinking.",
       "businessImpact": "Research organizations may need to reassess provider dependency and maintain reproducible workflows that can be evaluated across model and policy changes.",
       "outlook": "Conditional outlook: if other model providers adopt similar restrictions, availability of research assistance may diverge more sharply between public services and internal lab environments.",
       "uncertainties": [
-        "The next Opus model's restrictions are announced plans. Their effectiveness and false-positive rates are not yet established.",
-        "Anthropic's training and safety claims rely on its own evidence.",
-        "The restrictions may affect legitimate research and adjacent engineering. The full operational consequences depend on the released implementation."
+        "The classifier has shipped according to Anthropic, but independent estimates of false positives and effectiveness are still limited.",
+        "Anthropic’s reported training and safety outcomes rely on its own evidence.",
+        "Research restrictions and reasoning defaults can affect legitimate tasks, latency and resource use; the practical extent depends on the workload."
       ],
       "analysis": "Model selection increasingly includes the policy under which the model operates. For research workflows, preserve the identity of the model and the conditions that shaped each result.",
       "sources": [
@@ -265,11 +272,20 @@
           "publisher": "Anthropic",
           "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
           "publishedAt": "2026-12-18",
-          "accessedAt": "2026-12-20",
+          "accessedAt": "2026-12-22",
+          "kind": "primary"
+        },
+        {
+          "id": "launch",
+          "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+          "publisher": "Anthropic",
+          "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+          "publishedAt": "2026-12-21",
+          "accessedAt": "2026-12-22",
           "kind": "primary"
         }
       ],
-      "sourceNote": "Anthropic's Responsible Scaling Officer describes future request restrictions and earlier training changes. The article establishes the announcement and the company's stated rationale, rather than independently demonstrating effectiveness.",
+      "sourceNote": "The December 18 safeguards post establishes the original plan. Anthropic’s announcements index dates the model launch and implementation details to December 21. The release describes manufacturer-reported behavior, which AI Signal has not independently tested.",
       "review": {
         "status": "pending",
         "factCheck": false,
@@ -278,7 +294,7 @@
         "copyCheck": false,
         "reviewer": "",
         "reviewedAt": null,
-        "notes": "Primary sources checked. Human editorial approval pending."
+        "notes": "Updated December 22 to include the released implementation. Primary sources rechecked; human editorial approval pending."
       }
     },
     {
