@@ -1,0 +1,315 @@
+{
+  "schemaVersion": 1,
+  "edition": {
+    "id": "edition-59",
+    "title": "Controls at execution time, data at training time",
+    "status": "editorial-review",
+    "preparedAt": "2026-12-23",
+    "publicationDate": null,
+    "editor": "Dugi Selmanaj",
+    "note": "December 23 research pass. Four drafts for human editorial review."
+  },
+  "signalMapChanges": [],
+  "weekly": {
+    "title": "Controls at execution time, data at training time",
+    "intro": "METR publishes an embedded assessment of agent oversight. Google describes a hybrid action monitor. LeRobot streams robot training data, and NVIDIA releases a model with configurable recurrent compute.",
+    "theme": "Look at where the workload executes and which controls, data and resources it depends on.",
+    "watchNext": [
+      "Which agent control gaps are retested after remediation?",
+      "How do action monitors perform outside the provider's initial rollout?",
+      "How does episode streaming affect training reproducibility at larger dataset sizes?",
+      "How does configurable recurrent compute behave under realistic serving concurrency?"
+    ],
+    "closing": "Measure the operating conditions of the system as well as the model output."
+  },
+  "stories": [
+    {
+      "id": "metr-tests-the-boundaries-of-anthropics-internal-agent-controls",
+      "slug": "metr-tests-the-boundaries-of-anthropics-internal-agent-controls",
+      "title": "METR's embedded audit tests what agent monitoring can miss",
+      "summary": "Independent researchers examined Anthropic's internal oversight and identified gaps in the controls surrounding deployed research agents.",
+      "topic": "Agent assurance",
+      "category": "Security & Governance",
+      "signal": "Important",
+      "status": "draft",
+      "featured": true,
+      "publishedAt": "2026-12-22",
+      "updatedAt": "2026-12-23",
+      "author": "Dugi Selmanaj",
+      "visual": "security",
+      "scenario": "A security assurance team tests a research agent platform using controlled scenarios and evaluates whether independent containment and audit controls remain effective if a monitoring layer fails.",
+      "facts": [
+        {
+          "text": "METR published its assessment on December 22. Two researchers worked inside Anthropic from October 8 to December 11, with access to internal records and a live monitoring pipeline used for controlled test injections.",
+          "sourceIds": [
+            "assessment"
+          ],
+          "verifiedAt": "2026-12-23"
+        },
+        {
+          "text": "The assessment reports weaknesses in pre-execution and retrospective monitoring. Its researchers judged that carefully executed attempts to establish unmonitored agent deployments could plausibly have escaped the principal retrospective monitor during the assessment period.",
+          "sourceIds": [
+            "assessment"
+          ],
+          "verifiedAt": "2026-12-23"
+        },
+        {
+          "text": "METR states that its tests did not establish whether an agent could successfully complete the entire hypothetical chain. Anthropic implemented some mitigations during the assessment period.",
+          "sourceIds": [
+            "assessment"
+          ],
+          "verifiedAt": "2026-12-23"
+        }
+      ],
+      "changed": "An external evaluation examined operating controls with access to internal evidence and monitoring infrastructure. It provides concrete findings about the deployment environment alongside model evaluations.",
+      "whyItMatters": "An agent that can reach sensitive systems creates an assurance problem for the platform itself. An independent test needs to examine the permissions, execution boundaries and audit trail that surround its actions.",
+      "technicalImpact": "Test that sensitive workloads have enforced identity and execution boundaries, that monitoring records remain protected, and that alerts lead to a usable incident response process. Include controlled negative tests of the complete workflow.",
+      "businessImpact": "Assurance claims need a stated assessment date, scope, remediation owner and plan for retesting. Purchasers should ask which controls were independently examined and what evidence exists after fixes.",
+      "outlook": "Conditional outlook: if embedded assessments become repeatable across providers, buyers may gain a clearer basis for assessing AI control architectures and tracking remediation.",
+      "uncertainties": [
+        "The findings describe a specific internal environment during a bounded period. They cannot establish its present security posture.",
+        "METR scoped its work to four of five proposed questions and did not comprehensively test every security layer.",
+        "The report evaluates hypothetical capability under a threat model. It does not establish malicious intent or successful end-to-end sabotage."
+      ],
+      "analysis": "Audit the agent's environment with the same scrutiny as the model. The useful question is how the surrounding controls behave when an expected safeguard fails.",
+      "sources": [
+        {
+          "id": "assessment",
+          "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems",
+          "publisher": "METR",
+          "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+          "publishedAt": "2026-12-22",
+          "accessedAt": "2026-12-23",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "METR is the primary investigator of the assessment. Its executive summary and conclusion distinguish testing, conditional judgments and observed incidents; the dated limitations and partial mitigations are retained here.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "google-deepmind-adds-execution-time-security-oversight-to-agents",
+      "slug": "google-deepmind-adds-execution-time-security-oversight-to-agents",
+      "title": "Google adds a security decision point before agent actions execute",
+      "summary": "DeepMind describes a hybrid runtime monitor that combines fixed checks, context tracking and selective model judgment.",
+      "topic": "Agent runtime security",
+      "category": "Agents",
+      "signal": "Important",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-12-21",
+      "updatedAt": "2026-12-23",
+      "author": "Dugi Selmanaj",
+      "visual": "agents",
+      "scenario": "A coding agent proposes a tool action. A runtime layer checks the destination, context and risk before the platform permits execution or asks the operator for approval.",
+      "facts": [
+        {
+          "text": "Google DeepMind announced its security oversight agent and an accompanying technical paper on December 21.",
+          "sourceIds": [
+            "oversight"
+          ],
+          "verifiedAt": "2026-12-23"
+        },
+        {
+          "text": "The design combines checks implemented in code, selective AI judgment, security tools and session-level tracking of data origins. Actions can proceed, be stopped or require approval.",
+          "sourceIds": [
+            "oversight"
+          ],
+          "verifiedAt": "2026-12-23"
+        },
+        {
+          "text": "Google reports internal deployment and an initial external rollout covering selected actions in Antigravity Auto mode and Gemini app code execution. It reports reduced prompt-injection success in its evaluations.",
+          "sourceIds": [
+            "oversight"
+          ],
+          "verifiedAt": "2026-12-23"
+        }
+      ],
+      "changed": "The oversight decision sits on the path from an agent's proposed action to execution. A bounded reasoning component supplements ordinary security rules when an action needs contextual interpretation.",
+      "whyItMatters": "A provider can improve the model and still face malicious content at runtime. A control on the action path allows an operator to inspect what the agent is attempting using the evidence relevant to that execution.",
+      "technicalImpact": "Define which actions need unconditional enforcement, what information contextual checks may access, and which actions require approval. Evaluate false negatives, user interruptions, response latency and coverage on realistic multi-step tasks.",
+      "businessImpact": "Reducing unnecessary prompts can make oversight less burdensome. Teams still need to account for the added execution dependency, support burden and incident handling before relying on it.",
+      "outlook": "Conditional outlook: if these hybrid monitors demonstrate durable effectiveness across workloads, agent platforms may offer more configurable runtime controls with product-specific coverage.",
+      "uncertainties": [
+        "Google's results depend on its evaluation configurations and deployment mix. They cannot establish a universal prevention rate.",
+        "Risky actions routed outside a monitored execution path require independent control coverage.",
+        "The external rollout is initial and covers selected product actions. Scope and behaviour may differ across products."
+      ],
+      "analysis": "Treat execution-time monitoring as a layer with measurable coverage. The most useful evaluation starts with which actions it actually sees and what happens when its judgment is wrong.",
+      "sources": [
+        {
+          "id": "oversight",
+          "title": "Bringing real-time security oversight to AI agents",
+          "publisher": "Google DeepMind",
+          "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+          "publishedAt": "2026-12-21",
+          "accessedAt": "2026-12-23",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "Google DeepMind describes the implementation, tests and rollout status. Its comparative results are provider-reported and no independent effectiveness estimate is inferred.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "lerobot-streams-robot-training-data-by-episode",
+      "slug": "lerobot-streams-robot-training-data-by-episode",
+      "title": "LeRobot makes robot training a streaming data problem",
+      "summary": "A new loader fetches selected episode data remotely and prepares training samples within a bounded video buffer.",
+      "topic": "Robotics data pipelines",
+      "category": "Robotics",
+      "signal": "Interesting",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-12-22",
+      "updatedAt": "2026-12-23",
+      "author": "Dugi Selmanaj",
+      "visual": "governance",
+      "scenario": "A robotics team runs a policy training job over an immutable remote dataset and checks how fetching, video decoding and sample preparation affect accelerator utilization.",
+      "facts": [
+        {
+          "text": "On December 22, LeRobot's maintainers described an episode-oriented loader that reads selected dataset material remotely from Hugging Face repositories or Buckets.",
+          "sourceIds": [
+            "loader"
+          ],
+          "verifiedAt": "2026-12-23"
+        },
+        {
+          "text": "The loader divides episodes among training processes, holds compressed video in a limited memory pool and uses a video index to fetch relevant byte ranges. It uses repository version pinning or Bucket content hashes.",
+          "sourceIds": [
+            "loader"
+          ],
+          "verifiedAt": "2026-12-23"
+        },
+        {
+          "text": "The authors report an eight-hour training run on four H100 GPUs using a dataset containing roughly 10.7 TB of source data. The stated design target exceeds that tested dataset size.",
+          "sourceIds": [
+            "loader"
+          ],
+          "verifiedAt": "2026-12-23"
+        }
+      ],
+      "changed": "The training job can start from remotely stored episode data with an indexed reader and bounded buffering. Dataset movement and sample preparation become part of the training input pipeline.",
+      "whyItMatters": "A growing fleet collects observations faster than a team can conveniently stage full copies for each experiment. Streaming can reduce redundant staging, while making network access and sample order important parts of training reproducibility.",
+      "technicalImpact": "Measure sample delivery, decoding throughput, accelerator idle time, restart behavior and the effect of episode sampling on learning. Keep source versions fixed and size worker queues against observed bottlenecks.",
+      "businessImpact": "Remote datasets may reduce the need for a separate full local video copy per job. Network egress, storage requests and reliability can change the total cost, especially across compute regions.",
+      "outlook": "Conditional outlook: if episode streaming scales across longer training jobs and diverse datasets, robotics teams may be able to separate dataset storage capacity from the local footprint of each worker.",
+      "uncertainties": [
+        "The stated hundred-terabyte design objective is larger than the documented training dataset. Performance at that size remains an open question.",
+        "Episode-pool sampling differs from a uniform shuffle across the entire dataset. Effects on convergence are not yet established.",
+        "Network locality and decoding hardware can change the bottleneck and cost."
+      ],
+      "analysis": "The capacity of the data path matters as much as available accelerator hours. Evaluate both the training result and the work needed to deliver each sample.",
+      "sources": [
+        {
+          "id": "loader",
+          "title": "Streaming 100 TB+ Robot Datasets",
+          "publisher": "LeRobot",
+          "url": "https://huggingface.co/blog/lerobot/streaming-dataloader",
+          "publishedAt": "2026-12-22",
+          "accessedAt": "2026-12-23",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "The maintainers' technical article is the primary description. The documented run is distinguished from the design target; its throughput is not generalized.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "nvidia-dory2-scales-inference-compute-with-recurrent-layers",
+      "slug": "nvidia-dory2-scales-inference-compute-with-recurrent-layers",
+      "title": "NVIDIA Dory2.0 lets one checkpoint spend different amounts of compute",
+      "summary": "The 4B-parameter release supports configurable recurrent passes during inference, making internal compute a selectable deployment variable.",
+      "topic": "Elastic model inference",
+      "category": "Models",
+      "signal": "Interesting",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-12-22",
+      "updatedAt": "2026-12-23",
+      "author": "Dugi Selmanaj",
+      "visual": "models",
+      "scenario": "An inference engineer evaluates the same model with different loop counts and measures task success alongside response time, memory and serving cost.",
+      "facts": [
+        {
+          "text": "NVIDIA's model card dates the Dory2.0 4B BF16 release to December 22 and describes a hybrid recurrent architecture sharing a block of model layers.",
+          "sourceIds": [
+            "model"
+          ],
+          "verifiedAt": "2026-12-23"
+        },
+        {
+          "text": "The card describes selecting one to four recurrent passes at inference time while retaining the same checkpoint and parameter count.",
+          "sourceIds": [
+            "model"
+          ],
+          "verifiedAt": "2026-12-23"
+        },
+        {
+          "text": "NVIDIA reports improved reasoning results and fewer generated tokens with more passes in its evaluations. The model card identifies the OpenMDW 1.1 license and multiple checkpoint formats.",
+          "sourceIds": [
+            "model"
+          ],
+          "verifiedAt": "2026-12-23"
+        }
+      ],
+      "changed": "Serving software can configure the amount of recurrent computation within one model. This creates a separate tuning variable alongside generated output length and model selection.",
+      "whyItMatters": "A parameter count alone says little about the actual computation of a request. Configurable execution depth invites a more useful comparison of accuracy, latency and resource consumption on the workload being served.",
+      "technicalImpact": "Benchmark each supported loop setting against the same prompts, quality criteria, concurrency and hardware. Measure time to first token, completed-task latency and resource consumption including any additional recurrent operations.",
+      "businessImpact": "A shared checkpoint could simplify managing model variants, if the deployment stack supports variable compute and the quality-cost trade-off proves useful on production tasks.",
+      "outlook": "Conditional outlook: if configurable recurrent models deliver predictable cost and quality under real serving loads, inference routing may increasingly select execution settings within a model as well as among models.",
+      "uncertainties": [
+        "The model card's benchmark results come from NVIDIA. Independent reproduction on representative workloads is needed.",
+        "More passes increase work per generated token, so shorter replies need not yield lower latency or cost.",
+        "Runtime backend support, license terms and accuracy outside the evaluated tasks affect suitability."
+      ],
+      "analysis": "Compare completed tasks at a given cost and latency budget. The selectable loop count is interesting because it makes that trade-off part of serving configuration.",
+      "sources": [
+        {
+          "id": "model",
+          "title": "NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+          "publisher": "NVIDIA",
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+          "publishedAt": "2026-12-22",
+          "accessedAt": "2026-12-23",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "NVIDIA's dated model card establishes the release and architectural claims. Benchmark observations are attributed to NVIDIA and kept qualitative.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    }
+  ]
+}

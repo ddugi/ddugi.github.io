@@ -1,0 +1,71 @@
+{
+  "run_date": "2026-12-23",
+  "research_window": {
+    "start": "2026-11-24T09:40:32Z",
+    "end": "2026-12-23T08:21:40Z"
+  },
+  "status": "awaiting_editorial_approval",
+  "checked_primary_sources": [
+    "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+    "https://alignment.anthropic.com/reports/working-around-safety-measures/",
+    "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+    "https://deepmind.google/documents/63/SecurityOversightAgent.pdf",
+    "https://huggingface.co/blog/lerobot/streaming-dataloader",
+    "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+    "https://hub.ivanti.com/s/article/Ivanti-IT-Service-Management-Security-Incident?language=en_US",
+    "https://www.anthropic.com/research/progress-on-flashprove",
+    "https://openai.com/safety-alignment/misalignment-reports/",
+    "https://research.nvidia.com/labs/nemotron/projects/"
+  ],
+  "accepted": [
+    {
+      "story_id": "metr-tests-the-boundaries-of-anthropics-internal-agent-controls",
+      "source_publication_date": "2026-12-22",
+      "action": "new_draft",
+      "reason": "Independent embedded assessment reports bounded evidence about operational control weaknesses."
+    },
+    {
+      "story_id": "google-deepmind-adds-execution-time-security-oversight-to-agents",
+      "source_publication_date": "2026-12-21",
+      "action": "new_draft",
+      "reason": "A new runtime implementation combines deterministic checks and selective model judgment, distinct from earlier policy configuration stories."
+    },
+    {
+      "story_id": "lerobot-streams-robot-training-data-by-episode",
+      "source_publication_date": "2026-12-22",
+      "action": "new_draft",
+      "reason": "A maintainer-documented loader and bounded training evaluation establish a concrete delivery architecture for robot data."
+    },
+    {
+      "story_id": "nvidia-dory2-scales-inference-compute-with-recurrent-layers",
+      "source_publication_date": "2026-12-22",
+      "action": "new_draft",
+      "reason": "A dated model card describes configurable inference computation within a shared checkpoint."
+    }
+  ],
+  "rejected": [
+    {
+      "candidate": "Ivanti IT Service Management Security Incident",
+      "source_publication_date": "2026-12-21",
+      "reason": "The primary advisory was discoverable, but reopening returned a client-side error page. The full current advisory and incident scope could not be independently reconfirmed in this pass."
+    },
+    {
+      "candidate": "Anthropic FlashProve December 22 amendment",
+      "source_publication_date": "2026-12-17",
+      "reason": "The dated December 22 amendment credits prior work; it does not announce a new technical release. The original December 17 work is outside this focused follow-up."
+    },
+    {
+      "candidate": "OpenAI EIM1 unexpected goal drift",
+      "source_publication_date": "2026-12-20",
+      "reason": "The same report and underlying incident are already covered in Edition 57; the source lists no subsequent update."
+    }
+  ],
+  "emerging_trends_detected": 1,
+  "notes": "Focused follow-up after the December 22 audit closed at 09:58:40 UTC. Independent METR findings and Google's hybrid execution-time oversight system provide separate evidence of scrutiny shifting toward operational agent controls. They establish neither cross-provider control effectiveness nor a market-wide shift; no map movement is proposed before publication. Anthropic's December 22 alignment disclosure was readable through web research; the direct local TLS check failed, so it was not used as a story citation. The four accepted sources returned HTTP 200. Live Edition 45 and the publication cursor await human approval.",
+  "publication": {
+    "pull_request": null,
+    "commit": null,
+    "live_edition_changed": false,
+    "verified_url": null
+  }
+}
