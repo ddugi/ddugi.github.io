@@ -1,0 +1,452 @@
+{
+  "schemaVersion": 1,
+  "edition": {
+    "id": "edition-60",
+    "title": "What runs where",
+    "status": "editorial-review",
+    "preparedAt": "2026-12-25",
+    "publicationDate": null,
+    "editor": "Dugi Selmanaj",
+    "note": "December 25 research pass. Five source-checked drafts for human editorial review."
+  },
+  "signalMapChanges": [],
+  "weekly": {
+    "title": "What runs where",
+    "intro": "Cloudflare separates the stages of multimodal serving. Z.ai makes a looped model downloadable. A decision service, a robotics study and a local OCR release explore where a smaller or more specialized component can help.",
+    "theme": "The interface between components shapes cost, latency and the mistakes a system makes.",
+    "watchNext": [
+      "Which traffic mixes benefit from independently scaled tokenization and encoding?",
+      "How do looped checkpoints serve long contexts under realistic concurrency?",
+      "Can decision models hold calibration when their inputs change?",
+      "Do planner handoff gains survive outside simulation?",
+      "How much correction does local OCR leave on unfamiliar documents?"
+    ],
+    "closing": "Measure the whole job under the conditions where you plan to use it."
+  },
+  "stories": [
+    {
+      "id": "cloudflare-separates-tokenization-and-vision-encoding-in-workers-ai",
+      "slug": "cloudflare-separates-tokenization-and-vision-encoding-in-workers-ai",
+      "title": "Cloudflare moves tokenization and image encoding into separate services",
+      "summary": "Workers AI splits multimodal inference into four stages and reports lower production tail latency for one DeepSeek deployment.",
+      "topic": "Multimodal inference serving",
+      "category": "Infrastructure",
+      "signal": "Important",
+      "status": "draft",
+      "featured": true,
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-25",
+      "author": "Dugi Selmanaj",
+      "visual": "infrastructure",
+      "scenario": "A serving team investigates slow image-heavy requests by measuring time spent in tokenization, image encoding, prompt processing and generation.",
+      "facts": [
+        {
+          "text": "On December 23, Cloudflare described separating CPU tokenization and GPU vision encoding from the prefill and decode stages on Workers AI. The first implementation served DeepSeek-V4.1-Flash-1214.",
+          "sourceIds": [
+            "workers"
+          ],
+          "verifiedAt": "2026-12-25"
+        },
+        {
+          "text": "Cloudflare says its router uses token and image metadata to look for cached prefixes before choosing a prefill worker. A suitable cache hit can avoid repeated image encoding.",
+          "sourceIds": [
+            "workers"
+          ],
+          "verifiedAt": "2026-12-25"
+        },
+        {
+          "text": "Cloudflare reports production p95 time to first token falling from 10.31 seconds to 4.96 seconds across its December 9–10 cutover windows. It says traffic mix and fleet size varied between those windows.",
+          "sourceIds": [
+            "workers"
+          ],
+          "verifiedAt": "2026-12-25"
+        },
+        {
+          "text": "In a separate million-token test, moving tokenization to two remote workers raised median time to first token from 1.01 to 1.43 seconds relative to local tokenization.",
+          "sourceIds": [
+            "workers"
+          ],
+          "verifiedAt": "2026-12-25"
+        }
+      ],
+      "changed": "Tokenization and vision encoding can scale separately from text generation. The router can decide which image work to skip before it allocates a prefill worker.",
+      "whyItMatters": "Multimodal requests can wait on CPUs or vision encoders while generation hardware has spare capacity. Once each stage has its own queue and timing, a team can see which capacity it needs to add.",
+      "technicalImpact": "Measure queue time, cache reuse, bytes transferred and end-to-end tail latency for cold and warm traffic. Include failure and retry behavior when cache state changes during a request.",
+      "businessImpact": "Independently scaling stages may improve capacity for image-heavy work. Extra encoder replicas, orchestration and transfers count toward the cost of each completed request.",
+      "outlook": "Conditional outlook: if the pattern holds across models and workload mixes, more serving stacks may expose preprocessing pools and cache-aware routing as configurable components.",
+      "uncertainties": [
+        "The production figures are an observational before-and-after comparison with a different fleet size and traffic mix.",
+        "The document replay used a warm cache and its comparison added dedicated encoder GPUs. Benefits may shrink for cold or text-only traffic.",
+        "A separately scaled stage adds network and serialization overhead, which was visible in the million-token test."
+      ],
+      "analysis": "Time to first token starts before the language model runs. Find the queue that dominates your workload and price the extra services before splitting the pipeline.",
+      "sources": [
+        {
+          "id": "workers",
+          "title": "Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation",
+          "publisher": "Cloudflare",
+          "url": "https://blog.cloudflare.com/tepd-disaggregation/",
+          "publishedAt": "2026-12-23",
+          "accessedAt": "2026-12-25",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "Cloudflare is the operator and experimenter. The article distinguishes the cutover observation, controlled workloads and planned expansion.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "zai-glm-5-4-publishes-looped-weights-with-serving-recipes",
+      "slug": "zai-glm-5-4-publishes-looped-weights-with-serving-recipes",
+      "title": "Z.ai's looped GLM-5.4 moves from hosted access to downloadable weights",
+      "summary": "Z.ai published the checkpoint and its license while vLLM documented the additional work involved in serving a decoder that repeats layers.",
+      "topic": "Looped model deployment",
+      "category": "Models",
+      "signal": "Important",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-25",
+      "author": "Dugi Selmanaj",
+      "visual": "models",
+      "scenario": "A platform team comparing hosted and self-hosted GLM-5.4 records the model revision, license, serving image, concurrency requirements and cost per completed task.",
+      "facts": [
+        {
+          "text": "Z.ai's GLM-5.4 weights repository records its initial public commit and a license revision on December 23.",
+          "sourceIds": [
+            "history"
+          ],
+          "verifiedAt": "2026-12-25"
+        },
+        {
+          "text": "vLLM's December 23 technical write-up describes a decoder that executes a shared 28-layer block twice. The second pass reuses weights while adding inference work.",
+          "sourceIds": [
+            "serving"
+          ],
+          "verifiedAt": "2026-12-25"
+        },
+        {
+          "text": "vLLM published deployment guidance for the checkpoint, including a model-specific container and separate hardware configurations.",
+          "sourceIds": [
+            "serving"
+          ],
+          "verifiedAt": "2026-12-25"
+        },
+        {
+          "text": "The published GLM-5.4 license requires a Z.ai security review before commercial use for licensees meeting its model-as-a-service and group revenue conditions.",
+          "sourceIds": [
+            "license",
+            "history"
+          ],
+          "verifiedAt": "2026-12-25"
+        }
+      ],
+      "changed": "Operators can evaluate the published checkpoint on their own serving stack. Deployment now includes a specific hardware and software path and terms that vary with the type and scale of commercial use.",
+      "whyItMatters": "Reusing layers separates the weight footprint from the computation performed on each token. Capacity estimates based on parameter count alone can miss latency and cache pressure.",
+      "technicalImpact": "Pin the checkpoint and serving image. Compare memory, time to first token, generation latency and throughput across prompt lengths and concurrency levels, including the long contexts your application actually uses.",
+      "businessImpact": "Downloadable weights expand deployment options. The hardware budget, engineering effort and applicable license terms can still determine whether self-hosting is viable.",
+      "outlook": "Conditional outlook: if more providers ship looped checkpoints, engine support and workload-level measurements may become more useful than model size for comparing deployment options.",
+      "uncertainties": [
+        "The vLLM results depend on its tested kernels, hardware and inputs. They do not establish the same performance on a different deployment.",
+        "Published support does not establish practical concurrency at maximum context across all hardware configurations.",
+        "The repository license was revised on release day. Readers should check the terms attached to the revision they are evaluating."
+      ],
+      "analysis": "Layer reuse is showing up at two very different scales in GLM-5.4 and NVIDIA's Dory2.0. For a serving team, the useful comparison is completed work per unit of compute under real traffic.",
+      "sources": [
+        {
+          "id": "serving",
+          "title": "GLM-5.4 on vLLM: Day-0 Support for Large Looped Model",
+          "publisher": "vLLM",
+          "url": "https://vllm.ai/blog/2026-12-23-glm54-day0",
+          "publishedAt": "2026-12-23",
+          "accessedAt": "2026-12-25",
+          "kind": "primary"
+        },
+        {
+          "id": "history",
+          "title": "Commit history · zai-org/GLM-5.4 at main",
+          "publisher": "Z.ai",
+          "url": "https://huggingface.co/zai-org/GLM-5.4/commits/main",
+          "publishedAt": "2026-12-23",
+          "accessedAt": "2026-12-25",
+          "kind": "primary"
+        },
+        {
+          "id": "license",
+          "title": "GLM-5.4 License",
+          "publisher": "Z.ai",
+          "url": "https://huggingface.co/zai-org/GLM-5.4/blob/main/LICENSE",
+          "publishedAt": "2026-12-23",
+          "accessedAt": "2026-12-25",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "The checkpoint and license dates come from Z.ai's commit history. The serving details come from the vLLM implementers. Provider capability comparisons are outside the scope of this draft.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "mobius-one-returns-typed-decisions-for-multimodal-inputs",
+      "slug": "mobius-one-returns-typed-decisions-for-multimodal-inputs",
+      "title": "MOBIUS-1 puts typed decisions on a separate model interface",
+      "summary": "Semantic Router's December 24 update documents a public model that returns structured decisions about text, images, video and PDFs.",
+      "topic": "Decision models for routing",
+      "category": "Agents",
+      "signal": "Interesting",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-12-24",
+      "updatedAt": "2026-12-25",
+      "author": "Dugi Selmanaj",
+      "visual": "agents",
+      "scenario": "An intake service asks several classification questions about an uploaded document and routes low-confidence cases to human review.",
+      "facts": [
+        {
+          "text": "The December 24 System Duo changelog names MOBIUS-1 as its public decision model and adds PDF input and new question types.",
+          "sourceIds": [
+            "api"
+          ],
+          "verifiedAt": "2026-12-25"
+        },
+        {
+          "text": "The model card describes a core that answers choice, binary and scoring questions without generating free-form text. Extensions including extraction and span marking use a second pass.",
+          "sourceIds": [
+            "model"
+          ],
+          "verifiedAt": "2026-12-25"
+        },
+        {
+          "text": "The model card lists downloadable weights under Apache 2.0. The hosted API documentation says it logs requests and responses including submitted media.",
+          "sourceIds": [
+            "model",
+            "api"
+          ],
+          "verifiedAt": "2026-12-25"
+        }
+      ],
+      "changed": "The project exposes classification and extraction through a typed interface. Applications can ask multiple questions about one input and consume the returned fields directly.",
+      "whyItMatters": "Routing and document triage need predictable fields and independently chosen thresholds. A dedicated decision model makes those boundaries easier to inspect and measure.",
+      "technicalImpact": "Validate calibration by input type, test abstention and downstream consequences, and measure latency for core and extension questions separately. Compare the full pipeline with a smaller classifier or a schema-constrained generator.",
+      "businessImpact": "A shared decision service could reduce duplicated document processing. Hosted data-use terms and the resources required for self-hosting affect where it can be used.",
+      "outlook": "Conditional outlook: if dedicated models handle mixed-media decisions reliably, more teams may reserve general-purpose generation for workflows that need open-ended output.",
+      "uncertainties": [
+        "Reported calibration reflects the team's evaluation, and can move under domain or language shift.",
+        "Extensions add work beyond the core read. Larger media and mixed request sizes can change serving costs.",
+        "A confidence value supplies evidence for a routing rule. It cannot establish that the rule is appropriate for a consequential decision."
+      ],
+      "analysis": "Typed output makes a decision easier to inspect. Set an abstention policy and validate it against the mistakes your application can tolerate.",
+      "sources": [
+        {
+          "id": "api",
+          "title": "System Duo API reference",
+          "publisher": "vLLM Semantic Router",
+          "url": "https://app.vllm-sr.ai/docs",
+          "publishedAt": "2026-12-24",
+          "accessedAt": "2026-12-25",
+          "kind": "primary"
+        },
+        {
+          "id": "model",
+          "title": "MOBIUS 1.0: Open Foundation Decision Models",
+          "publisher": "Semantic Router Labs",
+          "url": "https://huggingface.co/vllm-sr/mobius-1",
+          "publishedAt": "2026-12-24",
+          "accessedAt": "2026-12-25",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "The December 24 date refers to the public change documented in the maintainers' API changelog. The linked model card supplies the architecture and licensing details.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "robot-action-policies-trained-on-their-planners-own-outputs",
+      "slug": "robot-action-policies-trained-on-their-planners-own-outputs",
+      "title": "Robot action policies can benefit from training on their planner's own messages",
+      "summary": "A December 24 study walkthrough shows how simulated robots respond to accurate, missing and imperfect planner context.",
+      "topic": "Planner-to-controller interface",
+      "category": "Robotics",
+      "signal": "Interesting",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-12-24",
+      "updatedAt": "2026-12-25",
+      "author": "Dugi Selmanaj",
+      "visual": "governance",
+      "scenario": "A robotics team tests a controller using both annotated instructions and messages generated by the planner it will run with.",
+      "facts": [
+        {
+          "text": "The authors published an experimental walkthrough on December 24. The associated preprint was submitted to arXiv on December 14.",
+          "sourceIds": [
+            "walkthrough",
+            "preprint"
+          ],
+          "verifiedAt": "2026-12-25"
+        },
+        {
+          "text": "The walkthrough reports controlled simulation experiments comparing types of context passed to vision-language-action models, including prior observations and target offsets.",
+          "sourceIds": [
+            "walkthrough"
+          ],
+          "verifiedAt": "2026-12-25"
+        },
+        {
+          "text": "On the seven RoboMME tasks in the full-context comparison, both tested controllers gained when trained on the same planner's generated messages instead of reference messages. On RoboCasa365 the authors report no clear gain over instruction-only control for the corresponding full-context setup.",
+          "sourceIds": [
+            "walkthrough"
+          ],
+          "verifiedAt": "2026-12-25"
+        }
+      ],
+      "changed": "The study separates the content of a planner message from the mismatch between training messages and the ones a controller sees at run time.",
+      "whyItMatters": "A controller can learn dependencies on signals its planner cannot supply reliably. Evaluating the interface with the real messages exposes errors that a test using perfect annotations can hide.",
+      "technicalImpact": "Evaluate the deployed planner and controller as a pair. Include missing updates, incorrect subgoals and repeated plan errors, and test whether the controller can recover safely.",
+      "businessImpact": "Training and validation for the handoff add work. A measurable interface can help teams identify whether to improve planning, control or recovery.",
+      "outlook": "Conditional outlook: if these gains replicate on physical robots, teams may include live planner output and failure recovery in their standard policy training evaluations.",
+      "uncertainties": [
+        "The experiments are in simulation and most comparisons use a single training seed.",
+        "The full-context comparison covers two controllers and seven RoboMME tasks. A second benchmark shows why those gains should not be generalized.",
+        "Training on one planner's mistakes may make the controller depend on that planner's particular behavior."
+      ],
+      "analysis": "Treat planner messages as a deployment dependency. A successful handoff includes what the robot should do when the message is missing or wrong.",
+      "sources": [
+        {
+          "id": "walkthrough",
+          "title": "What Should a Planner Tell an Action Model?",
+          "publisher": "Shuai Liu and coauthors",
+          "url": "https://huggingface.co/blog/Choiszt/context-for-vla",
+          "publishedAt": "2026-12-24",
+          "accessedAt": "2026-12-25",
+          "kind": "primary"
+        },
+        {
+          "id": "preprint",
+          "title": "What Should a Planner Tell an Action Model? An Empirical Study of Context Conditioning in Vision-Language-Action Models",
+          "publisher": "Shuai Liu and coauthors",
+          "url": "https://arxiv.org/abs/2612.23105",
+          "publishedAt": "2026-12-14",
+          "accessedAt": "2026-12-25",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "The story date is the authors' new public walkthrough. The arXiv record supplies the earlier submission date, and the reported effects are specific to the authors' simulation experiments.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "pulse-releases-caspian-ocr-mini-for-offline-cpu-document-processing",
+      "slug": "pulse-releases-caspian-ocr-mini-for-offline-cpu-document-processing",
+      "title": "Caspian OCR Mini brings offline document recognition to CPUs",
+      "summary": "Pulse releases a compact CPU OCR package with word coordinates and confidence, with separate terms for the SDK and model assets.",
+      "topic": "Local document processing",
+      "category": "Enterprise AI",
+      "signal": "Interesting",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-25",
+      "author": "Dugi Selmanaj",
+      "visual": "enterprise",
+      "scenario": "A document-processing team evaluates offline OCR on scanned receipts and handwritten forms, including incorrect words, displaced bounding polygons and review time.",
+      "facts": [
+        {
+          "text": "Pulse's December 23 release pairs Caspian OCR Mini model 1.0.0 with SDK 1.0.3. The model card describes CPU inference after downloading model files and returns text, confidence and a polygon for each word.",
+          "sourceIds": [
+            "release",
+            "card"
+          ],
+          "verifiedAt": "2026-12-25"
+        },
+        {
+          "text": "The release lists Apache 2.0 for the SDK and separate Pulse Open-Weights Model License v1.2 terms for model assets.",
+          "sourceIds": [
+            "release",
+            "card"
+          ],
+          "verifiedAt": "2026-12-25"
+        },
+        {
+          "text": "Pulse reports its throughput and projected compute cost on a test of 16 receipts and 16 handwritten pages. Its accuracy benchmarks used SDK 1.0.1 with the same model files.",
+          "sourceIds": [
+            "release"
+          ],
+          "verifiedAt": "2026-12-25"
+        }
+      ],
+      "changed": "The package makes it possible to benchmark local multilingual OCR with word locations and confidence available to downstream code.",
+      "whyItMatters": "Offline OCR can keep document pixels within a controlled processing environment. Word locations and confidence can help reviewers find difficult characters and trace fields back to a scan.",
+      "technicalImpact": "Test actual document layouts and scripts, calibration on unseen documents, and field-level errors. Measure CPU throughput and full process memory under load.",
+      "businessImpact": "Local CPU execution offers a deployment option for documents that cannot leave a local boundary. Review effort and model-specific commercial terms still enter the operating decision.",
+      "outlook": "Conditional outlook: if locally deployed OCR maintains accuracy on the documents an organization handles, it could serve as a first pass before more expensive document analysis.",
+      "uncertainties": [
+        "The throughput and cost figures are vendor measurements and projections for a small input mix. Larger PDFs and different scan quality can materially change them.",
+        "The model card's calibration result is measured on its fitting examples, so confidence needs testing on unseen documents.",
+        "Download access and SDK licensing establish different rights from the model asset terms. Confirm the applicable terms for the intended use."
+      ],
+      "analysis": "Measure acceptable documents per hour, including human correction. A small download can make deployment easier without telling you how much review work it leaves behind.",
+      "sources": [
+        {
+          "id": "release",
+          "title": "Caspian OCR Mini · SDK 1.0.3",
+          "publisher": "Pulse Software Corp",
+          "url": "https://github.com/Pulse-Software-Corp/caspian-ocr-mini/releases/tag/v1.0.3",
+          "publishedAt": "2026-12-23",
+          "accessedAt": "2026-12-25",
+          "kind": "primary"
+        },
+        {
+          "id": "card",
+          "title": "Caspian OCR Mini",
+          "publisher": "Pulse Software Corp",
+          "url": "https://huggingface.co/pulse-ai/Caspian-OCR-Mini",
+          "publishedAt": "2026-12-23",
+          "accessedAt": "2026-12-25",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "The date comes from Pulse's tagged SDK and model release. The card and release notes distinguish validation data, benchmark SDK version, and license scopes.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    }
+  ]
+}

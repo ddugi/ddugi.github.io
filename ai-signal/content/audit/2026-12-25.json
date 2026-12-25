@@ -1,0 +1,71 @@
+{
+  "run_date": "2026-12-25",
+  "research_window": {
+    "start": "2026-11-24T09:40:32Z",
+    "end": "2026-12-25T12:38:46Z"
+  },
+  "status": "awaiting_editorial_approval",
+  "checked_primary_sources": [
+    "https://blog.cloudflare.com/tepd-disaggregation/",
+    "https://vllm.ai/blog/2026-12-23-glm54-day0",
+    "https://huggingface.co/zai-org/GLM-5.4/commits/main",
+    "https://huggingface.co/zai-org/GLM-5.4/blob/main/LICENSE",
+    "https://app.vllm-sr.ai/docs",
+    "https://huggingface.co/vllm-sr/mobius-1",
+    "https://huggingface.co/blog/Choiszt/context-for-vla",
+    "https://arxiv.org/abs/2612.23105",
+    "https://github.com/Pulse-Software-Corp/caspian-ocr-mini/releases/tag/v1.0.3",
+    "https://huggingface.co/pulse-ai/Caspian-OCR-Mini",
+    "https://recipes.vllm.ai/zai-org/GLM-5.4",
+    "https://huggingface.co/pulse-ai/Caspian-OCR-Mini/blob/main/LICENSE",
+    "https://www.pangram.com/research/model-card/pangram-4-2",
+    "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16"
+  ],
+  "accepted": [
+    {
+      "story_id": "cloudflare-separates-tokenization-and-vision-encoding-in-workers-ai",
+      "source_publication_date": "2026-12-23",
+      "action": "new_draft",
+      "reason": "First-party production and test results document a distinct multimodal serving architecture and its trade-offs."
+    },
+    {
+      "story_id": "zai-glm-5-4-publishes-looped-weights-with-serving-recipes",
+      "source_publication_date": "2026-12-23",
+      "action": "new_draft",
+      "reason": "A dated weight release and serving implementation establish a new self-hosted option with a different compute profile and explicit terms."
+    },
+    {
+      "story_id": "mobius-one-returns-typed-decisions-for-multimodal-inputs",
+      "source_publication_date": "2026-12-24",
+      "action": "new_draft",
+      "reason": "Provider changelog and model card establish a concrete multimodal decision interface and its limits."
+    },
+    {
+      "story_id": "robot-action-policies-trained-on-their-planners-own-outputs",
+      "source_publication_date": "2026-12-24",
+      "action": "new_draft",
+      "reason": "New author walkthrough details controlled comparisons and negative results from an earlier preprint."
+    },
+    {
+      "story_id": "pulse-releases-caspian-ocr-mini-for-offline-cpu-document-processing",
+      "source_publication_date": "2026-12-23",
+      "action": "new_draft",
+      "reason": "A dated runnable CPU release with benchmarks and separately specified asset terms supports a concrete deployment assessment."
+    }
+  ],
+  "rejected": [
+    {
+      "candidate": "Pangram 4.2 detector refresh",
+      "source_publication_date": "2026-12-23",
+      "reason": "The release preserves the existing output interface and mainly refreshes training data. The provider evaluation does not establish field reliability for consequential authorship decisions."
+    }
+  ],
+  "emerging_trends_detected": 1,
+  "notes": "Focused follow-up after the December 23 audit closed at 08:21:40 UTC. Z.ai's GLM-5.4 weights and the separate NVIDIA Dory2.0 release already drafted in Edition 59 give independent examples of layer reuse increasing inference depth without additional weights for each repeated pass. The designs differ in scale and loop configuration. This does not establish a general latency or cost advantage, and no Signal Map movement is proposed. The robotics walkthrough is dated December 24 and its preprint December 14. Live publication files and the publication cursor are awaiting human approval.",
+  "publication": {
+    "pull_request": null,
+    "commit": null,
+    "live_edition_changed": false,
+    "verified_url": null
+  }
+}
