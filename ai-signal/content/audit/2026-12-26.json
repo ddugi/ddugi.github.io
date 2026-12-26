@@ -2,7 +2,7 @@
   "run_date": "2026-12-26",
   "research_window": {
     "start": "2026-11-24T09:40:32Z",
-    "end": "2026-12-26T08:01:22Z"
+    "end": "2026-12-26T18:02:04Z"
   },
   "status": "awaiting_editorial_approval",
   "checked_primary_sources": [
@@ -19,7 +19,13 @@
     "https://huggingface.co/tencent/Hy4.1-flash",
     "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
     "https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2.5",
-    "https://arxiv.org/abs/2612.38897"
+    "https://arxiv.org/abs/2612.38897",
+    "https://www.nedo.go.jp/koubo/CD3_100447.html",
+    "https://sakana.ai/nedo-sawara/",
+    "https://www.nysenate.gov/legislation/bills/2025/A11560",
+    "https://www.nysenate.gov/newsroom/press-releases/2026/kristen-gonzalez/statement-senator-kristen-gonzalez-signing",
+    "https://cmu-l3.github.io/blog/2026/flashcua/",
+    "https://github.com/NVlabs/nanolize/blob/main/nano-code2video/harness/docs/RESULTS.md"
   ],
   "accepted": [
     {
@@ -45,6 +51,12 @@
       "source_publication_date": "2026-12-23",
       "action": "new_draft",
       "reason": "A dated system card and release note document a dedicated project authoring function and its API boundary."
+    },
+    {
+      "story_id": "nedo-selects-sakana-ai-to-test-agent-assisted-model-development",
+      "source_publication_date": "2026-12-25",
+      "action": "new_draft",
+      "reason": "NEDO names the project implementer and fiscal-year window, and Sakana AI specifies an experimental model development plan. No results are claimed."
     }
   ],
   "rejected": [
@@ -62,10 +74,20 @@
       "candidate": "LLaVA-OneVision-2.5 as a December 25 release",
       "source_publication_date": "2026-12-23",
       "reason": "The project release log dates the model and code to December 20, and arXiv dates the inspected preprint submission December 23. No distinct December 25 release was verified."
+    },
+    {
+      "candidate": "FlashCUA described as a December 26 release",
+      "source_publication_date": "2026-12-22",
+      "reason": "The Carnegie Mellon project announcement dates the release to December 22. The later roundup did not establish a separate release or new result."
+    },
+    {
+      "candidate": "New York data-center rules described as newly enacted December 26",
+      "source_publication_date": "2026-12-24",
+      "reason": "The Assembly record dates the signed chapter December 23, and the sponsor's December 24 statement discusses a revised package. Follow-up coverage of permitting details requires checking the signed chapter against any subsequent amendment."
     }
   ],
   "emerging_trends_detected": 1,
-  "notes": "Focused follow-up after the December 25 audit closed at 12:38:46 UTC, with a lookback for primary releases missed in the prior pass. The independent SenseNova and Semantic Router Labs MOBIUS-1 releases (the latter covered in Edition 60) document an emerging pattern of using dedicated multimodal models for typed decisions. These sources establish neither comparable operating quality nor widespread adoption. No Signal Map movement is proposed. InternLM's model card and Tencent's updated model card were checked as additional candidates. The last published edition and publication cursor await human approval.",
+  "notes": "Focused follow-up after the December 25 audit closed at 12:38:46 UTC, with a lookback for primary releases missed in the prior pass. The independent SenseNova and Semantic Router Labs MOBIUS-1 releases (the latter covered in Edition 60) document an emerging pattern of using dedicated multimodal models for typed decisions. These sources establish neither comparable operating quality nor widespread adoption. No Signal Map movement is proposed. InternLM's model card and Tencent's updated model card were checked as additional candidates. The last published edition and publication cursor await human approval. Evening follow-up from 08:01:22 UTC through 2026-12-26T18:02:04Z adds the NEDO project selection and checks follow-up coverage for new developments. Nano Code2Video run documentation was checked. Its release chronology and relation to Edition 49’s existing Nanolize draft warrant a separate follow-up before adding coverage.",
   "publication": {
     "pull_request": null,
     "commit": null,
