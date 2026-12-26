@@ -1,0 +1,75 @@
+{
+  "run_date": "2026-12-26",
+  "research_window": {
+    "start": "2026-11-24T09:40:32Z",
+    "end": "2026-12-26T08:01:22Z"
+  },
+  "status": "awaiting_editorial_approval",
+  "checked_primary_sources": [
+    "https://www.kimi.com/news/kimi-k3-2-flash",
+    "https://openrouter.ai/moonshotai/kimi-k3.2-flash",
+    "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+    "https://huggingface.co/inclusionAI/Ling-3.3-flash/commits/main",
+    "https://huggingface.co/sensenova/SenseNova-Decision-4B-GGUF",
+    "https://huggingface.co/sensenova/SenseNova-Decision-4B",
+    "https://deploymentsafety.openai.com/sound",
+    "https://help-lb.openai.com/en/articles/6825453-chatgpt-release-notes",
+    "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Instruct",
+    "https://thinkingmachines.ai/blog/taming-reward-seeking/",
+    "https://huggingface.co/tencent/Hy4.1-flash",
+    "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+    "https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2.5",
+    "https://arxiv.org/abs/2612.38897"
+  ],
+  "accepted": [
+    {
+      "story_id": "kimi-k3-2-flash-adds-a-worker-tier-with-a-documented-api-route",
+      "source_publication_date": "2026-12-25",
+      "action": "new_draft",
+      "reason": "The model's dated product rollout and gateway listing support concrete evaluation of a distinct worker tier and its interface limits."
+    },
+    {
+      "story_id": "ling-3-3-flash-pairs-downloadable-weights-with-multi-gpu-serving-recipes",
+      "source_publication_date": "2026-12-25",
+      "action": "new_draft",
+      "reason": "Dated checkpoint and model card changes document actual availability and a measurable multi-GPU serving path."
+    },
+    {
+      "story_id": "sensenova-decision-4b-brings-typed-vision-decisions-to-local-runtimes",
+      "source_publication_date": "2026-12-24",
+      "action": "new_draft",
+      "reason": "The quantized release enables local evaluation of typed multimodal outputs with concrete runtime requirements."
+    },
+    {
+      "story_id": "openai-documents-project-level-sound-generation-in-chatgpt-and-codex",
+      "source_publication_date": "2026-12-23",
+      "action": "new_draft",
+      "reason": "A dated system card and release note document a dedicated project authoring function and its API boundary."
+    }
+  ],
+  "rejected": [
+    {
+      "candidate": "December 25 coverage of Thinking Machines' reward-seeking checkpoint",
+      "source_publication_date": "2026-12-23",
+      "reason": "The underlying assessment and checkpoint announcement are dated December 23. The later roundup did not establish a second release or a change to the reported findings."
+    },
+    {
+      "candidate": "December 25 coverage of Epoch AI's laptop model comparison",
+      "source_publication_date": "2026-12-22",
+      "reason": "The dated study predates the focused follow-up. Later coverage did not establish a new dataset or result, and the historical composite benchmark lag cannot be used as a deployment guarantee."
+    },
+    {
+      "candidate": "LLaVA-OneVision-2.5 as a December 25 release",
+      "source_publication_date": "2026-12-23",
+      "reason": "The project release log dates the model and code to December 20, and arXiv dates the inspected preprint submission December 23. No distinct December 25 release was verified."
+    }
+  ],
+  "emerging_trends_detected": 1,
+  "notes": "Focused follow-up after the December 25 audit closed at 12:38:46 UTC, with a lookback for primary releases missed in the prior pass. The independent SenseNova and Semantic Router Labs MOBIUS-1 releases (the latter covered in Edition 60) document an emerging pattern of using dedicated multimodal models for typed decisions. These sources establish neither comparable operating quality nor widespread adoption. No Signal Map movement is proposed. InternLM's model card and Tencent's updated model card were checked as additional candidates. The last published edition and publication cursor await human approval.",
+  "publication": {
+    "pull_request": null,
+    "commit": null,
+    "live_edition_changed": false,
+    "verified_url": null
+  }
+}
