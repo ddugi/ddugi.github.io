@@ -1,0 +1,353 @@
+{
+  "schemaVersion": 1,
+  "edition": {
+    "id": "edition-61",
+    "title": "Specialization changes the workload",
+    "status": "editorial-review",
+    "preparedAt": "2026-12-26",
+    "publicationDate": null,
+    "editor": "Dugi Selmanaj",
+    "note": "December 26 research pass. Four source-checked drafts for human editorial review."
+  },
+  "signalMapChanges": [],
+  "weekly": {
+    "title": "Specialization changes the workload",
+    "intro": "Kimi adds a lighter worker tier. InclusionAI details a multi-GPU deployment. SenseTime packages visual decisions for local runtimes, and OpenAI adds sound generation to project authoring.",
+    "theme": "Decide what each component should do and measure what it leaves to the rest of the workflow.",
+    "watchNext": [
+      "Do lower-cost workers still save time after retries and review?",
+      "How many long requests can a self-hosted model serve at once?",
+      "Which visual checks hold up after quantization?",
+      "Can generated sound assets fit a reproducible build process?"
+    ],
+    "closing": "Measure completion, review and recovery alongside the cost of the model call."
+  },
+  "stories": [
+    {
+      "id": "kimi-k3-2-flash-adds-a-worker-tier-with-a-documented-api-route",
+      "slug": "kimi-k3-2-flash-adds-a-worker-tier-with-a-documented-api-route",
+      "title": "Kimi K3.2 Flash adds a worker tier for multimodal tasks",
+      "summary": "Moonshot's first Flash model rolls out in Kimi products. OpenRouter lists it separately with an API and provider-specific limits.",
+      "topic": "Model routing and worker agents",
+      "category": "Agents",
+      "signal": "Important",
+      "status": "draft",
+      "featured": true,
+      "publishedAt": "2026-12-25",
+      "updatedAt": "2026-12-26",
+      "author": "Dugi Selmanaj",
+      "visual": "agents",
+      "scenario": "A platform team trials a Flash model on document triage and uses a separate review step before accepting extracted fields.",
+      "facts": [
+        {
+          "text": "Moonshot's December 25 release note describes K3.2 Flash rolling out in Kimi's web, mobile, desktop and coding products. It documents support for images and video and a one-million-token context window.",
+          "sourceIds": [
+            "moonshot"
+          ],
+          "verifiedAt": "2026-12-26"
+        },
+        {
+          "text": "The same note demonstrates K3.1 Pro coordinating Flash workers in a Blender project. Moonshot attributes the comparison to its own example and says K3.1 Pro remains stronger on demanding tasks.",
+          "sourceIds": [
+            "moonshot"
+          ],
+          "verifiedAt": "2026-12-26"
+        },
+        {
+          "text": "OpenRouter dates its API listing to December 25 and documents differences in sampling, video submission and tool-selection support. Moonshot's own note describes first-party API access and weights as planned.",
+          "sourceIds": [
+            "router",
+            "moonshot"
+          ],
+          "verifiedAt": "2026-12-26"
+        }
+      ],
+      "changed": "A narrower model tier is available for evaluation through a gateway and in the product. A team can try dividing routine work and final review across two models using separate budgets.",
+      "whyItMatters": "Agent work can repeat the same reasoning many times across workers. A cheaper worker tier may help when task boundaries are clear and a reviewer can check the outputs quickly.",
+      "technicalImpact": "Compare end-to-end task completion, retries and reviewer intervention at each reasoning setting. Check that the chosen provider supports the media and tool controls your workflow depends on.",
+      "businessImpact": "The price of a single call is only one part of the rollout. Set a budget for rework, escalations and the time a coordinator spends reviewing parallel results.",
+      "outlook": "Conditional outlook: if the worker tier delivers acceptable results on bounded tasks, more teams may route routine work to it while reserving the larger model for planning and hard cases.",
+      "uncertainties": [
+        "The Blender example is a single vendor demonstration. Its time and token savings do not establish savings on production tasks.",
+        "OpenRouter's listing applies to its gateway. It does not confirm availability through Moonshot's own API or the release of weights.",
+        "The model family has different reasoning settings and a long context limit. Neither establishes reliable scope adherence or recall under every setting."
+      ],
+      "analysis": "Benchmark the whole job. A slower review queue can erase a fast worker's gains even when the per-call price looks attractive.",
+      "sources": [
+        {
+          "id": "moonshot",
+          "title": "Kimi K3.2 Flash：我们第一个 Flash 模型",
+          "publisher": "Moonshot AI",
+          "url": "https://www.kimi.com/news/kimi-k3-2-flash",
+          "publishedAt": "2026-12-25",
+          "accessedAt": "2026-12-26",
+          "kind": "primary"
+        },
+        {
+          "id": "router",
+          "title": "Kimi K3.2 Flash - API Pricing & Benchmarks",
+          "publisher": "OpenRouter",
+          "url": "https://openrouter.ai/moonshotai/kimi-k3.2-flash",
+          "publishedAt": "2026-12-25",
+          "accessedAt": "2026-12-26",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "Moonshot's dated Chinese announcement establishes product rollout and planned first-party availability. OpenRouter is the primary source for its own dated listing and interface limits.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "ling-3-3-flash-pairs-downloadable-weights-with-multi-gpu-serving-recipes",
+      "slug": "ling-3-3-flash-pairs-downloadable-weights-with-multi-gpu-serving-recipes",
+      "title": "Ling-3.3-flash publishes weights and spells out its serving requirements",
+      "summary": "InclusionAI documents a large multimodal mixture-of-experts checkpoint and provides configurations for long-context deployment.",
+      "topic": "Self-hosted long-context models",
+      "category": "Infrastructure",
+      "signal": "Interesting",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-12-25",
+      "updatedAt": "2026-12-26",
+      "author": "Dugi Selmanaj",
+      "visual": "infrastructure",
+      "scenario": "An infrastructure team evaluates a long-context checkpoint on a pool of GPUs with a mixed load of text and image prompts.",
+      "facts": [
+        {
+          "text": "The official repository records a folder upload on December 24 and model card updates on December 25, including updated SGLang serving instructions.",
+          "sourceIds": [
+            "history"
+          ],
+          "verifiedAt": "2026-12-26"
+        },
+        {
+          "text": "The model card labels the checkpoint MIT-licensed and describes a mixture-of-experts model with roughly 560 billion total parameters and 25 billion active per token. It lists text, image and video inputs.",
+          "sourceIds": [
+            "card"
+          ],
+          "verifiedAt": "2026-12-26"
+        },
+        {
+          "text": "The serving guide lists multi-GPU SGLang and vLLM configurations for long context. The card reports comparisons with the earlier Flash model and discloses modifications to some benchmark tasks.",
+          "sourceIds": [
+            "card"
+          ],
+          "verifiedAt": "2026-12-26"
+        }
+      ],
+      "changed": "Operators can evaluate the published checkpoint on their own serving stack. The accompanying instructions give them concrete configurations to test for long requests.",
+      "whyItMatters": "A small active parameter count can reduce the computation for one token while the deployment still has to place the full weights across devices. The context limit adds a separate capacity question.",
+      "technicalImpact": "Pin the repository revision and runtime. Measure memory headroom, queueing and throughput at realistic concurrency, including the media mix, prompt sizes and reuse patterns expected in service.",
+      "businessImpact": "Downloadable weights give teams a hosting option. The cost of the GPU pool, capacity planning and runtime maintenance still enters the comparison with hosted inference.",
+      "outlook": "Conditional outlook: if inference software handles more of the model's placement and scheduling automatically, teams may spend less time getting large checkpoints to run and more time evaluating workload fit.",
+      "uncertainties": [
+        "The documented configurations are examples and do not establish throughput or simultaneous long-context capacity for an arbitrary GPU fleet.",
+        "Changes to some benchmark tasks limit comparability with earlier results that used different versions.",
+        "The model card and weights arrived in separate repository events. They do not establish availability through a hosted provider."
+      ],
+      "analysis": "Use active parameters to reason about per-token work and total weights to plan memory. Then check both against the load the service actually receives.",
+      "sources": [
+        {
+          "id": "card",
+          "title": "inclusionAI/Ling-3.3-flash",
+          "publisher": "inclusionAI",
+          "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+          "publishedAt": "2026-12-25",
+          "accessedAt": "2026-12-26",
+          "kind": "primary"
+        },
+        {
+          "id": "history",
+          "title": "Commit history · inclusionAI/Ling-3.3-flash at main",
+          "publisher": "inclusionAI",
+          "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash/commits/main",
+          "publishedAt": "2026-12-25",
+          "accessedAt": "2026-12-26",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "The story date refers to the December 25 documented model card update, following the December 24 upload. Specifications and evaluation caveats are from the maintainer.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "sensenova-decision-4b-brings-typed-vision-decisions-to-local-runtimes",
+      "slug": "sensenova-decision-4b-brings-typed-vision-decisions-to-local-runtimes",
+      "title": "SenseNova Decision 4B adds a smaller local route for visual decisions",
+      "summary": "SenseTime provides quantized model packages and a runtime for structured answers about text, images and video.",
+      "topic": "Local multimodal decision models",
+      "category": "Models",
+      "signal": "Interesting",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-12-24",
+      "updatedAt": "2026-12-26",
+      "author": "Dugi Selmanaj",
+      "visual": "models",
+      "scenario": "A team evaluating video triage compares event boundaries, confidence and review rates on clips stored and processed locally.",
+      "facts": [
+        {
+          "text": "SenseTime dates the base SenseNova Decision 4B release December 23 and the Q8 and Q4 GGUF packages December 24.",
+          "sourceIds": [
+            "base",
+            "quantized"
+          ],
+          "verifiedAt": "2026-12-26"
+        },
+        {
+          "text": "The GGUF documentation describes a structured JSON response with outputs such as option probabilities, bounding boxes and event times. Its quantized runtime requires a separate shared vision projector file.",
+          "sourceIds": [
+            "quantized"
+          ],
+          "verifiedAt": "2026-12-26"
+        },
+        {
+          "text": "SenseTime documents a local command-line interface for CUDA and Metal. It describes input-size and memory constraints and warns that sampling can miss brief events or small objects.",
+          "sourceIds": [
+            "quantized"
+          ],
+          "verifiedAt": "2026-12-26"
+        }
+      ],
+      "changed": "A smaller downloadable package gives teams a local way to evaluate a model built to return fields and coordinates for specific questions.",
+      "whyItMatters": "Vision workflows often need a result a program can test or a person can locate in a clip. A structured interface reduces the need to parse descriptions after inference.",
+      "technicalImpact": "Compare the base and quantized versions using false positives, missed events, localization error and memory use on the target hardware. Calibrate confidence on independent inputs before setting review thresholds.",
+      "businessImpact": "Local inference can keep media within an existing processing environment. The economic case depends on per-clip throughput, review volume and the errors the workflow can absorb.",
+      "outlook": "Conditional outlook: if compact decision models preserve enough accuracy after quantization, more teams may be able to do first-pass visual triage on local hardware.",
+      "uncertainties": [
+        "The model file size excludes the shared projector and runtime memory. Long context and high-resolution inputs can materially increase memory use.",
+        "Short or subtle events can be missed when the input is sampled. Output scores do not eliminate the need for domain-specific validation.",
+        "Prompts and media differ across comparable releases. Their model cards do not establish a common accuracy, latency or cost comparison."
+      ],
+      "analysis": "SenseNova and the separate MOBIUS-1 release are evidence of interest in typed decisions. The useful question is how often a given model flags a case that a human actually needs to see.",
+      "sources": [
+        {
+          "id": "quantized",
+          "title": "SenseNova-Decision-4B-GGUF",
+          "publisher": "SenseTime",
+          "url": "https://huggingface.co/sensenova/SenseNova-Decision-4B-GGUF",
+          "publishedAt": "2026-12-24",
+          "accessedAt": "2026-12-26",
+          "kind": "primary"
+        },
+        {
+          "id": "base",
+          "title": "SenseNova-Decision-4B",
+          "publisher": "SenseTime",
+          "url": "https://huggingface.co/sensenova/SenseNova-Decision-4B",
+          "publishedAt": "2026-12-23",
+          "accessedAt": "2026-12-26",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "The GGUF maintainer's release notes date both quantized variants and the earlier base release. No cross-model ranking or device memory estimate is inferred.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "openai-documents-project-level-sound-generation-in-chatgpt-and-codex",
+      "slug": "openai-documents-project-level-sound-generation-in-chatgpt-and-codex",
+      "title": "OpenAI brings text-to-audio generation into project authoring",
+      "summary": "A dedicated model generates sound assets in ChatGPT and Codex, with the rollout currently documented as a product feature.",
+      "topic": "Audio in development workflows",
+      "category": "Enterprise AI",
+      "signal": "Interesting",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-26",
+      "author": "Dugi Selmanaj",
+      "visual": "enterprise",
+      "scenario": "A small software team prototypes a game scene with generated placeholders and reviews them alongside other licensed project assets.",
+      "facts": [
+        {
+          "text": "OpenAI's December 23 system card describes a text-conditioned model for sound effects, ambience, instrumental music and scripted speech in ChatGPT and Codex.",
+          "sourceIds": [
+            "card"
+          ],
+          "verifiedAt": "2026-12-26"
+        },
+        {
+          "text": "The model creates audio from text. The system card says it does not edit existing recordings.",
+          "sourceIds": [
+            "card"
+          ],
+          "verifiedAt": "2026-12-26"
+        },
+        {
+          "text": "The December 23 release notes describe a paid-plan rollout for web and desktop and state that the feature is not available through the API.",
+          "sourceIds": [
+            "release"
+          ],
+          "verifiedAt": "2026-12-26"
+        }
+      ],
+      "changed": "The authoring interface can generate sound assets alongside other project work. The initial product surface is a place for manual iteration.",
+      "whyItMatters": "A developer can test how a scene feels with provisional sound before investing in final production. The acceptance criteria still include timing, continuity and how assets fit together.",
+      "technicalImpact": "Review generated clips in context and preserve the approved assets with the project so other contributors can reproduce the build. Track which files are provisional and which were accepted.",
+      "businessImpact": "The workflow may shorten prototyping for teams already using the product. Final asset review, accessibility and maintenance still carry costs.",
+      "outlook": "Conditional outlook: if providers expose stable programmatic interfaces and usable asset metadata, teams may integrate generation more directly with production tooling.",
+      "uncertainties": [
+        "The release notes describe rollout without documenting API automation or availability for every workspace at the same time.",
+        "The source establishes the available authoring functions but gives no independent measurement of time saved or suitability for final production.",
+        "Generating a replacement from text is different from editing an existing recording. Revisions may require additional asset work."
+      ],
+      "analysis": "Treat generated files like other project assets. The strongest immediate fit is a prototype you can play, review and revise.",
+      "sources": [
+        {
+          "id": "card",
+          "title": "Sound System Card",
+          "publisher": "OpenAI",
+          "url": "https://deploymentsafety.openai.com/sound",
+          "publishedAt": "2026-12-23",
+          "accessedAt": "2026-12-26",
+          "kind": "primary"
+        },
+        {
+          "id": "release",
+          "title": "Add sound to your projects in ChatGPT and Codex",
+          "publisher": "OpenAI",
+          "url": "https://help-lb.openai.com/en/articles/6825453-chatgpt-release-notes",
+          "publishedAt": "2026-12-23",
+          "accessedAt": "2026-12-26",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "OpenAI's dated system card establishes the model scope. Its dated release note establishes the product rollout and API boundary.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    }
+  ]
+}
