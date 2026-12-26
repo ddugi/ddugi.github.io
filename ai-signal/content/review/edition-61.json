@@ -7,18 +7,19 @@
     "preparedAt": "2026-12-26",
     "publicationDate": null,
     "editor": "Dugi Selmanaj",
-    "note": "December 26 research pass. Four source-checked drafts for human editorial review."
+    "note": "December 26 research and evening follow-up. Five source-checked drafts for human editorial review."
   },
   "signalMapChanges": [],
   "weekly": {
     "title": "Specialization changes the workload",
-    "intro": "Kimi adds a lighter worker tier. InclusionAI details a multi-GPU deployment. SenseTime packages visual decisions for local runtimes, and OpenAI adds sound generation to project authoring.",
+    "intro": "Kimi adds a lighter worker tier. InclusionAI details a multi-GPU deployment. SenseTime packages visual decisions for local runtimes, and OpenAI adds sound generation to project authoring. Japan names Sakana AI to implement a physical AI research project.",
     "theme": "Decide what each component should do and measure what it leaves to the rest of the workflow.",
     "watchNext": [
       "Do lower-cost workers still save time after retries and review?",
       "How many long requests can a self-hosted model serve at once?",
       "Which visual checks hold up after quantization?",
-      "Can generated sound assets fit a reproducible build process?"
+      "Can generated sound assets fit a reproducible build process?",
+      "Which measures will Sakana AI use to compare agent-assisted experiments with a fixed-compute baseline?"
     ],
     "closing": "Measure completion, review and recovery alongside the cost of the model call."
   },
@@ -338,6 +339,94 @@
         }
       ],
       "sourceNote": "OpenAI's dated system card establishes the model scope. Its dated release note establishes the product rollout and API boundary.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "nedo-selects-sakana-ai-to-test-agent-assisted-model-development",
+      "slug": "nedo-selects-sakana-ai-to-test-agent-assisted-model-development",
+      "title": "Japan selects Sakana AI to test agent-assisted model development",
+      "summary": "A multi-year NEDO research project will study whether agents can make model development more efficient for robotics and other physical systems.",
+      "topic": "Publicly backed physical AI research",
+      "category": "Research",
+      "signal": "Interesting",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-12-25",
+      "updatedAt": "2026-12-26",
+      "author": "Dugi Selmanaj",
+      "visual": "research",
+      "scenario": "A research team tests whether agent-proposed experiments improve a world model under a fixed compute budget, with humans deciding which results to carry forward.",
+      "facts": [
+        {
+          "text": "On December 25, Japan's New Energy and Industrial Technology Development Organization (NEDO) named Sakana AI as its planned project implementer after reviewing five applications. The notice lists Japanese fiscal years 2026 through 2028.",
+          "sourceIds": [
+            "decision"
+          ],
+          "verifiedAt": "2026-12-26"
+        },
+        {
+          "text": "NEDO's program aims to study how agents can help improve models and contribute to developing a world model trained on real-world data for physical AI.",
+          "sourceIds": [
+            "decision"
+          ],
+          "verifiedAt": "2026-12-26"
+        },
+        {
+          "text": "Sakana AI says it plans to pretrain an agent-oriented language model and a world model, establish training and evaluation methods on smaller and mid-sized models, then test what transfers to larger models.",
+          "sourceIds": [
+            "program"
+          ],
+          "verifiedAt": "2026-12-26"
+        },
+        {
+          "text": "Sakana AI says it plans to share evaluation methods and benchmarks through research publications. It links the project to its existing Sakana Sawara development plan.",
+          "sourceIds": [
+            "program"
+          ],
+          "verifiedAt": "2026-12-26"
+        }
+      ],
+      "changed": "An existing model-development plan now has a named public research project and a stated timetable. The team plans to test how its experimental process scales alongside the models it develops.",
+      "whyItMatters": "Capacity spent on discarded experiments can matter as much as the compute for a final training run. Public evaluation methods could help other labs compare which parts of the process agents improve.",
+      "technicalImpact": "Compare agent-assisted and researcher-led experiments with the same compute budget and held-out evaluations. Record failed trials, human intervention and how model performance transfers to new environments.",
+      "businessImpact": "The selection gives potential industrial collaborators a research program to follow. A usable model, access terms and deployment timelines will depend on the project's results.",
+      "outlook": "Conditional outlook: if the team publishes reproducible gains that transfer across model sizes, other labs may adopt some of the experiment design and evaluation methods.",
+      "uncertainties": [
+        "The announcement describes a plan. It reports no measured efficiency gain, model release or deployment result.",
+        "Faster iteration can make it easier to optimize for the wrong benchmark. Generalization and experimental oversight remain open questions.",
+        "The sources do not specify a public checkpoint date or licensing terms."
+      ],
+      "analysis": "Look for evidence about which experiments agents help researchers choose, which results survive replication, and what the entire process costs.",
+      "sources": [
+        {
+          "id": "decision",
+          "title": "「ポスト5G情報通信システム基盤強化研究開発事業におけるフィジカルAIに向けたAIモデル開発の加速に関する研究開発」の実施体制の決定について",
+          "publisher": "NEDO",
+          "url": "https://www.nedo.go.jp/koubo/CD3_100447.html",
+          "publishedAt": "2026-12-25",
+          "accessedAt": "2026-12-26",
+          "kind": "primary"
+        },
+        {
+          "id": "program",
+          "title": "Sakana AI、経済産業省・NEDOの研究開発事業に採択〜「Sakana Sawara」開発を加速〜",
+          "publisher": "Sakana AI",
+          "url": "https://sakana.ai/nedo-sawara/",
+          "publishedAt": "2026-12-25",
+          "accessedAt": "2026-12-26",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "NEDO's dated notice confirms the planned implementer and fiscal-year window. Sakana AI's announcement describes the intended work and disclosure plans. The two sources describe one project.",
       "review": {
         "status": "pending",
         "factCheck": false,
