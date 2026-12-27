@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 1,
+  "edition": {
+    "id": "edition-62",
+    "title": "Which parts can we test?",
+    "status": "editorial-review",
+    "preparedAt": "2026-12-27",
+    "publicationDate": null,
+    "editor": "Dugi Selmanaj",
+    "note": "December 27 research pass. Three drafts for human editorial review."
+  },
+  "signalMapChanges": [],
+  "weekly": {
+    "title": "Which parts can we test?",
+    "intro": "A vLLM release adds serving configurations. OpenMOSS pairs a robotics checkpoint with evaluation tooling, and NII documents a new post-training recipe for a compact Japanese model.",
+    "theme": "Releases become more useful when they give engineers a specific configuration and a way to check it.",
+    "watchNext": [
+      "Which vLLM hardware and precision pairs reproduce the same behavior on representative requests?",
+      "Do OpenMOSS results transfer to independent tasks and supervised physical trials?",
+      "Which Japanese workflows benefit from the revised training at a matched inference budget?"
+    ],
+    "closing": "Keep the workload, test conditions and evidence attached to each result."
+  },
+  "stories": [
+    {
+      "id": "vllm-0-36-0-expands-accelerator-support-and-changes-serving-interfaces",
+      "slug": "vllm-0-36-0-expands-accelerator-support-and-changes-serving-interfaces",
+      "title": "vLLM 0.36.0 expands hardware support and changes serving interfaces",
+      "summary": "The release adds model and cache support across several accelerator stacks, while retiring a Rust frontend interface and legacy kernels.",
+      "topic": "Inference runtime portability",
+      "category": "Infrastructure",
+      "signal": "Important",
+      "status": "draft",
+      "featured": true,
+      "publishedAt": "2026-12-25",
+      "updatedAt": "2026-12-27",
+      "author": "Dugi Selmanaj",
+      "visual": "infrastructure",
+      "scenario": "A platform team stages the new runtime on representative NVIDIA, ROCm and Intel workers and verifies existing request formats, model artifacts and rollout recovery.",
+      "facts": [
+        {
+          "text": "vLLM published version 0.36.0 on December 25. PyPI records distribution files for the same version on that date.",
+          "sourceIds": [
+            "release",
+            "package"
+          ],
+          "verifiedAt": "2026-12-27"
+        },
+        {
+          "text": "The release lists Qwen4 mixture-of-experts support across NVIDIA CUDA, AMD ROCm and Intel XPU, with model and quantization configurations specific to the hardware.",
+          "sourceIds": [
+            "release"
+          ],
+          "verifiedAt": "2026-12-27"
+        },
+        {
+          "text": "The release describes native FP8 key-value cache attention on Hopper and a mixed-precision option that pairs NVFP4 full-attention layers with FP8 sliding-window layers.",
+          "sourceIds": [
+            "release"
+          ],
+          "verifiedAt": "2026-12-27"
+        },
+        {
+          "text": "The release notes remove the Rust frontend's gRPC Render service, replace two older quantization kernels and deprecate the older chat-template constructor argument.",
+          "sourceIds": [
+            "release"
+          ],
+          "verifiedAt": "2026-12-27"
+        }
+      ],
+      "changed": "More accelerator and model combinations are available in a tagged release. Existing deployments have specific API and quantization paths to verify before moving to it.",
+      "whyItMatters": "A common runtime can let teams qualify more hardware without replacing their entire stack. Compatibility still depends on which model, precision and frontend a workload uses.",
+      "technicalImpact": "Test the same representative requests on each intended hardware and quantization pair. Check prompt rendering, structured output, cache memory and tail latency before shifting traffic, and retain a tested rollback image.",
+      "businessImpact": "More qualified configurations could widen GPU sourcing options. Each additional combination adds performance, upgrade and support work.",
+      "outlook": "Conditional outlook: if the supported combinations remain stable across releases, teams may be able to move more inference workloads between accelerator pools without changing their application interface.",
+      "uncertainties": [
+        "Release-note support does not establish feature or performance parity across hardware backends.",
+        "Cache precision changes can alter memory use, latency and output quality in workload-specific ways.",
+        "This update bundles many changes. An improvement measured for one kernel does not establish an end-to-end benefit."
+      ],
+      "analysis": "Treat hardware portability as a tested set of model, precision, runtime and request combinations. A longer support list gives you options to evaluate.",
+      "sources": [
+        {
+          "id": "release",
+          "title": "v0.36.0",
+          "publisher": "vLLM Project",
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+          "publishedAt": "2026-12-25",
+          "accessedAt": "2026-12-27",
+          "kind": "primary"
+        },
+        {
+          "id": "package",
+          "title": "vllm 0.36.0",
+          "publisher": "vLLM Project on PyPI",
+          "url": "https://pypi.org/project/vllm/0.36.0/",
+          "publishedAt": "2026-12-25",
+          "accessedAt": "2026-12-27",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "The versioned maintainer release documents the changes. The package index independently timestamps distribution of that version.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "openmoss-releases-eta-rl-27b-for-tool-based-robot-research",
+      "slug": "openmoss-releases-eta-rl-27b-for-tool-based-robot-research",
+      "title": "OpenMOSS releases a robot agent trained against simulated outcomes",
+      "summary": "The ETA-RL-27B checkpoint and OpenETA-RL framework let researchers test manipulation through a shared tool interface in simulation and on supported robots.",
+      "topic": "Robot learning and sim-to-real evaluation",
+      "category": "Robotics",
+      "signal": "Interesting",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-12-26",
+      "updatedAt": "2026-12-27",
+      "author": "Dugi Selmanaj",
+      "visual": "governance",
+      "scenario": "A robotics lab evaluates the released controller across held-out simulator tasks before running supervised trials on a physical arm with independent limits.",
+      "facts": [
+        {
+          "text": "OpenMOSS's project changelog dates the standalone OpenETA-RL framework to December 25. The model repository records the ETA-RL-27B checkpoint upload on December 26.",
+          "sourceIds": [
+            "announcement",
+            "history"
+          ],
+          "verifiedAt": "2026-12-27"
+        },
+        {
+          "text": "The model card documents a 27B multimodal checkpoint fine-tuned from Qwen3.8-27B using reinforcement learning with verifiable rewards. It consumes camera and robot-state observations and uses an MCP tool interface.",
+          "sourceIds": [
+            "card"
+          ],
+          "verifiedAt": "2026-12-27"
+        },
+        {
+          "text": "The authors report comparisons against the base model on several simulated manipulation suites. Their project documentation separately describes physical-robot tests with 10 trials per task on a Franka arm and a dual-arm PiPER system.",
+          "sourceIds": [
+            "card",
+            "project"
+          ],
+          "verifiedAt": "2026-12-27"
+        },
+        {
+          "text": "The model card distributes the BF16 checkpoint under Apache 2.0 and explicitly recommends independent hardware limits and human supervision for physical use.",
+          "sourceIds": [
+            "card"
+          ],
+          "verifiedAt": "2026-12-27"
+        }
+      ],
+      "changed": "The project exposes a downloadable trained checkpoint and a reusable evaluation framework. Researchers can compare the same tool-mediated workflow across controlled environments.",
+      "whyItMatters": "A tool interface creates a record of what the agent saw and which actions it requested. That can help identify whether a failure came from perception, the model's decision or the robot controller.",
+      "technicalImpact": "Separate simulation measurements from physical trials. Recheck evaluation prompts, contact-rich cases, operator intervention and recovery under independently enforced limits.",
+      "businessImpact": "The release lowers the entry cost for replication and evaluation. Hardware integration, supervision and acceptance testing still determine whether the approach is useful for a workflow.",
+      "outlook": "Conditional outlook: if independent teams replicate reliable transfer across objects, sites and hardware, more robotics programs may use simulation-driven training as one stage of controller development.",
+      "uncertainties": [
+        "The documented physical tests use few trials per task and do not establish reliability on new sites or hardware.",
+        "Benchmark outcomes depend on task prompts, verifier design and the simulator's coverage of contact and sensor conditions.",
+        "The released BF16 evaluation does not establish equivalent behavior for quantized variants or a different control interface."
+      ],
+      "analysis": "The checkpoint is useful for making transfer failures observable. A small successful trial set leaves plenty to learn about recovery and repeatability.",
+      "sources": [
+        {
+          "id": "card",
+          "title": "ETA-RL-27B",
+          "publisher": "OpenMOSS",
+          "url": "https://huggingface.co/OpenMOSS-Team/ETA-RL-27B",
+          "publishedAt": "2026-12-26",
+          "accessedAt": "2026-12-27",
+          "kind": "primary"
+        },
+        {
+          "id": "history",
+          "title": "ETA-RL-27B main branch commit history",
+          "publisher": "OpenMOSS on Hugging Face",
+          "url": "https://huggingface.co/api/models/OpenMOSS-Team/ETA-RL-27B/commits/main",
+          "publishedAt": "2026-12-26",
+          "accessedAt": "2026-12-27",
+          "kind": "primary"
+        },
+        {
+          "id": "announcement",
+          "title": "OpenETA · What's New",
+          "publisher": "OpenMOSS",
+          "url": "https://github.com/OpenMOSS/OpenETA",
+          "publishedAt": "2026-12-25",
+          "accessedAt": "2026-12-27",
+          "kind": "primary"
+        },
+        {
+          "id": "project",
+          "title": "OpenETA-RL",
+          "publisher": "OpenMOSS",
+          "url": "https://github.com/OpenMOSS/OpenETA-RL",
+          "publishedAt": "2026-12-25",
+          "accessedAt": "2026-12-27",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "The checkpoint date is the dated weight upload, distinct from the framework announcement. The model card and project results are first-party and report simulation and physical trials separately.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "nii-publishes-llm-jp-4-2-8b-and-post-training-data",
+      "slug": "nii-publishes-llm-jp-4-2-8b-and-post-training-data",
+      "title": "NII opens a compact Japanese model and its post-training data",
+      "summary": "LLM-jp-4.2 8B reuses the previous model's pretrained starting point with expanded data and additional post-training.",
+      "topic": "Japanese-language open model research",
+      "category": "Models",
+      "signal": "Interesting",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-12-25",
+      "updatedAt": "2026-12-27",
+      "author": "Dugi Selmanaj",
+      "visual": "models",
+      "scenario": "A Japanese and English language team compares the 4.1 and 4.2 checkpoints on its own instruction-following and tool-use cases.",
+      "facts": [
+        {
+          "text": "Japan's National Institute of Informatics announced LLM-jp-4.2 8B Thinking on December 25 and linked downloadable weights, quantized variants and a speculative-decoding draft model.",
+          "sourceIds": [
+            "announcement"
+          ],
+          "verifiedAt": "2026-12-27"
+        },
+        {
+          "text": "The institute says the 8B model starts from the same pretrained checkpoint as the previous 8B generation. It describes expanded supervised and preference data, reinforcement learning on selected tasks, and distillation.",
+          "sourceIds": [
+            "announcement",
+            "technical"
+          ],
+          "verifiedAt": "2026-12-27"
+        },
+        {
+          "text": "The release links supervised, preference and reinforcement-learning datasets where redistribution terms allow. The model card lists Apache 2.0 for the model and notes that some pretraining corpora were withheld for licensing reasons.",
+          "sourceIds": [
+            "announcement",
+            "card"
+          ],
+          "verifiedAt": "2026-12-27"
+        },
+        {
+          "text": "The institute reports gains on its evaluation suite over the previous 8B generation, with smaller improvement in knowledge than in several other categories. The model card notes that inference settings varied by model.",
+          "sourceIds": [
+            "technical",
+            "card"
+          ],
+          "verifiedAt": "2026-12-27"
+        }
+      ],
+      "changed": "A compact Japanese-language model now has a revised post-training recipe and a set of downloadable datasets that researchers can inspect alongside the checkpoint.",
+      "whyItMatters": "Keeping the pretrained starting point fixed makes the comparison more informative about the post-training changes. Releasing some of the data lets teams study what contributes to the result.",
+      "technicalImpact": "Evaluate Japanese and English tasks separately, using the specified tokenizer and chat template. Compare quality at matched reasoning effort and record how quantization changes latency and completion.",
+      "businessImpact": "The model gives teams an additional local research baseline for Japanese workloads. Using it operationally would require separate evidence on reliability, evaluation coverage and applicable data terms.",
+      "outlook": "Conditional outlook: if independent tests reproduce the task gains with useful latency, the model and released data could become a practical baseline for Japanese-language research and fine-tuning.",
+      "uncertainties": [
+        "Several post-training components changed together. The release comparison does not isolate a contribution from reinforcement learning alone.",
+        "The published benchmark mix and inference settings may not match the tasks, registers or latency budgets of a different application.",
+        "The research release does not provide every underlying training corpus or validate direct production use."
+      ],
+      "analysis": "The release is most valuable as a comparison you can inspect. Measure the tasks your users care about and use the public artifacts to investigate the differences.",
+      "sources": [
+        {
+          "id": "announcement",
+          "title": "大規模言語モデル「LLM-jp-4.2」シリーズの8Bモデルを公開",
+          "publisher": "National Institute of Informatics",
+          "url": "https://llmc.nii.ac.jp/topics/llm-jp-4-2-8b/",
+          "publishedAt": "2026-12-25",
+          "accessedAt": "2026-12-27",
+          "kind": "primary"
+        },
+        {
+          "id": "technical",
+          "title": "LLM-jp-4.2 モデルの公開",
+          "publisher": "National Institute of Informatics",
+          "url": "https://llmc.nii.ac.jp/llm-jp/blog/llm-jp-4-2-8b/",
+          "publishedAt": "2026-12-25",
+          "accessedAt": "2026-12-27",
+          "kind": "primary"
+        },
+        {
+          "id": "card",
+          "title": "llm-jp-4.2-8b-thinking",
+          "publisher": "LLM-jp",
+          "url": "https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking",
+          "publishedAt": "2026-12-25",
+          "accessedAt": "2026-12-27",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "The institute's dated announcement and technical report establish the release and method. Dataset availability and intended use are bounded by the model card and the institute's release.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    }
+  ]
+}

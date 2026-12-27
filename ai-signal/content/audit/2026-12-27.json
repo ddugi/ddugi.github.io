@@ -1,0 +1,63 @@
+{
+  "run_date": "2026-12-27",
+  "research_window": {
+    "start": "2026-11-24T09:40:32Z",
+    "end": "2026-12-27T09:36:04Z"
+  },
+  "status": "awaiting_editorial_approval",
+  "checked_primary_sources": [
+    "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+    "https://pypi.org/project/vllm/0.36.0/",
+    "https://llmc.nii.ac.jp/topics/llm-jp-4-2-8b/",
+    "https://llmc.nii.ac.jp/llm-jp/blog/llm-jp-4-2-8b/",
+    "https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking",
+    "https://huggingface.co/OpenMOSS-Team/ETA-RL-27B",
+    "https://github.com/OpenMOSS/OpenETA",
+    "https://github.com/OpenMOSS/OpenETA-RL",
+    "https://huggingface.co/api/models/OpenMOSS-Team/ETA-RL-27B",
+    "https://github.com/nousresearch/hermes-agent/releases",
+    "https://github.com/NVlabs/SoL-Pi",
+    "https://arxiv.org/abs/2609.20519",
+    "https://huggingface.co/api/models/OpenMOSS-Team/ETA-RL-27B/commits/main"
+  ],
+  "accepted": [
+    {
+      "story_id": "vllm-0-36-0-expands-accelerator-support-and-changes-serving-interfaces",
+      "source_publication_date": "2026-12-25",
+      "action": "new_draft",
+      "reason": "A tagged runtime release materially changes supported hardware and migration paths."
+    },
+    {
+      "story_id": "openmoss-releases-eta-rl-27b-for-tool-based-robot-research",
+      "source_publication_date": "2026-12-26",
+      "action": "new_draft",
+      "reason": "A dated weight upload and separate framework release enable targeted tests of robot learning and transfer, with explicit limitations."
+    },
+    {
+      "story_id": "nii-publishes-llm-jp-4-2-8b-and-post-training-data",
+      "source_publication_date": "2026-12-25",
+      "action": "new_draft",
+      "reason": "A dated checkpoint and usable post-training artifacts enable a concrete comparison against the same pretrained starting point."
+    }
+  ],
+  "rejected": [
+    {
+      "candidate": "Hermes Agent December 27 canary",
+      "source_publication_date": "2026-12-27",
+      "reason": "The maintainer marks it as a prerelease. The notes describe maintenance and regression fixes rather than a new stable workflow."
+    },
+    {
+      "candidate": "SoL-Pi as a new late-December launch",
+      "source_publication_date": "2026-10-14",
+      "reason": "The dated maintainer release example and the September paper predate the current window. Recent repository activity does not by itself establish a distinct new release."
+    }
+  ],
+  "emerging_trends_detected": 1,
+  "notes": "Focused follow-up after the December 26 audit closed at 18:02:04 UTC, including relevant December 25–26 primary releases that had not been covered. Independent OpenMOSS and NII releases describe post-training on tasks with observable outcomes, using robotic simulation and selected code or reasoning tasks respectively. This is a shared research pattern and does not establish that the methods transfer across domains. No Signal Map movement is proposed. All cited URLs returned HTTP 200. The live edition and publication cursor await human approval.",
+  "publication": {
+    "pull_request": null,
+    "commit": null,
+    "live_edition_changed": false,
+    "verified_url": null
+  }
+}
