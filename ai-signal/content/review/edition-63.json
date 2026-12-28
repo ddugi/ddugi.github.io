@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "edition": {
+    "id": "edition-63",
+    "title": "What changes outside the model?",
+    "status": "editorial-review",
+    "preparedAt": "2026-12-28",
+    "publicationDate": null,
+    "editor": "Dugi Selmanaj",
+    "note": "Three drafts from the December 28 research pass. Human editorial approval pending."
+  },
+  "signalMapChanges": [],
+  "weekly": {
+    "title": "What changes outside the model?",
+    "intro": "Vercel gives its gateway a say in which model serves a request. RSIBench tests changes to the software around an agent. DeepMind adds a specific safeguard to two Gemini models.",
+    "theme": "Changes to routing, the agent harness and model policy can affect an existing workflow before its application code changes.",
+    "watchNext": [
+      "Does automatic routing improve cost per completed task on replayed sessions?",
+      "Which harness edits survive independent tests at the same inference budget?",
+      "How do Gemini's safeguards affect approved defensive engineering workflows?"
+    ],
+    "closing": "Track what changed around the model so you can explain a change in behavior."
+  },
+  "stories": [
+    {
+      "id": "vercel-ai-gateway-adds-cache-aware-auto-routing",
+      "slug": "vercel-ai-gateway-adds-cache-aware-auto-routing",
+      "title": "Vercel puts model choice behind one API name",
+      "summary": "The AI Gateway beta chooses a model for each request and accounts for the cost of switching mid-session.",
+      "topic": "Inference routing and prompt-cache trade-offs",
+      "category": "Infrastructure",
+      "signal": "Important",
+      "featured": true,
+      "publishedAt": "2026-12-26",
+      "visual": "infrastructure",
+      "scenario": "A coding assistant spends several turns reading a repository and running tests. The platform team compares a fixed model with automatic routing on the same sessions.",
+      "changed": "Applications can ask the gateway to choose among an evolving set of eligible models. That moves the choice of serving model from the application release to the request path.",
+      "whyItMatters": "The cheapest model for a single turn can be more expensive for the whole session if switching means processing the prefix again. The session is a better unit for comparing cost and results.",
+      "technicalImpact": "Record the serving model, decision calls, cache use and time to finish a task. Replay the same sessions with a pinned model so you can investigate a quality regression when the routing lineup changes.",
+      "businessImpact": "One integration gives teams more serving options. They still need a clear owner for provider allowlists, retention settings and changes in the cost of a completed task.",
+      "outlook": "Conditional outlook: if automatic routing holds up on representative workflows, teams could use it for flexible workloads and pin models where consistent output or contractual controls matter most.",
+      "uncertainties": [
+        "The beta uses the vendor's model rankings. Those rankings may miss failure modes specific to an application.",
+        "Decision calls add billable work when they run. The total cost can also change with cache behavior and the length of a session.",
+        "Teams that must route through their own provider accounts face a current limit because the beta does not support BYOK."
+      ],
+      "analysis": "Try it first on sessions you can replay. Compare outcomes and total cost, then decide which workloads can tolerate a changing model lineup.",
+      "sourceNote": "Vercel's dated changelog establishes the beta and documents the routing, billing and privacy settings. The evidence describes product behavior and contains no independent workload comparison.",
+      "status": "draft",
+      "updatedAt": "2026-12-28",
+      "author": "Dugi Selmanaj",
+      "facts": [
+        {
+          "text": "Vercel announced the public beta of Auto Routing on December 26. The gateway rates requests using four difficulty tiers and selects from a curated lineup of eligible models.",
+          "sourceIds": [
+            "changelog"
+          ],
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "text": "Vercel says tool-result turns stay with the same model and provider without another decision call. The gateway reevaluates subsequent user requests after cache expiry.",
+          "sourceIds": [
+            "changelog"
+          ],
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "text": "The gateway exposes the serving model and routing decision in response metadata. Vercel charges for the serving model and for the decision model when it runs.",
+          "sourceIds": [
+            "changelog"
+          ],
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "text": "Bring Your Own Key is unavailable in the beta. Vercel documents team controls for served requests, including allowlists, zero data retention and prompt-training settings.",
+          "sourceIds": [
+            "changelog"
+          ],
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "sources": [
+        {
+          "id": "changelog",
+          "title": "Auto Routing is now available on AI Gateway",
+          "publisher": "Vercel",
+          "url": "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway",
+          "publishedAt": "2026-12-26",
+          "accessedAt": "2026-12-28",
+          "kind": "primary"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary source checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "rsibench-tests-agent-harness-edits-on-held-out-tasks",
+      "slug": "rsibench-tests-agent-harness-edits-on-held-out-tasks",
+      "title": "RSIBench asks whether agent harness edits hold up on new tasks",
+      "summary": "A preprint lets agents revise the software around a fixed model and tests whether changes selected on training tasks carry over to held-out work.",
+      "topic": "Agent harness evaluation",
+      "category": "Research",
+      "signal": "Interesting",
+      "featured": false,
+      "publishedAt": "2026-12-24",
+      "visual": "research",
+      "scenario": "An agent team lets a model propose changes to how its development assistant handles context and tools, then checks the resulting configuration against tasks kept out of the tuning loop.",
+      "changed": "The benchmark evaluates a change selected during repeated tuning on a separate task set. This exposes when feedback inside the loop rewards edits that help only the tasks already seen.",
+      "whyItMatters": "Agent quality depends partly on the software around the model. Teams can test an edit to that software as a versioned change and ask which workflows actually improve.",
+      "technicalImpact": "Keep the starting harness, model version and budgets fixed for the comparison. Track gains and regressions by task family and keep promotion decisions outside the tuning loop.",
+      "businessImpact": "Harness tuning may give teams another way to improve results on a fixed model. Repeated trials and regression testing add costs that belong in the comparison.",
+      "outlook": "Conditional outlook: if others reproduce gains on independent workloads, proposed harness edits could enter ordinary code review and regression testing alongside human-written changes.",
+      "uncertainties": [
+        "The benchmark uses a specific starting harness and task mix. Results may differ on other tools, workloads or inference budgets.",
+        "The paper reports a decline on held-out science tasks for GPT-5.5 despite gains during training on those tasks. An average improvement can hide such regressions.",
+        "The results come from a preprint and measure performance within the experiment. They leave production reliability open."
+      ],
+      "analysis": "The useful question is which edits survive a change of task. Keep that test separate from the feedback used to choose the edit.",
+      "sourceNote": "The authors’ arXiv preprint establishes the experimental design and reports the results. The findings are attributed to the authors.",
+      "status": "draft",
+      "updatedAt": "2026-12-28",
+      "author": "Dugi Selmanaj",
+      "facts": [
+        {
+          "text": "The authors submitted RSIBench to arXiv on December 24. It tests revisions to the open-source Pi harness with model weights kept fixed.",
+          "sourceIds": [
+            "preprint"
+          ],
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "text": "Each round uses task trajectories to propose a harness revision and keeps revisions that improve training-task performance. The final harness is compared with the starting harness on held-out tasks.",
+          "sourceIds": [
+            "preprint"
+          ],
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "text": "The authors evaluated seven models on 100 tasks across four domains. They report the strongest overall held-out gain for Claude Opus 5 and a small overall gain with a held-out science decline for GPT-5.5.",
+          "sourceIds": [
+            "preprint"
+          ],
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "sources": [
+        {
+          "id": "preprint",
+          "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+          "publisher": "Yuxuan Zhang et al. on arXiv",
+          "url": "https://arxiv.org/abs/2612.41450",
+          "publishedAt": "2026-12-24",
+          "accessedAt": "2026-12-28",
+          "kind": "primary"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary source checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "gemini-adds-guardrails-for-cryptography-related-misuse",
+      "slug": "gemini-adds-guardrails-for-cryptography-related-misuse",
+      "title": "DeepMind adds a cryptography boundary to Gemini",
+      "summary": "Google DeepMind says it began rolling out safeguards for requests that could undermine widely used cryptography. It says defensive engineering remains supported.",
+      "topic": "Model safeguards and defensive workflows",
+      "category": "Security & Governance",
+      "signal": "Important",
+      "featured": false,
+      "publishedAt": "2026-12-27",
+      "visual": "governance",
+      "scenario": "A security team checks that its existing library integration, defensive migration and test workflows still work after a model update.",
+      "changed": "A previously broad misuse policy gains a specifically announced control for cryptography-related requests. The announcement applies to a rollout on named Gemini models.",
+      "whyItMatters": "An upstream model policy can change an approved engineering workflow without an application code change. Teams need a way to spot regressions and keep routine defensive work moving.",
+      "technicalImpact": "Use a small suite of approved library-integration and migration tasks to check the model in the product your team uses. Keep a documented path to a human reviewer for ambiguous or blocked tasks.",
+      "businessImpact": "Procurement and security teams gain a more concrete policy disclosure to review. A rollout announcement still leaves them to verify behavior in their own deployment.",
+      "outlook": "Conditional outlook: if providers document which products have specialized safeguards and how support handles false refusals, buyers could compare operational impact during model evaluations.",
+      "uncertainties": [
+        "DeepMind describes the rollout starting on two named models. Coverage across other models and products remains unclear from this announcement.",
+        "The post provides no measured false-refusal rate. Effects on legitimate defensive work need to be checked in context.",
+        "The announcement describes an intended control. Its enforcement effectiveness has not been independently established by this source."
+      ],
+      "analysis": "Include routine defensive work in model acceptance tests. It gives the security team a concrete way to distinguish a product regression from an application problem.",
+      "sourceNote": "The rollout and the proposed policy clarification come from Google DeepMind. The defensive use cases are the vendor’s stated scope.",
+      "status": "draft",
+      "updatedAt": "2026-12-28",
+      "author": "Dugi Selmanaj",
+      "facts": [
+        {
+          "text": "On December 27, Google DeepMind said the rollout had started on Gemini Carbon and Neon.",
+          "sourceIds": [
+            "announcement"
+          ],
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "text": "DeepMind said Google planned to clarify its generative AI prohibited-use policy for activity that reduces the security of widely used cryptography.",
+          "sourceIds": [
+            "announcement"
+          ],
+          "verifiedAt": "2026-12-28"
+        },
+        {
+          "text": "DeepMind says it continues to support defensive work such as adopting established cryptographic libraries and moving software to post-quantum cryptography. It also acknowledges that legitimate requests may occasionally be blocked.",
+          "sourceIds": [
+            "announcement"
+          ],
+          "verifiedAt": "2026-12-28"
+        }
+      ],
+      "sources": [
+        {
+          "id": "announcement",
+          "title": "Dedicated cryptanalysis safeguards for Gemini",
+          "publisher": "Google DeepMind",
+          "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+          "publishedAt": "2026-12-27",
+          "accessedAt": "2026-12-28",
+          "kind": "primary"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary source checked. Human editorial approval pending."
+      }
+    }
+  ]
+}
