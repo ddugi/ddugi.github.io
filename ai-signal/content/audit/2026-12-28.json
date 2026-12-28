@@ -1,0 +1,60 @@
+{
+  "run_date": "2026-12-28",
+  "research_window": {
+    "start": "2026-11-24T09:40:32Z",
+    "end": "2026-12-28T08:05:20Z"
+  },
+  "status": "awaiting_editorial_approval",
+  "checked_primary_sources": [
+    "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway",
+    "https://vercel.com/docs/ai-gateway/models-and-providers/auto-routing",
+    "https://arxiv.org/abs/2612.41450",
+    "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+    "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+    "https://huggingface.co/inclusionAI/Ling-3.3-flash/commits/main",
+    "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-ai-gateway",
+    "https://openai.com/news/",
+    "https://www.anthropic.com/news",
+    "https://github.blog/changelog/"
+  ],
+  "accepted": [
+    {
+      "story_id": "vercel-ai-gateway-adds-cache-aware-auto-routing",
+      "source_publication_date": "2026-12-26",
+      "action": "new_draft",
+      "reason": "The beta moves model selection to the request path and gives platform teams specific caching, cost and retention controls to evaluate."
+    },
+    {
+      "story_id": "rsibench-tests-agent-harness-edits-on-held-out-tasks",
+      "source_publication_date": "2026-12-24",
+      "action": "new_draft",
+      "reason": "Held-out evaluation distinguishes harness changes that generalize from tuning gains confined to training tasks."
+    },
+    {
+      "story_id": "gemini-adds-guardrails-for-cryptography-related-misuse",
+      "source_publication_date": "2026-12-27",
+      "action": "new_draft",
+      "reason": "The model-specific rollout makes upstream safeguard policy a concrete dependency for defensive engineering workflows."
+    }
+  ],
+  "rejected": [
+    {
+      "candidate": "Ling-3.3-flash release",
+      "source_publication_date": "2026-12-25",
+      "reason": "Edition 61 already covers the same checkpoint and serving guidance."
+    },
+    {
+      "candidate": "Kimi K3.2 Flash listing on Vercel AI Gateway",
+      "source_publication_date": "2026-12-25",
+      "reason": "The gateway listing adds a model option to an existing interface. The listing alone does not establish a broader infrastructure change."
+    }
+  ],
+  "emerging_trends_detected": 0,
+  "notes": "Follow-up after the December 27 research pass closed at 09:36:04 UTC, including previously uncovered December 24 and 26 sources. The three developments describe distinct operating changes. The evidence does not establish a new shared trend or warrant a Signal Map movement. Edition 63 remains in human review. The live edition and publication cursor are unchanged.",
+  "publication": {
+    "pull_request": null,
+    "commit": null,
+    "live_edition_changed": false,
+    "verified_url": null
+  }
+}
