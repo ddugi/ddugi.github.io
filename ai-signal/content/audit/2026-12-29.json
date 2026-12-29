@@ -1,0 +1,63 @@
+{
+  "run_date": "2026-12-29",
+  "research_window": {
+    "start": "2026-11-24T09:40:32Z",
+    "end": "2026-12-29T07:59:15Z"
+  },
+  "status": "awaiting_editorial_approval",
+  "checked_primary_sources": [
+    "https://discuss.ai.google.dev/t/build-and-publish-live-web-apps-straight-from-antigravity/218876",
+    "https://discuss.ai.google.dev/t/218876.json",
+    "https://antigravity.google/docs/apps/",
+    "https://huggingface.co/sand-ai/MAGI-2",
+    "https://huggingface.co/api/models/sand-ai/MAGI-2/commits/main",
+    "https://github.com/SandAI-org/MAGI-2",
+    "https://api.github.com/repos/SandAI-org/MAGI-2/commits",
+    "https://github.com/SandAI-org/MAGI-2/blob/main/LICENSE",
+    "https://arxiv.org/abs/2612.39625",
+    "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B",
+    "https://huggingface.co/api/models/inclusionAI/Agent-Venus-35BA3B/commits/main",
+    "https://github.com/ollama/ollama/releases/tag/v0.40.26",
+    "https://www.youtube.com/watch?v=2_AWrXSZmZY"
+  ],
+  "accepted": [
+    {
+      "story_id": "antigravity-apps-takes-agent-generated-code-to-cloud-run",
+      "source_publication_date": "2026-12-28",
+      "action": "new_draft",
+      "reason": "The hosted app can outlive the session and introduces ownership, access control and maintenance decisions."
+    },
+    {
+      "story_id": "sand-ai-publishes-magi-2-weights-with-commercial-use-restrictions",
+      "source_publication_date": "2026-12-28",
+      "action": "new_draft",
+      "reason": "A dated weight release and explicit license distinguish access to artifacts from permission to evaluate or deploy them commercially."
+    },
+    {
+      "story_id": "agent-venus-puts-permission-tests-alongside-task-completion",
+      "source_publication_date": "2026-12-23",
+      "action": "new_draft",
+      "reason": "The report and downloadable checkpoint give teams a concrete way to investigate task success and authorization separately."
+    }
+  ],
+  "rejected": [
+    {
+      "candidate": "Ollama v0.40.26 cache preservation as a new platform change",
+      "source_publication_date": "2026-12-24",
+      "reason": "The tagged release improves cache reuse on a specific MLX workflow and fixes compatibility issues. It is a targeted runtime update."
+    },
+    {
+      "candidate": "Hugging Face 2026 in AI recap",
+      "source_publication_date": "2026-12-27",
+      "reason": "The publisher revisits earlier releases and offers forecasts. The recap does not introduce a new release or independently verified development."
+    }
+  ],
+  "emerging_trends_detected": 0,
+  "notes": "Focused follow-up after the December 28 audit ended at 08:05:20 UTC. The Antigravity staff announcement came earlier on December 28 and was previously uncovered. The older Agent-Venus report was surfaced again during the follow-up, and was checked against all earlier editions. The MAGI-2 code and weight uploads are dated December 28 UTC, while the posted license text gives December 29. No broader trend or Signal Map movement is proposed. Edition 64 awaits human approval. The live edition and publication cursor are unchanged.",
+  "publication": {
+    "pull_request": null,
+    "commit": null,
+    "live_edition_changed": false,
+    "verified_url": null
+  }
+}
