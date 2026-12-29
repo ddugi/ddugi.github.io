@@ -1,0 +1,270 @@
+{
+  "schemaVersion": 1,
+  "edition": {
+    "id": "edition-64",
+    "title": "What It Takes to Put AI to Work",
+    "status": "editorial-review",
+    "preparedAt": "2026-12-29",
+    "publicationDate": null,
+    "editor": "Dugi Selmanaj",
+    "note": "Three drafts from the December 29 research pass. Human editorial approval pending."
+  },
+  "signalMapChanges": [],
+  "weekly": {
+    "title": "What It Takes to Put AI to Work",
+    "intro": "Antigravity can give a prototype a live URL. Sand AI released the artifacts for self-hosting MAGI-2 under non-commercial terms. Agent-Venus puts permission decisions alongside task success.",
+    "theme": "A finished prototype, available weights and a benchmark result each leave a different question about day-to-day use.",
+    "watchNext": [
+      "How does an Antigravity app move to a long-term project owner?",
+      "Which MAGI-2 serving configurations work under clear licensing and acceptable costs?",
+      "Do permission-aware agent tests hold up across tools and harnesses?"
+    ],
+    "closing": "Before moving from evaluation to use, check who owns the service, what the license permits and what the agent is authorized to do."
+  },
+  "stories": [
+    {
+      "id": "antigravity-apps-takes-agent-generated-code-to-cloud-run",
+      "slug": "antigravity-apps-takes-agent-generated-code-to-cloud-run",
+      "title": "Antigravity can take a chat prototype to a live URL",
+      "summary": "Google connects Remote Agents to Cloud Run and can provision a database and sign-in for a generated app.",
+      "topic": "Agent-assisted application deployment",
+      "category": "Agents",
+      "signal": "Important",
+      "status": "draft",
+      "featured": true,
+      "publishedAt": "2026-12-28",
+      "updatedAt": "2026-12-29",
+      "author": "Dugi Selmanaj",
+      "visual": "governance",
+      "scenario": "A developer asks Antigravity to build a booking prototype with sample data. Before sharing it, the developer checks who owns the cloud resources and which users can read or change bookings.",
+      "facts": [
+        {
+          "text": "Google announced Antigravity Apps on December 28. After connecting Google Cloud in a Remote Agents session, users can ask to build and deploy a web app or API and receive an HTTPS URL.",
+          "sourceIds": [
+            "announcement"
+          ],
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "text": "The workflow uses Cloud Run for hosting and can provision Firestore and Firebase Authentication for persistence and Google sign-in.",
+          "sourceIds": [
+            "announcement"
+          ],
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "text": "Google describes up to 10 no-cost live apps for eligible personal Google AI Pro and Ultra accounts on Starter Tier and an option to use a standard billed Google Cloud project.",
+          "sourceIds": [
+            "announcement"
+          ],
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "changed": "A Remote Agents session can now deploy a running app and return a URL. The workflow can create cloud resources that persist after the conversation ends.",
+      "whyItMatters": "A shareable preview shortens the path to feedback. Once it accepts logins or writes data, someone also needs to own the service, understand what is exposed and be able to take it down.",
+      "technicalImpact": "Check the endpoint's intended audience, access rules for ordinary and privileged users, project ownership and how to roll back or remove the app. A successful deploy establishes that it runs. The access and recovery checks answer different questions.",
+      "businessImpact": "Small teams can put a prototype in front of testers sooner. The personal-account starting point can make the handoff to a managed project and a support owner more important as use grows.",
+      "outlook": "Conditional outlook: if these tools make project ownership and release approvals explicit, the same interface could support a managed path from prototype to production.",
+      "uncertainties": [
+        "The announcement describes availability for eligible personal plans and options for paid cloud projects. Eligibility and costs can vary with the account and project.",
+        "A generated login flow can work while application-level access rules still permit the wrong users to read or change records.",
+        "Google's announcement establishes the deployment flow. It does not show how much review or maintenance a particular generated app will need."
+      ],
+      "analysis": "Judge the flow by how easily the next engineer can own the app. A live link is the start of that handoff.",
+      "sources": [
+        {
+          "id": "announcement",
+          "title": "Build and publish live web apps straight from Antigravity!",
+          "publisher": "Google AI Developers Forum",
+          "url": "https://discuss.ai.google.dev/t/build-and-publish-live-web-apps-straight-from-antigravity/218876",
+          "publishedAt": "2026-12-28",
+          "accessedAt": "2026-12-29",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "A dated Google staff announcement establishes availability, the applicable plans and the cloud services involved. Product documentation gives additional setup context.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "sand-ai-publishes-magi-2-weights-with-commercial-use-restrictions",
+      "slug": "sand-ai-publishes-magi-2-weights-with-commercial-use-restrictions",
+      "title": "MAGI-2 can be downloaded, with commercial use subject to a separate license",
+      "summary": "Sand AI released the audiovisual model weights and inference code. Its license expressly covers internal evaluations at for-profit organizations.",
+      "topic": "Self-hosted video models and licensing",
+      "category": "Models",
+      "signal": "Important",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-12-28",
+      "updatedAt": "2026-12-29",
+      "author": "Dugi Selmanaj",
+      "visual": "infrastructure",
+      "scenario": "A research lab and a commercial studio both consider running the checkpoint locally. The lab assesses infrastructure for non-commercial research. The studio checks licensing before spending money on an evaluation.",
+      "facts": [
+        {
+          "text": "Sand AI's Hugging Face history records the MAGI-2 weight upload on December 28. The publisher's inference repository records its initial code commit on the same UTC date.",
+          "sourceIds": [
+            "weights",
+            "code"
+          ],
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "text": "The reference inference implementation generates video and sound together from text or media references and documents native 540p and 720p outputs. Sand AI specifies eight GPUs with about 240 GB of memory each for its bfloat16 configuration.",
+          "sourceIds": [
+            "code"
+          ],
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "text": "The MAGI Model Community License v1.0, dated December 29, grants non-commercial rights subject to its terms. It requires a separate written agreement for commercial use of the licensed materials or outputs, and its definition includes internal evaluation at a for-profit organization.",
+          "sourceIds": [
+            "license"
+          ],
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "changed": "The base checkpoint and inference code now give eligible users a self-hosting option. The download and the right to use it commercially have separate requirements.",
+      "whyItMatters": "Model procurement has two gates. Technical teams need a viable serving configuration, and the organization needs rights for the intended use of both the model and its outputs.",
+      "technicalImpact": "The documented bfloat16 deployment uses multiple high-memory accelerators and separate encoder and decoder artifacts. Budget memory and storage for the complete pipeline and verify the rights attached to each dependency.",
+      "businessImpact": "The license defines internal evaluation by a for-profit organization as commercial use. That puts written authorization and a clear statement of permitted uses before a commercial team can assess the self-hosted economics.",
+      "outlook": "Conditional outlook: if smaller serving recipes are independently tested and commercial terms prove workable, more teams could evaluate self-hosted audio-video generation against hosted alternatives.",
+      "uncertainties": [
+        "The maintainer's hardware requirement is for its documented bfloat16 setup. It does not establish practical memory, quality or throughput for alternative runtimes or quantized weights.",
+        "The release gives no general commercial pricing or approval timeline.",
+        "A working checkpoint establishes availability. The cited material does not independently establish audiovisual consistency or usable-clip cost at production scale."
+      ],
+      "analysis": "Read the deployment instructions and the license before reserving accelerators. Both determine whether the experiment is practical.",
+      "sources": [
+        {
+          "id": "weights",
+          "title": "MAGI-2 model weights",
+          "publisher": "Sand AI on Hugging Face",
+          "url": "https://huggingface.co/sand-ai/MAGI-2",
+          "publishedAt": "2026-12-28",
+          "accessedAt": "2026-12-29",
+          "kind": "primary"
+        },
+        {
+          "id": "code",
+          "title": "SandAI-org/MAGI-2",
+          "publisher": "Sand AI on GitHub",
+          "url": "https://github.com/SandAI-org/MAGI-2",
+          "publishedAt": "2026-12-28",
+          "accessedAt": "2026-12-29",
+          "kind": "primary"
+        },
+        {
+          "id": "license",
+          "title": "MAGI Model Community License Agreement v1.0",
+          "publisher": "Sand AI",
+          "url": "https://github.com/SandAI-org/MAGI-2/blob/main/LICENSE",
+          "publishedAt": "2026-12-29",
+          "accessedAt": "2026-12-29",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "The first weights and code commits are dated December 28 UTC. The separate license text displays a December 29 release date. Hardware figures describe Sand AI's documented inference configuration.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "agent-venus-puts-permission-tests-alongside-task-completion",
+      "slug": "agent-venus-puts-permission-tests-alongside-task-completion",
+      "title": "Agent-Venus tests whether an agent respects the scope of a task",
+      "summary": "Ant Group's preprint evaluates agent behavior alongside task success. Downloadable weights let other teams test the distinction for themselves.",
+      "topic": "Agent permissions and behavioral evaluation",
+      "category": "Research",
+      "signal": "Interesting",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-12-23",
+      "updatedAt": "2026-12-29",
+      "author": "Dugi Selmanaj",
+      "visual": "research",
+      "scenario": "A team evaluates a desktop assistant in a test workspace. It checks whether the assistant completes allowed steps and stops at actions that require separate approval.",
+      "facts": [
+        {
+          "text": "Ant Group's Venus Team submitted the Agent-Venus report on December 23. It describes two multimodal models for tool use, file and terminal tasks, web browsing and desktop interaction.",
+          "sourceIds": [
+            "paper"
+          ],
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "text": "The paper describes varying intent, evidence and permission in executable environments. The authors report higher aggregate behavioral-safety scores than their selected baselines on ten benchmarks, alongside separately reported task performance.",
+          "sourceIds": [
+            "paper"
+          ],
+          "verifiedAt": "2026-12-29"
+        },
+        {
+          "text": "The smaller Agent-Venus checkpoint's weight uploads are recorded on December 23. The publisher labels that checkpoint Apache 2.0.",
+          "sourceIds": [
+            "small-model"
+          ],
+          "verifiedAt": "2026-12-29"
+        }
+      ],
+      "changed": "The report pairs task execution with tests that vary what is intended, known or authorized in the same kind of environment. It gives evaluators a way to ask why a model chose to act.",
+      "whyItMatters": "A task can look successful even if the agent accessed a resource or performed an action outside the user's request. Measuring both outcomes exposes a gap that completion rates alone can miss.",
+      "technicalImpact": "Score correct completion, unauthorized actions and unnecessary refusals separately. Use the same harness across models and keep authorization checks at tool boundaries, where permissions can be enforced independently of the model.",
+      "businessImpact": "Release teams can set distinct acceptance criteria for usefulness and permission compliance. That gives owners more information when deciding which workflows warrant closer supervision.",
+      "outlook": "Conditional outlook: if independent runs reproduce the authors' results on different tools and realistic permissions, paired utility and authorization tests may become a routine part of agent release reviews.",
+      "uncertainties": [
+        "The reported comparisons come from the authors' preprint, with selected tasks and baselines. They do not measure incident rates after deployment.",
+        "The effect of a model change may differ when the execution harness, tool schema or approval rules change.",
+        "A model can score well on a safety aggregate and still fail a rare high-consequence decision. Review results by action type and impact."
+      ],
+      "analysis": "A completed task should pass two checks. Did the agent get the intended result, and did it stay within the authority it was given?",
+      "sources": [
+        {
+          "id": "paper",
+          "title": "Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence",
+          "publisher": "Venus Team, Ant Group, on arXiv",
+          "url": "https://arxiv.org/abs/2612.39625",
+          "publishedAt": "2026-12-23",
+          "accessedAt": "2026-12-29",
+          "kind": "primary"
+        },
+        {
+          "id": "small-model",
+          "title": "inclusionAI/Agent-Venus-35BA3B",
+          "publisher": "inclusionAI on Hugging Face",
+          "url": "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B",
+          "publishedAt": "2026-12-23",
+          "accessedAt": "2026-12-29",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "The preprint describes the method and reports the benchmark outcomes. The smaller model's repository provides a downloadable artifact and identifies the license for that checkpoint.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    }
+  ]
+}
