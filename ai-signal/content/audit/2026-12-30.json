@@ -1,0 +1,60 @@
+{
+  "run_date": "2026-12-30",
+  "research_window": {
+    "start": "2026-11-24T09:40:32Z",
+    "end": "2026-12-30T10:17:59Z"
+  },
+  "status": "awaiting_editorial_approval",
+  "checked_primary_sources": [
+    "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+    "https://github.com/huggingface/trl/releases/tag/v1.21.0",
+    "https://api.github.com/repos/huggingface/trl/releases/tags/v1.21.0",
+    "https://pypi.org/project/trl/1.21.0/",
+    "https://arxiv.org/abs/2612.44916",
+    "https://arxiv.org/html/2612.44916v1",
+    "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+    "https://aws.amazon.com/about-aws/whats-new/2026/09/bedrock-managed-agents-preview/",
+    "https://aws.amazon.com/blogs/machine-learning/design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock/",
+    "https://help.openai.com/en/articles/9624314-model-release-notes"
+  ],
+  "accepted": [
+    {
+      "story_id": "anthropic-removes-claude-desktop-device-data-test",
+      "source_publication_date": "2026-12-29",
+      "action": "new_draft",
+      "reason": "A dated vendor disclosure changes how endpoint owners can assess an experiment involving personal accounts and device data."
+    },
+    {
+      "story_id": "trl-1-21-reduces-repeated-attention-and-changes-vllm-sync",
+      "source_publication_date": "2026-12-29",
+      "action": "new_draft",
+      "reason": "A tagged post-training release changes attention work and vLLM synchronization with measurable trade-offs."
+    },
+    {
+      "story_id": "agent-cache-study-replays-next-actions-after-tool-results-are-removed",
+      "source_publication_date": "2026-12-28",
+      "action": "new_draft",
+      "reason": "A controlled serving experiment links a cache policy to changes in the next agent action and states the limits of that evidence."
+    }
+  ],
+  "rejected": [
+    {
+      "candidate": "Amazon Bedrock Managed Agents for OpenAI as a new December preview",
+      "source_publication_date": "2026-12-28",
+      "reason": "The December tutorial explains an existing preview first announced by AWS on September 29. It does not establish a newly available service."
+    },
+    {
+      "candidate": "Amazon Bedrock model end-of-life guidance as a new lifecycle policy",
+      "source_publication_date": "2026-12-28",
+      "reason": "The post gives migration guidance for an existing lifecycle and does not announce a policy change."
+    }
+  ],
+  "emerging_trends_detected": 0,
+  "notes": "Follow-up to the December 29 research pass, which closed at 07:59:15 UTC. The three newly selected developments were available by that prior cutoff and had not been covered. The training and serving items concern different stages and do not establish adoption of a shared approach. No Signal Map movement is proposed. Edition 65 awaits human approval. The live edition and publication cursor are unchanged.",
+  "publication": {
+    "pull_request": null,
+    "commit": null,
+    "live_edition_changed": false,
+    "verified_url": null
+  }
+}
