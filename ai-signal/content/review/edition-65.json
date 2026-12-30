@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 1,
+  "edition": {
+    "id": "edition-65",
+    "title": "What Systems Keep",
+    "status": "editorial-review",
+    "preparedAt": "2026-12-30",
+    "publicationDate": null,
+    "editor": "Dugi Selmanaj",
+    "note": "Three drafts from the December 30 research pass. Human editorial approval pending."
+  },
+  "signalMapChanges": [],
+  "weekly": {
+    "title": "What Systems Keep",
+    "intro": "Anthropic retired a desktop data collection test. TRL changes how agent training reuses history and transfers weights. A preprint asks how long-running agents behave when a serving system reclaims cache memory.",
+    "theme": "What a client collects and what a runtime keeps both need to be tested in the environment where they operate.",
+    "watchNext": [
+      "What evidence can endpoint teams use to verify the scope and removal of desktop experiments?",
+      "Which workloads see an end-to-end gain from the new TRL release?",
+      "Does selective cache removal preserve outcomes across full agent tasks?"
+    ],
+    "closing": "Measure the actual client, workload or session before assuming that narrow findings apply to production."
+  },
+  "stories": [
+    {
+      "id": "anthropic-removes-claude-desktop-device-data-test",
+      "slug": "anthropic-removes-claude-desktop-device-data-test",
+      "title": "Anthropic removes a device-data test from Claude Desktop",
+      "summary": "Anthropic ended a fraud-prevention experiment on a subset of personal accounts and says its desktop code had broader access than the test required.",
+      "topic": "Endpoint telemetry and managed devices",
+      "category": "Security & Governance",
+      "signal": "Important",
+      "status": "draft",
+      "featured": true,
+      "publishedAt": "2026-12-29",
+      "updatedAt": "2026-12-30",
+      "author": "Dugi Selmanaj",
+      "visual": "governance",
+      "scenario": "An endpoint team reviews which desktop builds it manages and whether employees can use personal Claude accounts on company devices.",
+      "facts": [
+        {
+          "text": "Anthropic says the desktop test ran December 15–27 and reached fewer than 10% of Free, Pro, Max and Ultra accounts using the app. It says Team, Enterprise and API accounts and Claude Code in the terminal were outside the test.",
+          "sourceIds": [
+            "notice"
+          ],
+          "verifiedAt": "2026-12-30"
+        },
+        {
+          "text": "The vendor lists device identifiers and hardware, system and network details among the fields collected, depending on the device. It says the test did not read chats, documents or typed content.",
+          "sourceIds": [
+            "notice"
+          ],
+          "verifiedAt": "2026-12-30"
+        },
+        {
+          "text": "Anthropic says the test is disabled for all users and the stable desktop release 20.3155.2 removes the inactive code. The company says it is deleting test data except where legally required to retain it.",
+          "sourceIds": [
+            "notice"
+          ],
+          "verifiedAt": "2026-12-30"
+        },
+        {
+          "text": "Anthropic says the code was broader than the test required and could have allowed access to data that it did not collect.",
+          "sourceIds": [
+            "notice"
+          ],
+          "verifiedAt": "2026-12-30"
+        }
+      ],
+      "changed": "Anthropic turned off the test and issued desktop updates that remove its inactive code. The notice spells out the experiment's account scope, device data and deletion plan.",
+      "whyItMatters": "An experiment can follow the account while running on a company laptop. Reviewing the enterprise tenant alone leaves endpoint teams with an incomplete picture when personal accounts can use the same client.",
+      "technicalImpact": "Check the affected client versions and how updates reach managed devices. For similar experiments, require a list of allowed fields, a separate review of what the client code can access, and a way to verify that collection has stopped.",
+      "businessImpact": "Endpoint owners and SaaS buyers have different evidence to request. The vendor can describe which accounts participated, while IT can establish which builds and account types are allowed on its devices.",
+      "outlook": "Conditional outlook: if vendors document endpoint experiments by client version and account tier, IT teams could assess changes before software rolls out to managed devices.",
+      "uncertainties": [
+        "The account scope and data fields come from Anthropic's disclosure. The notice does not provide an independent audit or per-account participation records.",
+        "Deletion is described as in progress, with exceptions for legal retention. The notice gives no completion date.",
+        "Fraud prevention can depend on device signals. The trade-off turns on which fields are needed and how narrowly the client implements collection."
+      ],
+      "analysis": "For a desktop rollout, ask three concrete questions. Which account types activate the code, what can the code access, and which version removes it?",
+      "sources": [
+        {
+          "id": "notice",
+          "title": "Removing a fraud prevention test from Claude",
+          "publisher": "Anthropic, Claude Help Center",
+          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+          "publishedAt": "2026-12-29",
+          "accessedAt": "2026-12-30",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "The Claude Help Center notice is dated December 29 in its page metadata. Collection, account coverage and remediation are attributed to Anthropic.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "trl-1-21-reduces-repeated-attention-and-changes-vllm-sync",
+      "slug": "trl-1-21-reduces-repeated-attention-and-changes-vllm-sync",
+      "title": "TRL 1.21 cuts repeated work in branching agent training",
+      "summary": "Hugging Face changes how asynchronous training processes shared histories and how online trainers send weights to vLLM.",
+      "topic": "Agent post-training infrastructure",
+      "category": "Infrastructure",
+      "signal": "Important",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-12-29",
+      "updatedAt": "2026-12-30",
+      "author": "Dugi Selmanaj",
+      "visual": "infrastructure",
+      "scenario": "A training team reruns a branching agent workload on the old and new stack with the same model, task mix and hardware.",
+      "facts": [
+        {
+          "text": "Hugging Face released TRL v1.21.0 on December 29. PyPI records package files for the same version on that date.",
+          "sourceIds": [
+            "release",
+            "package"
+          ],
+          "verifiedAt": "2026-12-30"
+        },
+        {
+          "text": "The release says AsyncGRPO attention reads each sample's path through a packed tree once, where the previous implementation read it once per segment.",
+          "sourceIds": [
+            "release"
+          ],
+          "verifiedAt": "2026-12-30"
+        },
+        {
+          "text": "Online trainers now send weights to vLLM under the original checkpoint names and layout. The release also documents an adapter-only sync option for a LoRA-enabled vLLM server.",
+          "sourceIds": [
+            "release"
+          ],
+          "verifiedAt": "2026-12-30"
+        },
+        {
+          "text": "In one Qwen3-8B comparison reported by the maintainers, adapter-only sync reduced peak reserved trainer memory from 25.6 to 17.9 GiB and increased step time from 2.20 to 2.90 seconds.",
+          "sourceIds": [
+            "release"
+          ],
+          "verifiedAt": "2026-12-30"
+        }
+      ],
+      "changed": "The release changes how AsyncGRPO attention reads paths through a packed tree. It also sends online training weights in the checkpoint layout that vLLM expects and adds an option to sync a LoRA adapter by itself.",
+      "whyItMatters": "A training run can spend accelerator time both reprocessing shared history and moving weights between the trainer and the rollout server. Which change pays off depends on where the run spends time and memory.",
+      "technicalImpact": "Compare step time, peak memory and valid rollouts per hour on the same task set. For deployments using vLLM, verify that the rollout worker applies each update and that the serving stack supports the selected mode.",
+      "businessImpact": "A workload that was constrained by memory may fit the available hardware after an upgrade. If the run is already limited by generation or environment speed, a faster attention calculation may have little impact on the overall budget.",
+      "outlook": "Conditional outlook: if the changes improve time per validated rollout under representative loads, teams could afford longer training trajectories on the same hardware.",
+      "uncertainties": [
+        "The tagged notes say trees sharing only the initial prompt cost the same as before. The attention gain depends on where the branches occur.",
+        "The maintainer's adapter-only test trades lower reserved trainer memory for a slower step. The result is specific to the tested configuration.",
+        "The release notes warn that combining vLLM generation with tensor-parallel groups can still produce different completions across ranks without an error."
+      ],
+      "analysis": "Benchmark the training run you actually pay for. A faster kernel and a smaller weight transfer can remove different bottlenecks.",
+      "sources": [
+        {
+          "id": "release",
+          "title": "v1.21.0",
+          "publisher": "Hugging Face TRL on GitHub",
+          "url": "https://github.com/huggingface/trl/releases/tag/v1.21.0",
+          "publishedAt": "2026-12-29",
+          "accessedAt": "2026-12-30",
+          "kind": "primary"
+        },
+        {
+          "id": "package",
+          "title": "trl 1.21.0",
+          "publisher": "PyPI",
+          "url": "https://pypi.org/project/trl/1.21.0/",
+          "publishedAt": "2026-12-29",
+          "accessedAt": "2026-12-30",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "The tagged release documents the features and known limitations. PyPI records distribution of the same version on December 29.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "agent-cache-study-replays-next-actions-after-tool-results-are-removed",
+      "slug": "agent-cache-study-replays-next-actions-after-tool-results-are-removed",
+      "title": "A cache study tests what agents lose when old tool results go",
+      "summary": "Researchers replay individual agent calls to measure how selective cache trimming changes the next action.",
+      "topic": "Agent inference and cache eviction",
+      "category": "Research",
+      "signal": "Interesting",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-12-28",
+      "updatedAt": "2026-12-30",
+      "author": "Dugi Selmanaj",
+      "visual": "research",
+      "scenario": "A team running long search sessions measures how a cache policy changes the agent's next tool call when memory fills.",
+      "facts": [
+        {
+          "text": "The authors submitted the preprint on December 28. They replayed single model calls with altered key-value cache contents across three open-weight models on coding and search benchmarks.",
+          "sourceIds": [
+            "paper"
+          ],
+          "verifiedAt": "2026-12-30"
+        },
+        {
+          "text": "The selective policy removes cache entries for older tool results while keeping the agent's own messages. The authors report smaller changes to the next action than when the prior history is removed wholesale.",
+          "sourceIds": [
+            "paper"
+          ],
+          "verifiedAt": "2026-12-30"
+        },
+        {
+          "text": "The authors report that rebuilding a cache from the remaining context can reduce time to first token compared with rebuilding from the full context. They did not measure complete task success.",
+          "sourceIds": [
+            "paper"
+          ],
+          "verifiedAt": "2026-12-30"
+        }
+      ],
+      "changed": "The preprint gives serving teams a controlled way to compare cache policies by replaying the same call. It measures the impact of preserving the agent's own history while removing tool results it already acted on.",
+      "whyItMatters": "Two sessions can have the same visible messages and different cached representations. That makes a cache policy part of the system behavior that teams need to test alongside latency.",
+      "technicalImpact": "Compare the full cache, selective removal and a rebuilt cache on identical sessions. Follow any replay study with complete runs that check task outcome and whether important evidence survives later turns.",
+      "businessImpact": "Selective cache retention could free capacity on long, tool-heavy sessions. Savings depend on memory pressure, eviction frequency and the cost of retrying work when a later decision changes.",
+      "outlook": "Conditional outlook: if end-to-end trials preserve task success, serving platforms could use selective cache retention for workloads with predictable tool-output patterns.",
+      "uncertainties": [
+        "The experiment measures individual next actions. It leaves open whether small changes accumulate over a complete task.",
+        "A fact that survives only in a dropped tool response can disappear from the rebuilt cache if the agent never recorded it in its own messages.",
+        "The paper tests three models in one serving system on coding and search tasks. Other model sizes, tasks and serving configurations may behave differently."
+      ],
+      "analysis": "Check what the agent still knows after you reclaim the memory. The next-call replay is a starting point for a longer test.",
+      "sources": [
+        {
+          "id": "paper",
+          "title": "Same Text, Different Cache: Characterizing KV Cache Interventions in LLM Agents",
+          "publisher": "Arya Raeesi, Isak Olav Sjøberg and Einar Nævdal on arXiv",
+          "url": "https://arxiv.org/abs/2612.44916",
+          "publishedAt": "2026-12-28",
+          "accessedAt": "2026-12-30",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "The authors’ arXiv preprint provides the methodology, measured comparisons and limitations. The results are experimental.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    }
+  ]
+}
