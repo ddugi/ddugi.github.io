@@ -1,0 +1,59 @@
+{
+  "run_date": "2026-12-31",
+  "research_window": {
+    "start": "2026-11-24T09:40:32Z",
+    "end": "2026-12-31T09:55:36Z"
+  },
+  "status": "awaiting_editorial_approval",
+  "checked_primary_sources": [
+    "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS217&mCode=D010030000&nttId=12765",
+    "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=C020010000&nttId=12762",
+    "https://github.com/OpenBMB/MiniCPM-o",
+    "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+    "https://huggingface.co/api/models/openbmb/MiniCPM-o-5_5/commits/main",
+    "https://huggingface.co/api/models/openbmb/MiniCPM-o-5_5-gguf/commits/main",
+    "https://robotics.xiaomi.com/xiaomi-robotics-2.html",
+    "https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/",
+    "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.65"
+  ],
+  "accepted": [
+    {
+      "story_id": "south-korea-issues-privacy-guidance-for-agent-memory-and-actions",
+      "source_publication_date": "2026-12-28",
+      "action": "new_draft",
+      "reason": "Agent-specific privacy guidance turns memory controls and action confirmation into concrete engineering questions."
+    },
+    {
+      "story_id": "openbmb-releases-minicpm-o-5-5-weights-for-full-duplex-agents",
+      "source_publication_date": "2026-12-29",
+      "action": "new_draft",
+      "reason": "Downloadable weights and deployment notes enable tests of concurrent dialogue and tool execution on self-managed infrastructure."
+    },
+    {
+      "story_id": "xiaomi-robotics-2-reports-20-hour-factory-box-folding-run",
+      "source_publication_date": "2026-12-30",
+      "action": "new_draft",
+      "reason": "The dated factory trial reports a workload, duration and output count that can inform a scoped follow-up evaluation."
+    }
+  ],
+  "rejected": [
+    {
+      "candidate": "AWS AgentCore OAuth client credentials guide as a new launch",
+      "source_publication_date": "2026-12-29",
+      "reason": "The AWS post describes a pattern using existing gateway inference targets and a standard credential grant. It does not announce a new service capability."
+    },
+    {
+      "candidate": "Qwen Code TypeScript SDK v0.1.65 as a separate platform signal",
+      "source_publication_date": "2026-12-30",
+      "reason": "The tagged SDK entry records the bundled CLI version. The packaging change alone does not warrant a separate story."
+    }
+  ],
+  "emerging_trends_detected": 0,
+  "notes": "Follow-up to the December 30 audit, closed at 10:17:59 UTC. The PIPC guide and OpenBMB release were backfilled after checking prior drafts and coverage. The guidance, duplex release and factory trial concern distinct use cases. No Signal Map movement is proposed. Edition 66 awaits human approval. The live edition and publication cursor are unchanged.",
+  "publication": {
+    "pull_request": null,
+    "commit": null,
+    "live_edition_changed": false,
+    "verified_url": null
+  }
+}
