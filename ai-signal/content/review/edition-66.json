@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 1,
+  "edition": {
+    "id": "edition-66",
+    "title": "When a Session Keeps Running",
+    "status": "editorial-review",
+    "preparedAt": "2026-12-31",
+    "publicationDate": null,
+    "editor": "Dugi Selmanaj",
+    "note": "Three drafts from the December 31 research pass. Human editorial approval pending."
+  },
+  "signalMapChanges": [],
+  "weekly": {
+    "title": "When a Session Keeps Running",
+    "intro": "South Korea's privacy regulator addresses agent memory and actions. OpenBMB releases a model that can listen while tools run. Xiaomi reports what two robots did over 20 hours at one station.",
+    "theme": "Longer operations make it important to know what a system keeps, how a user can interrupt it, and how it recovers when conditions change.",
+    "watchNext": [
+      "Can users inspect and correct remembered data across the services an agent uses?",
+      "What happens to work in flight when a person interrupts a duplex agent?",
+      "Can other stations reproduce Xiaomi's reported output with documented quality and recovery metrics?"
+    ],
+    "closing": "Test the whole session, including the moments when a user changes direction or the environment changes."
+  },
+  "stories": [
+    {
+      "id": "south-korea-issues-privacy-guidance-for-agent-memory-and-actions",
+      "slug": "south-korea-issues-privacy-guidance-for-agent-memory-and-actions",
+      "title": "South Korea's privacy regulator addresses what agents remember and do",
+      "summary": "The guidance covers data access for a specific task, user controls over memory and confirmation before consequential actions.",
+      "topic": "Privacy controls for AI agents",
+      "category": "Security & Governance",
+      "signal": "Important",
+      "status": "draft",
+      "featured": true,
+      "publishedAt": "2026-12-28",
+      "updatedAt": "2026-12-31",
+      "author": "Dugi Selmanaj",
+      "visual": "governance",
+      "scenario": "A booking agent searches for options, remembers a travel preference and later sends the information needed to complete a reservation. The team maps what data each step needs and who can change it.",
+      "facts": [
+        {
+          "text": "South Korea's Personal Information Protection Commission published its guide on processing personal information in agentic AI on December 28 and revised its AI privacy risk management model to address agent workflows.",
+          "sourceIds": [
+            "guide",
+            "notice"
+          ],
+          "verifiedAt": "2026-12-31"
+        },
+        {
+          "text": "The commission recommends limiting data access and permissions to what the requested task needs. It recommends using execution records to check that scope and clarifying responsibility across participating providers.",
+          "sourceIds": [
+            "notice"
+          ],
+          "verifiedAt": "2026-12-31"
+        },
+        {
+          "text": "The commission recommends making stored personal information visible and allowing users to inspect, correct or delete it. It also recommends advance confirmation for actions with significant effects or consequences that are difficult to reverse.",
+          "sourceIds": [
+            "notice"
+          ],
+          "verifiedAt": "2026-12-31"
+        }
+      ],
+      "changed": "The regulator gives agent developers and operators specific privacy design questions about what an agent may access, how it records its work and where a user should confirm an action.",
+      "whyItMatters": "An agent can involve several service providers in one request. A user who corrects a preference or disputes an action needs someone who can trace what happened across that chain.",
+      "technicalImpact": "Map the data each tool needs and verify the resulting access in execution records. Test whether a user can inspect, correct and remove remembered details. Place a confirmation step close to the action it authorizes.",
+      "businessImpact": "Agent owners may need evidence from model, platform and tool providers to answer a privacy request. Responsibilities and access to records can matter when choosing integrations and negotiating support.",
+      "outlook": "Conditional outlook: if service providers adopt compatible memory controls and action records, investigating a disputed agent action could require fewer manual handoffs.",
+      "uncertainties": [
+        "The guide addresses South Korea's privacy framework. How it applies depends on the service, the purpose of processing and the parties involved.",
+        "Keeping records helps teams reconstruct decisions. Detailed logs can also hold personal data and need their own access and retention controls.",
+        "The guidance gives design criteria. It does not show how consistently operators will implement them."
+      ],
+      "analysis": "Follow one personal detail through memory, a tool call and a user correction. That exercise shows who can explain, change or remove it.",
+      "sources": [
+        {
+          "id": "guide",
+          "title": "에이전틱 AI 개인정보 처리 안내서",
+          "publisher": "Personal Information Protection Commission",
+          "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS217&mCode=D010030000&nttId=12765",
+          "publishedAt": "2026-12-28",
+          "accessedAt": "2026-12-31",
+          "kind": "primary"
+        },
+        {
+          "id": "notice",
+          "title": "에이전트에 일 맡겨도 내 개인정보는 안전하게 개인정보위, ｢에이전틱 AI 개인정보 처리 안내서｣ 발간",
+          "publisher": "Personal Information Protection Commission",
+          "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=C020010000&nttId=12762",
+          "publishedAt": "2026-12-24",
+          "accessedAt": "2026-12-31",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "The PIPC guide entry is dated December 28. The press material has a December 24 registration date and names December 28 as the release date for the guidance and revised risk model.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "openbmb-releases-minicpm-o-5-5-weights-for-full-duplex-agents",
+      "slug": "openbmb-releases-minicpm-o-5-5-weights-for-full-duplex-agents",
+      "title": "OpenBMB releases weights for an agent that listens during tool calls",
+      "summary": "MiniCPM-o 5.5 gives teams a self-hosted path to test live audio and video interaction while background work is in flight.",
+      "topic": "Real-time multimodal agent serving",
+      "category": "Models",
+      "signal": "Important",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-12-29",
+      "updatedAt": "2026-12-31",
+      "author": "Dugi Selmanaj",
+      "visual": "infrastructure",
+      "scenario": "A visual help desk tests whether its assistant handles a spoken correction while an inventory lookup is still running.",
+      "facts": [
+        {
+          "text": "OpenBMB announced MiniCPM-o 5.5 weights and deployment guides on December 29. It lists a BF16 checkpoint and quantized variants, and the main Hugging Face model card lists Apache 2.0.",
+          "sourceIds": [
+            "release",
+            "model"
+          ],
+          "verifiedAt": "2026-12-31"
+        },
+        {
+          "text": "The card documents separate full-duplex modes with and without tool calling. In both, the model can keep receiving input while speaking.",
+          "sourceIds": [
+            "model"
+          ],
+          "verifiedAt": "2026-12-31"
+        },
+        {
+          "text": "OpenBMB's desktop integration can delegate longer tasks to a background model or agent. The project says MiniCPM-o 5.5 alone does not provide end-to-end desktop control.",
+          "sourceIds": [
+            "release",
+            "model"
+          ],
+          "verifiedAt": "2026-12-31"
+        }
+      ],
+      "changed": "The weights and inference guides let teams test live dialogue and tool execution on infrastructure they control. The desktop design can hand longer operations to a background agent.",
+      "whyItMatters": "A user can change their mind while the system is listening and acting. The application needs a clear rule for which instruction is current and what happens to work already underway.",
+      "technicalImpact": "Exercise interruptions, slow tool responses and cancellation on the exact model and runtime intended for deployment. Check that the application handles a late response from work the user already redirected.",
+      "businessImpact": "Self-hosting gives product teams a way to evaluate where media is processed and how much serving capacity the workflow needs. Running the speech interface and background tools adds operational work.",
+      "outlook": "Conditional outlook: if independent tests show that interruptions are handled reliably on target hardware, teams could use duplex interfaces where the user needs to stay in the loop during a tool call.",
+      "uncertainties": [
+        "The maintainer's device measurements apply to a particular optimized configuration. Performance and available modalities may differ across weight formats and runtimes.",
+        "The project documents end-to-end desktop control as requiring a separate background model or agent. The model's conversational performance cannot establish the reliability of that combined workflow.",
+        "Background integrations can introduce separate data handling and control boundaries, even when the conversational model runs locally."
+      ],
+      "analysis": "The test that matters is what happens when the user says stop while a tool is still working. Run that on the full system you plan to ship.",
+      "sources": [
+        {
+          "id": "release",
+          "title": "OpenBMB/MiniCPM-o",
+          "publisher": "OpenBMB on GitHub",
+          "url": "https://github.com/OpenBMB/MiniCPM-o",
+          "publishedAt": "2026-12-29",
+          "accessedAt": "2026-12-31",
+          "kind": "primary"
+        },
+        {
+          "id": "model",
+          "title": "openbmb/MiniCPM-o-5_5",
+          "publisher": "OpenBMB on Hugging Face",
+          "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+          "publishedAt": "2026-12-29",
+          "accessedAt": "2026-12-31",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "The maintainer's December 29 announcement records the public release of weights and serving guides. The model card documents the modes and Apache 2.0 label for the main checkpoint.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "xiaomi-robotics-2-reports-20-hour-factory-box-folding-run",
+      "slug": "xiaomi-robotics-2-reports-20-hour-factory-box-folding-run",
+      "title": "Xiaomi reports a 20-hour robot run at a factory station",
+      "summary": "Two robots folded 3,294 boxes in a company-reported trial. The result gives operators a concrete workload to compare against their own line requirements.",
+      "topic": "Robot reliability on production tasks",
+      "category": "Robotics",
+      "signal": "Interesting",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-12-30",
+      "updatedAt": "2026-12-31",
+      "author": "Dugi Selmanaj",
+      "visual": "research",
+      "scenario": "A factory team considers a pilot at a packaging station and defines acceptable cycle time, defective output and recovery after a stop.",
+      "facts": [
+        {
+          "text": "Xiaomi Robotics introduced Xiaomi-Robotics-2 on December 30. It reports that two robots folded 3,294 boxes over 20 hours of continuous autonomous operation at its EV factory's box-folding station.",
+          "sourceIds": [
+            "report"
+          ],
+          "verifiedAt": "2026-12-31"
+        },
+        {
+          "text": "Xiaomi says it used simulation-generated examples in repeated fine-tuning to improve reliability under varied operating conditions.",
+          "sourceIds": [
+            "report"
+          ],
+          "verifiedAt": "2026-12-31"
+        },
+        {
+          "text": "The launch page describes open-sourcing the model and offering API services as plans.",
+          "sourceIds": [
+            "report"
+          ],
+          "verifiedAt": "2026-12-31"
+        }
+      ],
+      "changed": "Xiaomi reports a multi-hour factory trial alongside its open-task evaluation. The report puts a sustained workload and output count next to shorter manipulation tests.",
+      "whyItMatters": "Keeping a station running through repeated material variation is a different engineering problem from completing a short task once. The longer run gives operators a starting point for asking about yield, interruptions and recovery.",
+      "technicalImpact": "In a pilot, record accepted and rejected units, interventions, stops and time to recover. Compare the robot with the existing method on the same station and materials.",
+      "businessImpact": "A long run is useful evidence when deciding whether to evaluate a station. A deployment case still depends on accepted throughput, changeover time, integration costs and who supports the equipment.",
+      "outlook": "Conditional outlook: if independently observed trials show similar reliability across stations and materials, companies could compare generalist policies with dedicated automation for narrowly scoped packaging work.",
+      "uncertainties": [
+        "The box count and duration come from Xiaomi. The report does not give a defect rate, restart log or comparison with the station's previous throughput.",
+        "The factory result covers one repeated workload. It gives limited evidence about performance on other lines or during changeovers.",
+        "The announcement describes public model and API access as future plans. It does not establish access for an independent replication."
+      ],
+      "analysis": "Count the good boxes and the stops. Both numbers are needed to turn a trial into a production decision.",
+      "sources": [
+        {
+          "id": "report",
+          "title": "Xiaomi-Robotics-2: A Generalist Robot Foundation Model for the Real World",
+          "publisher": "Xiaomi Robotics",
+          "url": "https://robotics.xiaomi.com/xiaomi-robotics-2.html",
+          "publishedAt": "2026-12-30",
+          "accessedAt": "2026-12-31",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "Xiaomi's dated research page is the primary account of the factory test and its evaluation. The production figures are vendor-reported.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    }
+  ]
+}
