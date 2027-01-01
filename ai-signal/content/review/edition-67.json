@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 1,
+  "edition": {
+    "id": "edition-67",
+    "title": "What It Takes to Run and Recover",
+    "status": "editorial-review",
+    "preparedAt": "2027-01-01",
+    "publicationDate": null,
+    "editor": "Dugi Selmanaj",
+    "note": "Three drafts from the January 1 research pass. Human editorial approval pending."
+  },
+  "signalMapChanges": [],
+  "weekly": {
+    "title": "What It Takes to Run and Recover",
+    "intro": "AWS adds in-cluster inference benchmarking. River releases a sparse base model with a large checkpoint. Ansible Galaxy's partial recovery shows what registry consumers and publishers need at different times.",
+    "theme": "Deployment depends on the configuration, artifacts and access that teams can verify and recover.",
+    "watchNext": [
+      "Which ranked inference configurations hold up against real traffic?",
+      "What does River-1-Base cost to serve after post-training?",
+      "When can Ansible maintainers publish again, and how do teams recover access?"
+    ],
+    "closing": "Record the settings, artifact versions and identities needed to reproduce a working deployment."
+  },
+  "stories": [
+    {
+      "id": "aws-brings-sagemaker-inference-recommendations-to-hyperpod-eks",
+      "slug": "aws-brings-sagemaker-inference-recommendations-to-hyperpod-eks",
+      "title": "SageMaker can benchmark inference on the cluster that will serve it",
+      "summary": "AWS extended inference recommendations to EKS-backed HyperPod clusters and returns measured configurations as Kubernetes manifests.",
+      "topic": "GPU inference sizing on Kubernetes",
+      "category": "Infrastructure",
+      "signal": "Important",
+      "status": "draft",
+      "featured": true,
+      "publishedAt": "2026-12-30",
+      "updatedAt": "2027-01-01",
+      "author": "Dugi Selmanaj",
+      "visual": "infrastructure",
+      "scenario": "A platform team sizes a model for bursty requests and checks whether candidates still meet the latency target with realistic prompt lengths and request concurrency.",
+      "facts": [
+        {
+          "text": "On December 30, AWS announced inference recommendations for SageMaker HyperPod clusters orchestrated by Amazon EKS. The job tests candidate serving configurations on a temporary node in the cluster.",
+          "sourceIds": [
+            "announcement"
+          ],
+          "verifiedAt": "2027-01-01"
+        },
+        {
+          "text": "The job benchmarks candidates with NVIDIA AIPerf and ranks measured configurations against a selected goal such as throughput, time to first token or cost.",
+          "sourceIds": [
+            "announcement"
+          ],
+          "verifiedAt": "2027-01-01"
+        },
+        {
+          "text": "AWS says the job exports Kubernetes Deployment and Service manifests to S3, plus an InferenceEndpointConfig when the cluster uses the relevant HyperPod inference add-on. The operator applies a recommendation separately.",
+          "sourceIds": [
+            "announcement"
+          ],
+          "verifiedAt": "2027-01-01"
+        }
+      ],
+      "changed": "HyperPod operators can run the recommendation job in their cluster and inspect the deployment files associated with the measurements. Earlier jobs ran on infrastructure provisioned by SageMaker AI.",
+      "whyItMatters": "Container choice, GPU placement and batching are linked. The measured manifest gives teams a concrete configuration to review, reproduce and compare with what they deploy.",
+      "technicalImpact": "Supply a traffic profile that reflects real prompt lengths and concurrency. Check measurement warnings and the generated manifest before applying it, then repeat the critical tests under representative contention.",
+      "businessImpact": "An automated sweep can reduce manual tuning work. The economics still depend on the time the job spends provisioning and benchmarking and on whether the selected setup holds up under production traffic.",
+      "outlook": "Conditional outlook: if benchmark jobs produce repeatable results under changing traffic, teams could attach measured deployment candidates to release reviews when they upgrade a model or runtime.",
+      "uncertainties": [
+        "The benchmark uses a temporary node and a supplied load profile. Results can differ from a full rollout with competing workloads.",
+        "AWS warns that a pod scheduled onto the benchmark node stops when the temporary node is removed. Candidates may also count against HyperPod task-governance quota.",
+        "The demonstration used synthetic requests. AWS says its tokenizer choice inflated the example's output-token counts relative to the model server's count."
+      ],
+      "analysis": "Keep the traffic profile and measurement beside the manifest. That gives the next reviewer a way to tell whether last month's winning configuration still fits.",
+      "sources": [
+        {
+          "id": "announcement",
+          "title": "Amazon SageMaker Optimized Generative AI inference recommendations are now available on your Amazon SageMaker HyperPod clusters",
+          "publisher": "AWS",
+          "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/",
+          "publishedAt": "2026-12-30",
+          "accessedAt": "2027-01-01",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "AWS's dated announcement establishes availability, job behavior and the scope and limitations of its example.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "river-releases-river-1-base-with-sparse-architecture-and-open-weights",
+      "slug": "river-releases-river-1-base-with-sparse-architecture-and-open-weights",
+      "title": "River publishes a sparse base model with a nearly 5 TiB checkpoint",
+      "summary": "River-1-Base gives teams a downloadable starting point for post-training. Its published active parameter count covers only a fraction of the full checkpoint.",
+      "topic": "Sparse base models and deployment requirements",
+      "category": "Models",
+      "signal": "Important",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-12-31",
+      "updatedAt": "2027-01-01",
+      "author": "Dugi Selmanaj",
+      "visual": "infrastructure",
+      "scenario": "A research team estimates storage, accelerator capacity and post-training time before comparing River with another base model on its own code tasks.",
+      "facts": [
+        {
+          "text": "River AI announced River-1-Base and published downloadable weights on December 31. The release describes it as a pretrained base model.",
+          "sourceIds": [
+            "announcement",
+            "weights"
+          ],
+          "verifiedAt": "2027-01-01"
+        },
+        {
+          "text": "River reports 2.66 trillion total parameters, about 52.8 billion active per token under its stated counting convention, and a 4.96 TiB checkpoint export.",
+          "sourceIds": [
+            "announcement"
+          ],
+          "verifiedAt": "2027-01-01"
+        },
+        {
+          "text": "The River Open Model License Agreement requires the River name in models externally released or distributed after being trained, fine-tuned or otherwise improved using the weights or derivatives. The text also includes redistribution conditions and an acceptable use policy.",
+          "sourceIds": [
+            "license"
+          ],
+          "verifiedAt": "2027-01-01"
+        }
+      ],
+      "changed": "The downloadable checkpoint lets teams evaluate River's architecture and post-train the weights. The model was released at the base stage.",
+      "whyItMatters": "Sparse routing limits which experts contribute to a token. The serving system still has to place the checkpoint and move data between devices, so active parameter count is a poor shortcut for deployment cost.",
+      "technicalImpact": "Estimate storage and placement for the entire checkpoint. Measure network traffic, memory and latency with the intended runtime, then compare post-trained models using the same task and serving budget.",
+      "businessImpact": "The release gives teams another base model to evaluate for specialized workloads. Hardware capacity and the terms for distributing the resulting model both matter before budgeting a product rollout.",
+      "outlook": "Conditional outlook: if runtimes serve the checkpoint efficiently and independent evaluations reproduce the reported gains, it could become a practical starting point for teams that already operate large accelerator clusters.",
+      "uncertainties": [
+        "The vendor reports its own benchmarks and pretraining comparisons. Those comparisons do not establish post-trained quality or real serving cost.",
+        "The vendor reports a native context of roughly one million tokens, but the stated LongBench-v2 comparison used a 256K context limit.",
+        "River's announcement summarizes distribution terms. The published license also sets conditions on redistribution and acceptable use."
+      ],
+      "analysis": "Before choosing this checkpoint, price the full deployment and decide how you will evaluate post-training. A sparse model can still be a large operational commitment.",
+      "sources": [
+        {
+          "id": "announcement",
+          "title": "Introducing River-1-Base: Beyond Frontier Efficiency",
+          "publisher": "River AI",
+          "url": "https://river.ai/river-1-base",
+          "publishedAt": "2026-12-31",
+          "accessedAt": "2027-01-01",
+          "kind": "primary"
+        },
+        {
+          "id": "weights",
+          "title": "riverai-org/River-1-Base",
+          "publisher": "River AI on Hugging Face",
+          "url": "https://huggingface.co/riverai-org/River-1-Base",
+          "publishedAt": "2026-12-31",
+          "accessedAt": "2027-01-01",
+          "kind": "primary"
+        },
+        {
+          "id": "license",
+          "title": "River Open Model License Agreement",
+          "publisher": "River AI",
+          "url": "https://huggingface.co/riverai-org/River-1-Base/raw/main/LICENSE",
+          "publishedAt": "2026-12-31",
+          "accessedAt": "2027-01-01",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "The announcement and model repository establish the December 31 release. Parameter counts and checkpoint size come from River. The repository's license text is the source for redistribution terms.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "ansible-community-galaxy-restores-downloads-and-invalidates-tokens",
+      "slug": "ansible-community-galaxy-restores-downloads-and-invalidates-tokens",
+      "title": "Ansible Community Galaxy restores downloads and resets access",
+      "summary": "A project update describes a partial recovery, a review of stored collections and credential invalidation. Red Hat separately issued an Automation Platform update.",
+      "topic": "Automation package supply chain resilience",
+      "category": "Security & Governance",
+      "signal": "Important",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-12-30",
+      "updatedAt": "2027-01-01",
+      "author": "Dugi Selmanaj",
+      "visual": "governance",
+      "scenario": "A platform team tests whether its deployment runners can rebuild from pinned collections during a registry outage and whether publishing can recover after a token reset.",
+      "facts": [
+        {
+          "text": "An Ansible project update posted at 15:30 UTC on December 30 said downloads were enabled and uploads remained disabled as its review continued.",
+          "sourceIds": [
+            "project"
+          ],
+          "verifiedAt": "2027-01-01"
+        },
+        {
+          "text": "The project said it compared stored roles and collections with on-disk files and checksums and found no evidence of corruption or tampering in that review.",
+          "sourceIds": [
+            "project"
+          ],
+          "verifiedAt": "2027-01-01"
+        },
+        {
+          "text": "The project said it invalidated web sessions, sessions used by the GalaxyNG GitHub app and Galaxy tokens.",
+          "sourceIds": [
+            "project"
+          ],
+          "verifiedAt": "2027-01-01"
+        },
+        {
+          "text": "On December 31, Red Hat issued security advisory RHSA-2026:123230 for Ansible Automation Platform 2.5 and provided an update for affected installations.",
+          "sourceIds": [
+            "advisory"
+          ],
+          "verifiedAt": "2027-01-01"
+        }
+      ],
+      "changed": "The public project resumed downloads and kept uploads disabled in its December 30 update. It invalidated credentials and sessions during the outage. Red Hat separately issued a security update for Automation Platform 2.5.",
+      "whyItMatters": "A package registry serves two different jobs. Consumers need known artifacts for repeatable builds, and maintainers need a way to recover publishing credentials without weakening release controls.",
+      "technicalImpact": "Check which jobs consume collections and which publish them. Verify cached artifacts against expected versions and digests, replace invalidated publishing credentials where needed, and check the vendor advisory for affected platform installations.",
+      "businessImpact": "Teams with reviewed internal copies of critical collections have more options during a registry interruption. They also take on keeping those copies current and tracking the provenance of each update.",
+      "outlook": "Conditional outlook: if teams test public registry outages alongside credential resets, their recovery plans could better reflect what automated deployments and maintainers need at each stage.",
+      "uncertainties": [
+        "The project reports no evidence of tampering in its artifact inspection. That is a statement about the scope of the review, and teams still need to account for the exact artifacts their systems consumed.",
+        "The December 30 project update gives no date for full restoration.",
+        "The public service update and the commercial platform advisory cover different scopes. Their timing alone does not establish a shared incident cause."
+      ],
+      "analysis": "Rehearse two recoveries. Rebuild from a known set of collections, then restore publishing with fresh credentials and verify the first release.",
+      "sources": [
+        {
+          "id": "project",
+          "title": "Galaxy.ansible.com is in limited functionality mode",
+          "publisher": "Ansible Community Forum, project update by gundalow",
+          "url": "https://forum.ansible.com/t/galaxy-ansible-com-is-in-limited-functionality-mode/47041?page=4",
+          "publishedAt": "2026-12-30",
+          "accessedAt": "2027-01-01",
+          "kind": "primary"
+        },
+        {
+          "id": "advisory",
+          "title": "RHSA-2026:123230 - Security Advisory",
+          "publisher": "Red Hat",
+          "url": "https://access.redhat.com/errata/RHSA-2026:123230",
+          "publishedAt": "2026-12-31",
+          "accessedAt": "2027-01-01",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "The dated Ansible project update establishes the service and credential actions. The Red Hat advisory separately sets out the Automation Platform 2.5 update.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    }
+  ]
+}

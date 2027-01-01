@@ -1,0 +1,59 @@
+{
+  "run_date": "2027-01-01",
+  "research_window": {
+    "start": "2026-11-24T09:40:32Z",
+    "end": "2027-01-01T16:45:42Z"
+  },
+  "status": "awaiting_editorial_approval",
+  "checked_primary_sources": [
+    "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/",
+    "https://river.ai/river-1-base",
+    "https://huggingface.co/riverai-org/River-1-Base",
+    "https://huggingface.co/riverai-org/River-1-Base/raw/main/LICENSE",
+    "https://huggingface.co/api/models/riverai-org/River-1-Base/commits/main",
+    "https://forum.ansible.com/t/galaxy-ansible-com-is-in-limited-functionality-mode/47041?page=4",
+    "https://access.redhat.com/errata/RHSA-2026:123230",
+    "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20270101T064715Z-v1.1.2",
+    "https://www.alibabacloud.com/help/en/model-studio/newly-released-models?2b5ec386_page=2"
+  ],
+  "accepted": [
+    {
+      "story_id": "aws-brings-sagemaker-inference-recommendations-to-hyperpod-eks",
+      "source_publication_date": "2026-12-30",
+      "action": "new_draft",
+      "reason": "The update brings measured, manifest-backed recommendations to existing HyperPod clusters."
+    },
+    {
+      "story_id": "river-releases-river-1-base-with-sparse-architecture-and-open-weights",
+      "source_publication_date": "2026-12-31",
+      "action": "new_draft",
+      "reason": "Downloadable weights and a dated license let teams evaluate a new sparse base model under documented infrastructure and distribution constraints."
+    },
+    {
+      "story_id": "ansible-community-galaxy-restores-downloads-and-invalidates-tokens",
+      "source_publication_date": "2026-12-30",
+      "action": "new_draft",
+      "reason": "The recovery and security notices support a practical distinction between package availability, credential recovery and platform patching."
+    }
+  ],
+  "rejected": [
+    {
+      "candidate": "Hermes Agent January 1 canary as a stable release",
+      "source_publication_date": "2027-01-01",
+      "reason": "The maintainer labels the build a prerelease. It is not evidence that the features have shipped on the stable channel."
+    },
+    {
+      "candidate": "Qwen-Audio-4-Live hosted listing as a separate duplex-agent story",
+      "source_publication_date": "2026-12-30",
+      "reason": "The dated catalog confirms a hosted offering. Defer a separate item until there is enough evidence to compare the hosted interruption and tool-execution behavior with the duplex workflow highlighted in Edition 66."
+    }
+  ],
+  "emerging_trends_detected": 0,
+  "notes": "Focused follow-up after the December 31 research pass closed at 09:55:36 UTC. Included the December 30 AWS announcement and Ansible recovery update as relevant items absent from earlier editions. The three developments concern distinct operational questions and support no Signal Map movement. Edition 67 awaits human approval. The live edition and publication cursor are unchanged.",
+  "publication": {
+    "pull_request": null,
+    "commit": null,
+    "live_edition_changed": false,
+    "verified_url": null
+  }
+}
