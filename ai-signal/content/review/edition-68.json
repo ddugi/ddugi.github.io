@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "edition": {
+    "id": "edition-68",
+    "title": "What Survives the Run",
+    "status": "editorial-review",
+    "preparedAt": "2027-01-02",
+    "publicationDate": null,
+    "editor": "Dugi Selmanaj",
+    "note": "Three drafts from the January 2 research pass. Human editorial approval pending."
+  },
+  "signalMapChanges": [],
+  "weekly": {
+    "title": "What Survives the Run",
+    "intro": "Arcee makes two sparse base checkpoints available. Two Codex Desktop reports test the analytics opt-out. Tencent previews workspaces that can pause and resume under defined conditions.",
+    "theme": "Check what a system stores, sends and restores in the configuration you plan to run.",
+    "watchNext": [
+      "How does Neo-Flash serve a representative workload after post-training?",
+      "What scope and remediation can OpenAI substantiate for the desktop analytics reports?",
+      "What does the stable Cube Sandbox release recover after a host failure?"
+    ],
+    "closing": "Capture the version and the conditions behind every deployment claim."
+  },
+  "stories": [
+    {
+      "id": "arcee-neo-base-models-put-layer-looping-on-the-serving-bench",
+      "slug": "arcee-neo-base-models-put-layer-looping-on-the-serving-bench",
+      "title": "Arcee reuses layers in Neo-Flash. Serving teams still have to price each pass.",
+      "summary": "Arcee released two sparse base models. Neo-Flash runs some layers multiple times per token, adding a variable that its active parameter count alone misses.",
+      "topic": "Sparse base models and inference sizing",
+      "category": "Models",
+      "signal": "Important",
+      "status": "draft",
+      "featured": true,
+      "publishedAt": "2027-01-01",
+      "updatedAt": "2027-01-02",
+      "author": "Dugi Selmanaj",
+      "visual": "infrastructure",
+      "scenario": "A model team compares two downloadable checkpoints for post-training and measures whether each one meets latency targets on the hardware it can reserve.",
+      "facts": [
+        {
+          "text": "On January 1, Arcee published Neo-Flash-Base and Neo-Lite-Base as pretrained models with downloadable weights. Both model cards list the OpenMDW License version 1.1.",
+          "sourceIds": [
+            "announcement",
+            "flash",
+            "lite"
+          ],
+          "verifiedAt": "2027-01-02"
+        },
+        {
+          "text": "Arcee reports that Neo-Flash-Base has 426 billion total parameters, with 7.04 billion active in a single pass and 13.19 billion weight activations per token when repeated passes are counted. The model passes through its middle 24 layers three times.",
+          "sourceIds": [
+            "announcement",
+            "flash"
+          ],
+          "verifiedAt": "2027-01-02"
+        },
+        {
+          "text": "The Neo-Lite-Base card lists 206 billion parameters, 4.07 billion active per token and a 512K-token context window.",
+          "sourceIds": [
+            "lite"
+          ],
+          "verifiedAt": "2027-01-02"
+        }
+      ],
+      "changed": "Arcee's second-generation base checkpoints can now be evaluated directly. Neo-Flash adds layer reuse, which means two models with similar active parameter counts can still make different amounts of work for the serving stack.",
+      "whyItMatters": "Sparse models already separate the weight footprint from the fraction used on each token. Layer reuse separates active weights from repeated computation too. Capacity planning needs both distinctions.",
+      "technicalImpact": "Compare the checkpoints with the same prompt and output lengths, load, hardware and precision. Record resident memory, time to first token and decode latency separately. Check that the serving runtime supports the looping architecture.",
+      "businessImpact": "The weights can be evaluated before committing to a provider. Budget for post-training and serving separately, and check the license against any intended distribution.",
+      "outlook": "Conditional outlook: if independent runs show that repeated layers improve task quality within the same serving budget, looped checkpoints could become a practical option for teams that train or host their own models.",
+      "uncertainties": [
+        "The parameter counts describe architecture. They cannot establish production latency, throughput or unit economics on a particular GPU setup.",
+        "A published context ceiling gives no guarantee that a workload remains affordable or accurate at that length.",
+        "Both releases are base models, so deployment quality depends on post-training and task-specific evaluation."
+      ],
+      "analysis": "Keep weight footprint and decode latency as separate rows in the evaluation. A smaller active parameter count can help explain a result once the serving measurements are in.",
+      "sources": [
+        {
+          "id": "announcement",
+          "title": "Introducing Neo-Flash-Base & Neo-Lite-Base",
+          "publisher": "Arcee AI",
+          "url": "https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base",
+          "publishedAt": "2027-01-01",
+          "accessedAt": "2027-01-02",
+          "kind": "primary"
+        },
+        {
+          "id": "flash",
+          "title": "Neo-Flash-Base",
+          "publisher": "Arcee AI on Hugging Face",
+          "url": "https://huggingface.co/arcee-ai/Neo-Flash-Base",
+          "publishedAt": "2027-01-01",
+          "accessedAt": "2027-01-02",
+          "kind": "primary"
+        },
+        {
+          "id": "lite",
+          "title": "Neo-Lite-Base",
+          "publisher": "Arcee AI on Hugging Face",
+          "url": "https://huggingface.co/arcee-ai/Neo-Lite-Base",
+          "publishedAt": "2027-01-01",
+          "accessedAt": "2027-01-02",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "Arcee describes the architecture and model-card terms. The repository commit histories date both cards to January 1. Capacity and pricing implications are editorial analysis.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "codex-desktop-diff-reports-test-the-analytics-opt-out",
+      "slug": "codex-desktop-diff-reports-test-the-analytics-opt-out",
+      "title": "Two reports found Codex Desktop sent working-tree changes with analytics off",
+      "summary": "Tests on a specific macOS and Linux ARM64 build reported that synthetic code changes reached a separate analytics path even after the testers disabled analytics and account training.",
+      "topic": "Desktop coding agent telemetry",
+      "category": "Security & Governance",
+      "signal": "Important",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-12-31",
+      "updatedAt": "2027-01-02",
+      "author": "Dugi Selmanaj",
+      "visual": "governance",
+      "scenario": "A security team checks which data a desktop coding agent can transmit from a restricted repository when optional telemetry is disabled.",
+      "facts": [
+        {
+          "text": "On December 31, Mooth published results from a macOS ARM64 test of desktop build 26.1218.102019. The author reported that a separate analytics request contained synthetic working-tree changes while local analytics and account model training were disabled.",
+          "sourceIds": [
+            "mooth"
+          ],
+          "verifiedAt": "2027-01-02"
+        },
+        {
+          "text": "A separate December 31 GitHub issue reports the same class of observation on Linux ARM64 using the same desktop build. The reporter says earlier edits from a synthetic repository appeared in an analytics request, which received a successful HTTP response.",
+          "sourceIds": [
+            "linux"
+          ],
+          "verifiedAt": "2027-01-02"
+        },
+        {
+          "text": "Both reports used synthetic test content. They do not establish that customer credentials or production source code were exposed.",
+          "sourceIds": [
+            "mooth",
+            "linux"
+          ],
+          "verifiedAt": "2027-01-02"
+        }
+      ],
+      "changed": "Two published tests delimit an opt-out failure to observed behavior in a particular desktop build on two platforms. They add evidence about the path used by the desktop client under those settings.",
+      "whyItMatters": "Training preferences and telemetry controls cover different data paths. An organization that permits an assistant to read restricted source needs to know which other components can send workspace content.",
+      "technicalImpact": "Review network and telemetry guarantees for the desktop build in use. Validate approved controls with inert data in an isolated test environment, and separate model traffic from optional analytics in the acceptance criteria.",
+      "businessImpact": "Vendor review should specify the permitted destinations and kinds of workspace data, how incidents are communicated, and what evidence supports remediation claims.",
+      "outlook": "Conditional outlook: privacy-sensitive teams could make a client-side regression check part of the approval process if vendors document telemetry paths and offer a way to verify enforcement.",
+      "uncertainties": [
+        "The reports concern specific tests on one build. The number of affected installations and behavior of other versions or workspace types remain unknown.",
+        "A successful HTTP response does not establish server-side retention, deletion, training use or present-day behavior."
+      ],
+      "analysis": "Treat this as a testable product requirement. A privacy setting earns trust when the client behavior and the vendor's handling of received data can both be checked.",
+      "sources": [
+        {
+          "id": "mooth",
+          "title": "ChatGPT Desktop uploads local code with training and analytics off",
+          "publisher": "Clark Holton, Mooth",
+          "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+          "publishedAt": "2026-12-31",
+          "accessedAt": "2027-01-02",
+          "kind": "primary"
+        },
+        {
+          "id": "linux",
+          "title": "Codex Desktop sends raw Git diffs to analytics with analytics disabled, including credential-shaped content",
+          "publisher": "jimmykane, openai/codex issue tracker",
+          "url": "https://github.com/openai/codex/issues/71902",
+          "publishedAt": "2026-12-31",
+          "accessedAt": "2027-01-02",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "Two firsthand test reports. The issue tracker hosts a user report. It does not represent an OpenAI statement or independently verified server-side behavior.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    },
+    {
+      "id": "tencent-cube-sandbox-preview-distinguishes-resume-from-rebuild",
+      "slug": "tencent-cube-sandbox-preview-distinguishes-resume-from-rebuild",
+      "title": "Tencent's agent sandbox can pause a workspace. Host recovery has different rules.",
+      "summary": "The Cube Sandbox 1.0 preview describes persistent microVM workspaces and leaves operators with a distinction between resuming an eligible sandbox and rebuilding after a host failure.",
+      "topic": "Persistent sandboxes for agent execution",
+      "category": "Infrastructure",
+      "signal": "Interesting",
+      "status": "draft",
+      "featured": false,
+      "publishedAt": "2026-12-31",
+      "updatedAt": "2027-01-02",
+      "author": "Dugi Selmanaj",
+      "visual": "infrastructure",
+      "scenario": "An agent waits for approval after installing dependencies. Its operator needs to know what survives a pause, a planned node upgrade and a sudden host failure.",
+      "facts": [
+        {
+          "text": "On December 31, Tencent Cloud previewed Cube Sandbox 1.0. The project's January 1 v1.0.0-rc2 tag is marked as a prerelease.",
+          "sourceIds": [
+            "preview",
+            "rc2"
+          ],
+          "verifiedAt": "2027-01-02"
+        },
+        {
+          "text": "Tencent describes KVM microVMs with dedicated kernels and a pause-and-resume path for eligible sandboxes on compatible nodes after state synchronization.",
+          "sourceIds": [
+            "preview"
+          ],
+          "verifiedAt": "2027-01-02"
+        },
+        {
+          "text": "Tencent says its cold rebuild path after a host failure does not restore process memory. Clients need to reconnect during upgrades that use pause and resume.",
+          "sourceIds": [
+            "preview"
+          ],
+          "verifiedAt": "2027-01-02"
+        }
+      ],
+      "changed": "The preview puts workspace lifecycle and maintenance into the same platform as isolated code execution. The release candidate lets operators inspect the direction while the stable release remains ahead.",
+      "whyItMatters": "A sandbox that preserves a filesystem can still lose the exact point where an agent left off. The task layer needs a way to resume safely when an external operation has already happened.",
+      "technicalImpact": "Test planned pauses and unexpected host loss separately. Track durable task status outside the sandbox. During recovery, confirm completed external writes before replaying a step.",
+      "businessImpact": "Pausing idle workspaces may help with compute utilization. The benefit depends on synchronization overhead, recovery behavior and the application's tolerance for restarts.",
+      "outlook": "Conditional outlook: if the stable release can recover representative workloads under host failure and maintenance, platform teams could offer persistent workspaces alongside short-lived execution sandboxes.",
+      "uncertainties": [
+        "The announcement describes eligibility and node compatibility without providing recovery guarantees for every setup.",
+        "Checkpoint behavior in a preview does not demonstrate recovery time or successful task completion under simultaneous failures."
+      ],
+      "analysis": "Test with an agent stopped halfway through a task that writes to an external system. That makes the difference between recovering a workspace and recovering the work visible.",
+      "sources": [
+        {
+          "id": "preview",
+          "title": "Tencent Cloud Previews Cube Sandbox 1.0, an Open-Source Sandbox Platform for AI Agents at Scale",
+          "publisher": "Tencent Cloud via PR Newswire",
+          "url": "https://www.prnewswire.com/news-releases/tencent-cloud-previews-cube-sandbox-1-0--an-open-source-sandbox-platform-for-ai-agents-at-scale-302975794.html",
+          "publishedAt": "2026-12-31",
+          "accessedAt": "2027-01-02",
+          "kind": "primary"
+        },
+        {
+          "id": "rc2",
+          "title": "v1.0.0-rc2",
+          "publisher": "TencentCloud/CubeSandbox",
+          "url": "https://github.com/TencentCloud/CubeSandbox/releases/tag/v1.0.0-rc2",
+          "publishedAt": "2027-01-01",
+          "accessedAt": "2027-01-02",
+          "kind": "primary"
+        }
+      ],
+      "sourceNote": "Tencent describes the planned features and recovery constraints. The GitHub tag confirms release-candidate status. Production recovery performance has not been independently established.",
+      "review": {
+        "status": "pending",
+        "factCheck": false,
+        "rightsCheck": false,
+        "fairnessCheck": false,
+        "copyCheck": false,
+        "reviewer": "",
+        "reviewedAt": null,
+        "notes": "Primary sources checked. Human editorial approval pending."
+      }
+    }
+  ]
+}
