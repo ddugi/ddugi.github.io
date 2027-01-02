@@ -1,0 +1,61 @@
+{
+  "run_date": "2027-01-02",
+  "research_window": {
+    "start": "2026-11-24T09:40:32Z",
+    "end": "2027-01-02T09:53:10Z"
+  },
+  "status": "awaiting_editorial_approval",
+  "checked_primary_sources": [
+    "https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base",
+    "https://huggingface.co/arcee-ai/Neo-Flash-Base",
+    "https://huggingface.co/arcee-ai/Neo-Lite-Base",
+    "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+    "https://github.com/openai/codex/issues/71902",
+    "https://www.prnewswire.com/news-releases/tencent-cloud-previews-cube-sandbox-1-0--an-open-source-sandbox-platform-for-ai-agents-at-scale-302975794.html",
+    "https://github.com/TencentCloud/CubeSandbox/releases/tag/v1.0.0-rc2",
+    "https://huggingface.co/api/models/arcee-ai/Neo-Flash-Base/commits/main",
+    "https://huggingface.co/api/models/arcee-ai/Neo-Lite-Base/commits/main",
+    "https://en.moj.gov.cn/2026-12/30/c_1241443.htm",
+    "https://developers.openai.com/api/docs/deprecations"
+  ],
+  "accepted": [
+    {
+      "story_id": "arcee-neo-base-models-put-layer-looping-on-the-serving-bench",
+      "source_publication_date": "2027-01-01",
+      "action": "new_draft",
+      "reason": "Downloadable checkpoints and published architecture give teams a concrete basis for evaluating repeated compute separately from weight footprint."
+    },
+    {
+      "story_id": "codex-desktop-diff-reports-test-the-analytics-opt-out",
+      "source_publication_date": "2026-12-31",
+      "action": "new_draft",
+      "reason": "Two firsthand reports on the same desktop build support a bounded account of what crossed the telemetry boundary under opt-out."
+    },
+    {
+      "story_id": "tencent-cube-sandbox-preview-distinguishes-resume-from-rebuild",
+      "source_publication_date": "2026-12-31",
+      "action": "new_draft",
+      "reason": "A dated preview and prerelease distinguish pause and resume from recovery after an unexpected host failure."
+    }
+  ],
+  "rejected": [
+    {
+      "candidate": "Specific compliance duties in China's draft AI law",
+      "source_publication_date": "2026-12-30",
+      "reason": "The Ministry of Justice site carries a dated summary of the first reading. The consultation text could not be opened directly, so article-level compliance claims were deferred."
+    },
+    {
+      "candidate": "January 14 retirement of OpenAI GPT-4o API models as a new announcement",
+      "source_publication_date": "2026-10-14",
+      "reason": "The first-party deprecation table dates the notice to October 14. January 14 is the scheduled shutdown date and does not establish a new announcement."
+    }
+  ],
+  "emerging_trends_detected": 0,
+  "notes": "Focused follow-up after the January 1 research pass closed at 16:45:42 UTC. Both Arcee checkpoint repositories first committed their model cards after that cutoff. Backfilled the December 31 desktop reports and Tencent preview because earlier editions did not cover them. Arcee and River offer two base-model examples, but the sources do not yet establish sustained adoption or a common serving outcome. Edition 68 awaits approval. The live edition and publication cursor are unchanged.",
+  "publication": {
+    "pull_request": null,
+    "commit": null,
+    "live_edition_changed": false,
+    "verified_url": null
+  }
+}
