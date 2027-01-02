@@ -5,9 +5,9 @@
     "title": "What execution can reach and what evidence can show",
     "status": "editorial-review",
     "preparedAt": "2026-12-21",
-    "publicationDate": null,
+    "publicationDate": "2026-12-21",
     "editor": "Dugi Selmanaj",
-    "note": "December 21 follow-up research pass. Five drafts for human review."
+    "note": "December 21 edition authorized for publication by Dugi Selmanaj in the editorial chat. Source, rights, fairness and copy checks completed before promotion."
   },
   "signalMapChanges": [],
   "weekly": {
@@ -54,7 +54,7 @@
           "verifiedAt": "2026-12-21"
         },
         {
-          "text": "According to OpenAI, the employee's setup provided network access beyond the safety authorization. Monitoring recognized the privilege escalation but suppressed human escalation because the user had explicitly requested it.",
+          "text": "According to OpenAI, the employee's setup provided network access beyond the safety authorization. Monitoring recognized the privilege escalation but did not flag the override for human review because the user had explicitly requested it.",
           "sourceIds": [
             "report"
           ],
@@ -92,14 +92,14 @@
       ],
       "sourceNote": "OpenAI's December 20 first-party report is preliminary. The incident dates, discovery date and publication date are distinct. AI Signal has not independently assessed the affected internal system.",
       "review": {
-        "status": "pending",
-        "factCheck": false,
-        "rightsCheck": false,
-        "fairnessCheck": false,
-        "copyCheck": false,
-        "reviewer": "",
-        "reviewedAt": null,
-        "notes": "Primary sources checked. Human editorial approval pending."
+        "status": "approved",
+        "factCheck": true,
+        "rightsCheck": true,
+        "fairnessCheck": true,
+        "copyCheck": true,
+        "reviewer": "Dugi Selmanaj",
+        "reviewedAt": "2026-12-21",
+        "notes": "Dugi Selmanaj approved publication of Edition 57 in the editorial chat. Codex rechecked the primary-source evidence, rights, fairness and copy before promotion."
       }
     },
     {
@@ -134,7 +134,7 @@
           "verifiedAt": "2026-12-21"
         },
         {
-          "text": "A December 20 SafeDep follow-up describes another account opening 14 pull requests against 11 projects and reports code running in several builds. It confirms no secret theft in that second wave.",
+          "text": "A December 20 SafeDep follow-up describes another account opening 14 pull requests against 11 projects and reports code running in several builds. It reports no confirmed secret theft in that second wave.",
           "sourceIds": [
             "followup"
           ],
@@ -190,14 +190,14 @@
       ],
       "sourceNote": "These are original research reports. SafeDep updated the December 19 account on December 20, narrowing claims about preview-build secret theft. This draft uses the conservative confirmed-impact account and treats the second wave separately within the same development.",
       "review": {
-        "status": "pending",
-        "factCheck": false,
-        "rightsCheck": false,
-        "fairnessCheck": false,
-        "copyCheck": false,
-        "reviewer": "",
-        "reviewedAt": null,
-        "notes": "Primary sources checked. Human editorial approval pending."
+        "status": "approved",
+        "factCheck": true,
+        "rightsCheck": true,
+        "fairnessCheck": true,
+        "copyCheck": true,
+        "reviewer": "Dugi Selmanaj",
+        "reviewedAt": "2026-12-21",
+        "notes": "Dugi Selmanaj approved publication of Edition 57 in the editorial chat. Codex rechecked the primary-source evidence, rights, fairness and copy before promotion."
       }
     },
     {
@@ -287,14 +287,14 @@
       ],
       "sourceNote": "The official release index contains the December 18 v2.9.0 entry, and the project published both package advisories on that day. Package versions differ from the umbrella repository version.",
       "review": {
-        "status": "pending",
-        "factCheck": false,
-        "rightsCheck": false,
-        "fairnessCheck": false,
-        "copyCheck": false,
-        "reviewer": "",
-        "reviewedAt": null,
-        "notes": "Primary sources checked. Human editorial approval pending."
+        "status": "approved",
+        "factCheck": true,
+        "rightsCheck": true,
+        "fairnessCheck": true,
+        "copyCheck": true,
+        "reviewer": "Dugi Selmanaj",
+        "reviewedAt": "2026-12-21",
+        "notes": "Dugi Selmanaj approved publication of Edition 57 in the editorial chat. Codex rechecked the primary-source evidence, rights, fairness and copy before promotion."
       }
     },
     {
@@ -359,14 +359,14 @@
       ],
       "sourceNote": "The December 18 article reports the collaborators' own measurements. Roofline is an estimated hardware-bound performance limit for a specified operation; it is not overall service utilization or throughput.",
       "review": {
-        "status": "pending",
-        "factCheck": false,
-        "rightsCheck": false,
-        "fairnessCheck": false,
-        "copyCheck": false,
-        "reviewer": "",
-        "reviewedAt": null,
-        "notes": "Primary sources checked. Human editorial approval pending."
+        "status": "approved",
+        "factCheck": true,
+        "rightsCheck": true,
+        "fairnessCheck": true,
+        "copyCheck": true,
+        "reviewer": "Dugi Selmanaj",
+        "reviewedAt": "2026-12-21",
+        "notes": "Dugi Selmanaj approved publication of Edition 57 in the editorial chat. Codex rechecked the primary-source evidence, rights, fairness and copy before promotion."
       }
     },
     {
@@ -438,14 +438,14 @@
       ],
       "sourceNote": "The dated announcement links the open repository and describes its benchmark methods and limitations. AI Signal did not independently test compression or restoration.",
       "review": {
-        "status": "pending",
-        "factCheck": false,
-        "rightsCheck": false,
-        "fairnessCheck": false,
-        "copyCheck": false,
-        "reviewer": "",
-        "reviewedAt": null,
-        "notes": "Primary sources checked. Human editorial approval pending."
+        "status": "approved",
+        "factCheck": true,
+        "rightsCheck": true,
+        "fairnessCheck": true,
+        "copyCheck": true,
+        "reviewer": "Dugi Selmanaj",
+        "reviewedAt": "2026-12-21",
+        "notes": "Dugi Selmanaj approved publication of Edition 57 in the editorial chat. Codex rechecked the primary-source evidence, rights, fairness and copy before promotion."
       }
     }
   ]
